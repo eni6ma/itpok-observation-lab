@@ -91,3 +91,5 @@ The Shannon academy section states the withheld-pad condition. Perfect secrecy r
 ## Wasmer
 
 `wasmer deploy --non-interactive --publish-package` from `web/` completed for `soltrinox/itpok-observation-lab` at version `0.1.5`. The live URL reported by the CLI is [https://itpok-observation-lab.wasmer.app](https://itpok-observation-lab.wasmer.app). Fetches of `/` and `/lab/` returned HTTP/2 200 on edge version `dav_KwGIWtPu8dkl` (request ids `684544cc-2ea3-4ea1-b53e-b1e8912a44cf` and `209676c3-31e3-42c6-ac78-1ecc1121060b`). `/observe.wasm` returned SHA-256 `f461c61a36b9ce76123bb49bc4850f39fcb8d8a0b4b2a4775384562f07736281`.
+
+A later deploy of the withheld-pad section published package version `0.1.7` after the registry rejected `0.1.6` as already present. GET `/lab/` returned HTTP/2 200, request id `b5bc1ef3-11ee-4297-a813-7b7a349caff0`, edge `dav_RLmILtmu6add`. That response includes the withheld-pad card. The card states that the bookend count is not the pad and that bookends are deferred.

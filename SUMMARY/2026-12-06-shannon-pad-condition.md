@@ -28,3 +28,7 @@ The published tape on this profile is the timestamp, three labeled offsets, thre
 ## Report correction
 
 `SUMMARY/observation-report.md` had said the unicity rule prints \(U\approx H(K)/(D_0+D_1)\) when a term leaves its band. The frequency card reports \(D_0^{\mathrm{obs}}\) and states that this sum is not the redundancy \(D\) in Shannon's approximation. The correlation card reports Pearson coefficients against \(8/\sqrt{N}\). `web/public/lab/app.js` computes the labeled comparison \(U\approx H(K)/D\) from the entropy slider and the hypothetical comparison control. A term outside its band does not set that denominator to \(D_0+D_1\).
+
+## Wasmer
+
+`wasmer deploy --non-interactive --publish-package` from `web/` published `soltrinox/itpok-observation-lab` version `0.1.7`. An attempt at `0.1.6` returned `The version 0.1.6 already exists for package soltrinox/itpok-observation-lab`. The live URL is [https://itpok-observation-lab.wasmer.app](https://itpok-observation-lab.wasmer.app). GET `/lab/` returned HTTP/2 200, request id `b5bc1ef3-11ee-4297-a813-7b7a349caff0`, edge `dav_RLmILtmu6add`. That response contains the withheld-pad card, including “Bookends are deferred” and “The count is not the pad”.
