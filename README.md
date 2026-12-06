@@ -23,6 +23,7 @@ The recorder accepts a count from 1 through 200000. The pre-registered page coun
 python3 analyze.py logs/proof-100000.ndjson
 python3 grade.py logs/proof-100000.ndjson logs/proof-100000.stats.json
 python3 -m unittest discover -s tests -v
+node tests/wasm_sample.mjs wasm/observe.wasm 200
 ```
 
 `analyze.py` reads the public log and refuses a path whose components include `grader` or whose name is `enrollment.json`. `grade.py` compares that reading with the recorder's aggregate statistics.
@@ -34,14 +35,14 @@ The notebook `notebooks/observation-lab.ipynb` runs the same recorder at `COUNT 
 | Artifact | SHA-256 |
 | --- | --- |
 | `bin/itpok-observe` | `7381bfb9d89ee399996e24b493a198182dcf974683d749d8fa6fc11b6ac6c3ce` |
-| `wasm/observe.wasm` | `3ed9ac36acc4c248bd63a6175b0d83bc950154ec98c612112dc32dae4644b65f` |
+| `wasm/observe.wasm` | `0a5868d637c9348ac131764861184966e75fe6cdad13fac89d6f8ac4762b41b4` |
 | `logs/proof-100000.ndjson` | `d301d60d1b1c080483236b62b93e5b2e0305a2b42d42ce40b7e5e0ef5979f59e` |
 
 The log has 100000 lines. The native binary is the macOS arm64 recorder that wrote it. The WASM module is the recorder the Wasmer page instantiates. Both copies of the module, `wasm/observe.wasm` and `web/public/observe.wasm`, share the hash above.
 
 ## Wasmer
 
-The page is [https://itpok-observation-lab.wasmer.app](https://itpok-observation-lab.wasmer.app). It accepts 10000, 100000, and 200000 transactions, runs the included WASM recorder, and displays the line count, the frequency and correlation statistics, and one sample tuple. A fetch of that URL returned HTTP 200. The app id is `da_Ra7IetdUo9dN`, active version `v2` (`dav_Ra7Iet1uNLVz`), package `soltrinox/itpok-observation-lab@0.1.1`.
+The page is [https://itpok-observation-lab.wasmer.app](https://itpok-observation-lab.wasmer.app). It accepts 10000, 100000, and 200000 transactions and runs the included WASM recorder. The sticky contents row lists Mechanisms, Definitions, Transcript, Results, and Unicity. The transcript pane is full width and monospace, with `white-space: pre` and `overflow-x: auto`. It shows the first 200 lines of the module buffer, one JSON object per line, each with a zero-based index. The legend names nonce, offsets, witnesses, and the pass bit. The download writes that buffer to `proof-<count>.ndjson`. The frequency card and the correlation card read the module summary for the run. The unicity card places the six figures from that summary beside D_0 and D_1. The module exports `log_ptr` and `log_len` for the full buffer. The fetch of that URL on 2026-12-06 20:08:09 GMT returned HTTP 200. The app id is `da_Ra7IetdUo9dN`, active version `v3` (`dav_2qMIbt4uwXzr`), package `soltrinox/itpok-observation-lab@0.1.2`. The fetch of `observe.wasm` from that origin returned SHA-256 `0a5868d637c9348ac131764861184966e75fe6cdad13fac89d6f8ac4762b41b4`.
 
 Deploy command:
 

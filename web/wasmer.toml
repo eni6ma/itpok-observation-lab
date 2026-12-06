@@ -1,6 +1,6 @@
 [package]
 name = "soltrinox/itpok-observation-lab"
-version = "0.1.0"
+version = "0.1.2"
 description = "Educational observation of a masked residue transcript"
 
 [dependencies]

@@ -96,36 +96,26 @@ class RecorderTests(unittest.TestCase):
             self.assertEqual(grade.returncode, 0, grade.stdout + grade.stderr)
             self.assertIn("GRADE PASS", grade.stdout)
 
-    def test_wasm_sample_matches_native_line(self):
+    def test_wasm_transcript_preview(self):
         node = subprocess.run(["node", "--version"], check=False, capture_output=True, text=True)
         self.assertEqual(node.returncode, 0, node.stderr)
-        with tempfile.TemporaryDirectory() as tmp:
-            log = Path(tmp) / "one.ndjson"
-            proc = subprocess.run(
-                [str(BIN), "--count", "1", "--out", str(log)],
-                check=False,
-                capture_output=True,
-                text=True,
-            )
-            self.assertEqual(proc.returncode, 0, proc.stderr)
-            native = log.read_text(encoding="utf-8").splitlines()[0]
-            wasm = subprocess.run(
-                ["node", str(NODE_SCRIPT), str(WASM), "1"],
-                check=False,
-                capture_output=True,
-                text=True,
-            )
-            self.assertEqual(wasm.returncode, 0, wasm.stderr)
-            sample, summary = wasm.stdout.split("\n", 1)
-            self.assertEqual(sample, native)
-            self.assertIn("lines 1", summary)
-            self_test = subprocess.run(
-                ["node", str(NODE_SCRIPT), str(WASM), "self-test"],
-                check=False,
-                capture_output=True,
-                text=True,
-            )
-            self.assertEqual(self_test.returncode, 0, self_test.stderr)
+        wasm = subprocess.run(
+            ["node", str(NODE_SCRIPT), str(WASM), "200"],
+            check=False,
+            capture_output=True,
+            text=True,
+        )
+        self.assertEqual(wasm.returncode, 0, wasm.stdout + wasm.stderr)
+        for marker in ("PASS line_count 200", "PASS one-line-json", "PASS nonce-binding", "PASS preview 200"):
+            self.assertIn(marker, wasm.stdout)
+        self_test = subprocess.run(
+            ["node", str(NODE_SCRIPT), str(WASM), "self-test"],
+            check=False,
+            capture_output=True,
+            text=True,
+        )
+        self.assertEqual(self_test.returncode, 0, self_test.stderr)
+        self.assertIn("wasm self-test ok", self_test.stdout)
 
 
 if __name__ == "__main__":

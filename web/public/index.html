@@ -5,36 +5,180 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>ITPOK observation lab</title>
   <style>
-    body { font-family: "Iowan Old Style", Palatino, Georgia, serif; margin: 2rem auto; max-width: 46rem; line-height: 1.45; color: #1c1c1c; padding: 0 1rem; }
-    h1 { font-size: 1.6rem; font-weight: 600; }
+    body {
+      margin: 0;
+      color: #1c1c1c;
+      background: #fff;
+      font-family: "Iowan Old Style", Palatino, Georgia, serif;
+      line-height: 1.45;
+    }
+    .read {
+      max-width: 46rem;
+      margin: 0 auto;
+      padding: 0 1rem;
+    }
+    h1 { font-size: 1.6rem; font-weight: 600; margin: 1.4rem 0 0.6rem; }
+    h2 { font-size: 1.25rem; font-weight: 600; margin: 1.6rem 0 0.5rem; }
+    h3 { font-size: 1.05rem; font-weight: 600; margin: 0 0 0.5rem; }
+    a { color: #1a365d; }
+    code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.92em; }
+    .contents {
+      position: sticky;
+      top: 0;
+      z-index: 2;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem 1.25rem;
+      padding: 0.7rem 1rem;
+      background: #faf8f4;
+      border-bottom: 1px solid #e4e0d8;
+    }
+    section { scroll-margin-top: 3.2rem; }
     label { display: block; margin: 1rem 0 0.4rem; }
     input { font: inherit; padding: 0.3rem 0.4rem; width: 10rem; }
     button { font: inherit; margin: 0.4rem 0.4rem 0.4rem 0; padding: 0.35rem 0.7rem; }
-    pre { white-space: pre-wrap; background: #f4f1ea; padding: 1rem; overflow-x: auto; }
-    a { color: #1a365d; }
+    .legend { padding-left: 1.2rem; }
+    .legend li { margin: 0.25rem 0; }
+    #transcript-pane {
+      white-space: pre;
+      overflow-x: auto;
+      overflow-y: auto;
+      max-height: 32rem;
+      width: 100%;
+      box-sizing: border-box;
+      margin: 0.6rem 0 0;
+      padding: 1rem;
+      background: #f4f1ea;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.8rem;
+      line-height: 1.35;
+    }
+    .cards {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+      margin: 1rem 0 1.4rem;
+    }
+    .card { background: #f4f1ea; padding: 0.9rem 1rem 1rem; }
+    dl { margin: 0; }
+    dt { font-weight: 600; margin-top: 0.55rem; }
+    dd { margin: 0.15rem 0 0; font-variant-numeric: tabular-nums; }
+    table { width: 100%; border-collapse: collapse; margin: 0.8rem 0 1.4rem; }
+    th, td { text-align: left; vertical-align: top; padding: 0.35rem 0.5rem; border-bottom: 1px solid #e4e0d8; }
+    th { font-weight: 600; }
+    @media (max-width: 720px) {
+      .cards { grid-template-columns: 1fr; }
+    }
   </style>
 </head>
 <body>
-  <h1>ITPOK observation lab</h1>
-  <p>This page runs the included recorder on a selected transaction count and then computes the pre-registered frequency and correlation checks on that transcript. The accepted counts are 10000, 100000, and 200000. The shipped default is 100000.</p>
-  <p>Each public tuple carries a challenge (its nonce and the public offsets), the response witnesses (the released masked residues), and a validation object whose pass bit is bound to that same nonce. The raw word, the mask, the credential, and the bijection stay out of the tuple and out of this package.</p>
-  <p>A 70-bin frequency check at 100000 lines resolves symbol bias on the order of sqrt(70/100000) ≈ 0.026. The sample checks the distributional hypothesis on the transcript just produced. It does not prove the theorems in the cited preprints.</p>
-  <p>Zenodo <a href="https://doi.org/10.5281/zenodo.24900852">10.5281/zenodo.24900852</a>. Figshare <a href="https://doi.org/10.6084/m9.figshare.35235277.v1">10.6084/m9.figshare.35235277.v1</a>.</p>
-  <label for="count">Transaction count</label>
-  <input id="count" type="number" value="100000" min="10000" step="1" list="counts">
-  <datalist id="counts">
-    <option value="10000"></option>
-    <option value="100000"></option>
-    <option value="200000"></option>
-  </datalist>
-  <div>
-    <button type="button" id="run">Run observation</button>
-    <button type="button" data-count="10000">10000</button>
-    <button type="button" data-count="100000">100000</button>
-    <button type="button" data-count="200000">200000</button>
-  </div>
-  <p id="status"></p>
-  <pre id="out"></pre>
+  <header class="read">
+    <h1>ITPOK observation lab</h1>
+    <p>This page runs the included recorder at 10000, 100000, or 200000 transactions. The sections state the mechanism, the definitions, the transcript, the two checks, and the unicity reading of those checks. Zenodo <a href="https://doi.org/10.5281/zenodo.24900852">10.5281/zenodo.24900852</a>. Figshare <a href="https://doi.org/10.6084/m9.figshare.35235277.v1">10.6084/m9.figshare.35235277.v1</a>.</p>
+  </header>
+  <nav class="contents" aria-label="Contents">
+    <a href="#mechanisms">Mechanisms</a>
+    <a href="#definitions">Definitions</a>
+    <a href="#transcript">Transcript</a>
+    <a href="#results">Results</a>
+    <a href="#unicity">Unicity</a>
+  </nav>
+
+  <section id="mechanisms" class="read">
+    <h2>Mechanisms</h2>
+    <p>On each transaction the module applies a fresh mask and forms the published residue z<sub>t</sub> = (y<sub>t</sub> + m<sub>t</sub>) mod 70. The published tuple carries <code>challenge.nonce</code>, <code>challenge.offsets</code>, <code>response.witnesses</code>, and a validation object whose bit is 1 and whose binds field names <code>challenge.nonce</code>. The raw word and the mask stay inside the module.</p>
+  </section>
+
+  <section id="definitions" class="read">
+    <h2>Definitions</h2>
+    <p>The reference profile is q = 70 and n = 64. The frequency check computes one chi-square statistic on 70 bins at each of the 64 positions. The expectation of that statistic is 69, and the pre-registered band is 160. The correlation check computes the lag-1 Pearson coefficient at each position and the Pearson coefficient for 32 position pairs drawn from seed <code>0x4954504F4B</code>. The pre-registered Pearson band is 8/sqrt(N).</p>
+    <p>Unicity distance has the form U ≈ H(K)/D, where D is the redundancy in the observation. Theorem 5 states the identities I(X; L<sub>N</sub>) = 0 and H(X | L<sub>N</sub>) = H(X) under a root-independent kernel. The detection scale of the 70-bin frequency check on N lines is sqrt(70/N).</p>
+    <p id="scale-value"></p>
+  </section>
+
+  <section id="transcript">
+    <div class="read">
+      <h2>Transcript</h2>
+      <p>The pane lists the first 200 lines of the module buffer. Each line is one JSON object. The integer at the left is the zero-based index of that line. The download writes the full buffer to <code>proof-&lt;count&gt;.ndjson</code>. The pane and the download both read that buffer.</p>
+      <ul class="legend">
+        <li><code>nonce</code>: <code>challenge.nonce</code>, sixteen hexadecimal characters, once on the line.</li>
+        <li><code>offsets</code>: <code>challenge.offsets</code>, 64 integers in 0..69.</li>
+        <li><code>witnesses</code>: <code>response.witnesses</code>, the released masked residues.</li>
+        <li><code>pass bit</code>: <code>validation.bit</code>, the constant 1, with <code>validation.binds</code> set to <code>challenge.nonce</code>.</li>
+      </ul>
+      <label for="count">Transaction count</label>
+      <input id="count" type="number" value="100000" min="10000" step="1" list="counts">
+      <datalist id="counts">
+        <option value="10000"></option>
+        <option value="100000"></option>
+        <option value="200000"></option>
+      </datalist>
+      <div>
+        <button type="button" id="run">Run observation</button>
+        <button type="button" data-count="10000">10000</button>
+        <button type="button" data-count="100000">100000</button>
+        <button type="button" data-count="200000">200000</button>
+        <button type="button" id="download" disabled>Download full buffer</button>
+      </div>
+      <p id="status"></p>
+    </div>
+    <pre id="transcript-pane"></pre>
+  </section>
+
+  <section id="results" class="read">
+    <h2>Results</h2>
+    <p>The cards report the frequency check and the correlation check on the transcript just written. The figures are the summary fields the module wrote for this run.</p>
+    <p id="results-pending">The cards fill after a run.</p>
+    <p id="results-head" hidden></p>
+    <div class="cards" id="result-cards" hidden>
+      <article class="card">
+        <h3>Frequency</h3>
+        <p>Position chi-square uses 70 bins. The band is 160 and the expectation under uniformity is 69. The modal match rate is the fraction of released residues that equal the word symbol held at that position inside the module, read against 1/70. Whole-word hits count the lines on which every position agrees with that word.</p>
+        <dl>
+          <dt>max position chi-square</dt>
+          <dd><span id="f-max"></span> against band <span id="f-band"></span></dd>
+          <dt>mean position chi-square</dt>
+          <dd><span id="f-mean"></span> against expectation <span id="f-expect"></span></dd>
+          <dt>modal match rate</dt>
+          <dd><span id="f-match"></span> against 1/70 = <span id="f-null"></span></dd>
+          <dt>whole-word hits</dt>
+          <dd id="f-whole"></dd>
+        </dl>
+      </article>
+      <article class="card">
+        <h3>Correlation</h3>
+        <p>Lag-1 Pearson is computed on successive lines at each position. Pair Pearson is computed on the 32 pairs drawn from seed <code>0x4954504F4B</code>. Both maxima are read against 8/sqrt(N).</p>
+        <dl>
+          <dt>max lag-1 absolute Pearson</dt>
+          <dd><span id="c-lag"></span> against 8/sqrt(N) = <span id="c-lag-ref"></span></dd>
+          <dt>max pair absolute Pearson</dt>
+          <dd><span id="c-pair"></span> against 8/sqrt(N) = <span id="c-pair-ref"></span></dd>
+        </dl>
+      </article>
+    </div>
+  </section>
+
+  <section id="unicity" class="read">
+    <h2>Unicity</h2>
+    <p>Zero-order redundancy is D<sub>0</sub> = log<sub>2</sub>(70) − Ĥ(Z<sub>t</sub>). The frequency card is the reading of D<sub>0</sub>. Counts near the uniform expectation and a match rate at 1/70 leave no positive D<sub>0</sub>.</p>
+    <p>First-order redundancy D<sub>1</sub> is dependence across positions and across successive lines. The correlation card is the reading of D<sub>1</sub>. Coefficients under 8/sqrt(N) leave no positive D<sub>1</sub>.</p>
+    <p>The pass bit is constant and bound to the nonce, so the bit adds no root bit. With both terms at the null, U ≈ H(K)/(D<sub>0</sub>+D<sub>1</sub>) has no positive denominator from this log.</p>
+    <p>Inside the detection scale, this transcript does not feed the unicity formula a redundancy, and the sample does not replace Theorem 4 or Theorem 5.</p>
+    <p id="unicity-pending">The six figures appear after a run.</p>
+    <table id="unicity-table" hidden>
+      <thead>
+        <tr><th>Term</th><th>Statistic</th><th>This run</th></tr>
+      </thead>
+      <tbody>
+        <tr><th rowspan="4">D<sub>0</sub></th><td>max position chi-square</td><td id="u-max"></td></tr>
+        <tr><td>mean position chi-square</td><td id="u-mean"></td></tr>
+        <tr><td>modal match rate</td><td id="u-match"></td></tr>
+        <tr><td>whole-word hits</td><td id="u-whole"></td></tr>
+        <tr><th rowspan="2">D<sub>1</sub></th><td>max lag-1 absolute Pearson</td><td id="u-lag"></td></tr>
+        <tr><td>max pair absolute Pearson</td><td id="u-pair"></td></tr>
+      </tbody>
+    </table>
+  </section>
   <script src="app.js"></script>
 </body>
 </html>

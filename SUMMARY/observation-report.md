@@ -46,20 +46,36 @@ The independent Python reading of the same log reports max position chi-square 1
 | Artifact | SHA-256 |
 | --- | --- |
 | `bin/itpok-observe` | `7381bfb9d89ee399996e24b493a198182dcf974683d749d8fa6fc11b6ac6c3ce` |
-| `wasm/observe.wasm` | `3ed9ac36acc4c248bd63a6175b0d83bc950154ec98c612112dc32dae4644b65f` |
+| `wasm/observe.wasm` | `0a5868d637c9348ac131764861184966e75fe6cdad13fac89d6f8ac4762b41b4` |
 | `logs/proof-100000.ndjson` | `d301d60d1b1c080483236b62b93e5b2e0305a2b42d42ce40b7e5e0ef5979f59e` |
 
-The native binary is the macOS arm64 executable that wrote the log through `--count 100000`. The WASM module is the recorder served to the browser. A fetch of `https://itpok-observation-lab.wasmer.app/observe.wasm` returned the same WASM SHA-256.
+The native binary is the macOS arm64 executable that wrote the shipped log through `--count 100000`. The WASM module is the recorder the page instantiates. `run(count)` writes one JSON object per line, and `log_ptr` together with `log_len` expose that buffer. The shipped log is the native recorder's 100000-line file. The module transcript is the buffer from a separate run of that same public tuple schema.
+
+## Browser page
+
+The page sections, in order, are Mechanisms, Definitions, Transcript, Results, and Unicity. The sticky contents row names those sections. Exposition stays in a reading column. The transcript pane is full width, monospace, `white-space: pre`, and `overflow-x: auto`. It shows the first 200 lines, each with a zero-based index. The legend names nonce, offsets, witnesses, and the pass bit. The download writes the module buffer to `proof-<count>.ndjson`.
+
+Mechanisms. On each transaction the module applies a fresh mask and forms z_t = (y_t + m_t) mod 70. The published tuple carries the nonce, the offsets, the witnesses, and the pass bit bound to that nonce. The raw word and the mask stay inside the module.
+
+Definitions. The profile is q = 70 and n = 64. The frequency check is a per-position chi-square on 70 bins, with expectation 69 and band 160. The correlation check is lag-1 Pearson and the 32 pairs from seed `0x4954504F4B`, read against 8/sqrt(N). Unicity distance has the form U ≈ H(K)/D. Theorem 5 states I(X; L_N) = 0 and H(X | L_N) = H(X) under a root-independent kernel. The detection scale is sqrt(70/N).
+
+Results. The frequency card reads the max and mean position chi-square against band 160 and expectation 69, the modal match rate against 1/70, and the whole-word hits. The correlation card reads the max lag-1 and max pair absolute Pearson against 8/sqrt(N). The figures come from the module summary for the run just completed.
+
+Unicity. D_0 = log2(70) − Ĥ(Z_t) is the reading of the frequency card. D_1 is dependence across positions and successive lines, which is the reading of the correlation card. The pass bit is constant and bound to the nonce, so the bit adds no root bit. With both terms at the null, U ≈ H(K)/(D_0+D_1) has no positive denominator from this log. The card prints the six figures from the run beside those two terms. Inside the detection scale, this transcript does not feed the unicity formula a redundancy, and the sample does not replace Theorem 4 or Theorem 5.
+
+The module run at 10000 lines, read back by `analyze.py`, agreed on max position chi-square 87.9380000000, mean position chi-square 67.7775625000, max lag-1 absolute correlation 0.0217749474, and max pair absolute correlation 0.0172751362. That reading had `schema_ok` 1, `nonce_bound` 1, `validation_ones` 10000, and `inside_null` 1. The module summary at 100000 lines reported max position chi-square 108.3132000000, mean position chi-square 71.9428625000, max lag-1 absolute correlation 0.0088981537, max pair absolute correlation 0.0093079424, modal match rate 0.0142514063 against null rate 0.0142857143, whole-word hits 0, and `inside_null` 1. The module run at 200000 lines reported 99343020 log bytes, max position chi-square 98.4482000000, max lag-1 absolute correlation 0.0059423787, max pair absolute correlation 0.0045436819, whole-word hits 0, and `inside_null` 1, inside a 153747456-byte memory.
+
+`node tests/wasm_sample.mjs wasm/observe.wasm 200` printed `PASS line_count 200`, `PASS one-line-json`, `PASS nonce-binding`, and `PASS preview 200`. `python3 -m unittest discover -s tests -v` ran 12 tests, all passing.
 
 ## Wasmer
 
 Public URL: https://itpok-observation-lab.wasmer.app
 
-HTTP status of a fetch of that URL: 200.
+HTTP status of a fetch of that URL: 200. The response on 2026-12-06 20:08:09 GMT was HTTP/2 200, request id `28b1f1a4-5cc3-43ff-9b5b-4a1ee13791d2`, edge version `dav_2qMIbt4uwXzr`. The same fetch of `observe.wasm` returned SHA-256 `0a5868d637c9348ac131764861184966e75fe6cdad13fac89d6f8ac4762b41b4`.
 
-App id: `da_Ra7IetdUo9dN`. Active version: `v2` (`dav_Ra7Iet1uNLVz`). Package: `soltrinox/itpok-observation-lab@0.1.1`.
+App id: `da_Ra7IetdUo9dN`. Active version: `v3` (`dav_2qMIbt4uwXzr`). Package: `soltrinox/itpok-observation-lab@0.1.2`.
 
-The page accepts 10000, 100000, and 200000. It runs the WASM recorder and displays the line count, the frequency and correlation statistics, and one sample tuple.
+The page accepts 10000, 100000, and 200000. It runs the WASM recorder. The sticky contents row lists Mechanisms, Definitions, Transcript, Results, and Unicity. The transcript pane shows the first 200 one-line tuples from the module buffer, and the download saves the full buffer.
 
 Deploy command and result:
 
@@ -70,6 +86,8 @@ App itpok-observation-lab (soltrinox) deployed successfully.
 Live: https://itpok-observation-lab.wasmer.app
 Deployment complete
 ```
+
+`wasmer app version list` shows v3 created 2026-12-06T20:07:58.945912Z with id `dav_2qMIbt4uwXzr`.
 
 ## GitHub
 
