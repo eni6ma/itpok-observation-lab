@@ -1,0 +1,6 @@
+kind: wasmer.io/App.v0
+name: itpok-observation-lab
+owner: soltrinox
+package: .
+debug: false
+app_id: da_Ra7IetdUo9dN
