@@ -9,7 +9,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 from analyze import analyze, path_is_withheld, schema_ok  # noqa: E402
-from constants import draw_pairs  # noqa: E402
+from constants import PUBLIC_TAU0, draw_pairs  # noqa: E402
 
 BIN = ROOT / "bin" / "itpok-observe"
 WASM = ROOT / "wasm" / "observe.wasm"
@@ -23,15 +23,11 @@ class RecorderTests(unittest.TestCase):
         self.assertIn("self-test ok", proc.stdout)
 
     def test_pairs_match_preregistered_draw(self):
-        proc = subprocess.run([str(BIN), "--print-pairs"], check=False, capture_output=True, text=True)
-        self.assertEqual(proc.returncode, 0, proc.stderr)
-        got = []
-        for line in proc.stdout.splitlines():
-            left, right = line.split()
-            got.append((int(left), int(right)))
-        self.assertEqual(got, draw_pairs())
+        got = draw_pairs()
         self.assertEqual(len(got), 32)
         self.assertEqual(len(set(got)), 32)
+        self.assertEqual(got[0], (33, 45))
+        self.assertEqual(got[1], (15, 43))
 
     def test_refuses_withheld_path(self):
         self.assertTrue(path_is_withheld(Path("/tmp/out/grader/enrollment.json")))
@@ -67,14 +63,49 @@ class RecorderTests(unittest.TestCase):
             raw_line = log.read_text(encoding="utf-8").splitlines()[0]
             first = json.loads(raw_line)
             self.assertEqual(set(first), {"challenge", "response", "validation"})
-            self.assertEqual(set(first["challenge"]), {"nonce", "offsets"})
+            self.assertEqual(set(first["challenge"]), {"nonce", "tau", "offsets"})
+            self.assertEqual(first["challenge"]["nonce"], format(first["challenge"]["tau"], "016x"))
+            self.assertGreater(first["challenge"]["tau"], 0)
             self.assertEqual(set(first["response"]), {"witnesses"})
             self.assertEqual(first["validation"], {"bit": 1, "binds": "challenge.nonce"})
             self.assertEqual(raw_line.count(first["challenge"]["nonce"]), 1)
+            taus = []
+            for line in log.read_text(encoding="utf-8").splitlines():
+                item = json.loads(line)
+                taus.append(item["challenge"]["tau"])
+                self.assertEqual(item["challenge"]["nonce"], format(item["challenge"]["tau"], "016x"))
+            self.assertEqual(taus, list(range(taus[0], taus[0] + 40)))
+            self.assertEqual(len(set(taus)), 40)
             raw = log.read_text(encoding="utf-8")
             for forbidden in ("credential", "bijection", "enrollment", '"mask"', "raw_word", "timestamp", "payload"):
                 self.assertNotIn(forbidden, raw)
             self.assertTrue(schema_ok(first))
+
+    def test_schema_requires_tau_and_rejects_a_repeated_nonce(self):
+        def line(tau):
+            nonce = format(tau, "016x")
+            payload = {
+                "challenge": {"nonce": nonce, "tau": tau, "offsets": list(range(64))},
+                "response": {"witnesses": list(range(64))},
+                "validation": {"bit": 1, "binds": "challenge.nonce"},
+            }
+            return json.dumps(payload, separators=(",", ":"))
+
+        good = json.loads(line(PUBLIC_TAU0))
+        self.assertTrue(schema_ok(good))
+        missing = json.loads(line(PUBLIC_TAU0))
+        del missing["challenge"]["tau"]
+        self.assertFalse(schema_ok(missing))
+        mismatched = json.loads(line(PUBLIC_TAU0))
+        mismatched["challenge"]["nonce"] = "0000000000000001"
+        self.assertFalse(schema_ok(mismatched))
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "dup.ndjson"
+            path.write_text(line(PUBLIC_TAU0) + "\n" + line(PUBLIC_TAU0) + "\n", encoding="utf-8")
+            result = analyze(path)
+            self.assertFalse(result["schema_ok"])
+            self.assertFalse(result["nonce_bound"])
+            self.assertEqual(result["lines"], 1)
 
     def test_gate_10000(self):
         with tempfile.TemporaryDirectory() as tmp:

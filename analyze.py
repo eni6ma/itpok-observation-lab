@@ -73,6 +73,11 @@ def schema_ok(obj):
             return False
     if not hex_ok(challenge["nonce"], 16):
         return False
+    tau = challenge["tau"]
+    if not is_int(tau) or tau <= 0:
+        return False
+    if challenge["nonce"] != format(tau, "016x"):
+        return False
     return True
 
 
@@ -218,6 +223,8 @@ def analyze(path):
     schema = True
     bound = True
     validation_ones = 0
+    seen_tau = set()
+    seen_nonce = set()
     with candidate.open("r", encoding="utf-8") as handle:
         for raw in handle:
             raw = raw.rstrip("\n")
@@ -232,6 +239,14 @@ def analyze(path):
                 schema = False
                 bound = False
                 break
+            tau = obj["challenge"]["tau"]
+            nonce = obj["challenge"]["nonce"]
+            if tau in seen_tau or nonce in seen_nonce:
+                schema = False
+                bound = False
+                break
+            seen_tau.add(tau)
+            seen_nonce.add(nonce)
             validation_ones += 1
             witnesses = obj["response"]["witnesses"]
             for pos, value in enumerate(witnesses):

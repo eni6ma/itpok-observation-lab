@@ -10,13 +10,13 @@
   <header class="mast column">
     <p class="return"><a href="/">The argument</a></p>
     <h1>ITPOK observation lab</h1>
-    <p class="lede">This page runs the included recorder at 10000, 100000, or 200000 transactions. Mechanisms and definitions precede the transcript, the frequency check, the correlation check, and the unicity reading of those checks. Zenodo <a href="https://doi.org/10.5281/zenodo.24900852">10.5281/zenodo.24900852</a>. Figshare <a href="https://doi.org/10.6084/m9.figshare.35235277.v1">10.6084/m9.figshare.35235277.v1</a>.</p>
+    <p class="lede">This page adds proofs from the included recorder in steps of 100, 1000, and 10000. The transcript, the frequency check, the correlation check, and the unicity reading follow those additions. Zenodo <a href="https://doi.org/10.5281/zenodo.24900852">10.5281/zenodo.24900852</a>. Figshare <a href="https://doi.org/10.6084/m9.figshare.35235277.v1">10.6084/m9.figshare.35235277.v1</a>.</p>
   </header>
 
   <main class="column stack">
     <details id="mechanisms" class="panel" open>
       <summary>Mechanisms</summary>
-      <p>On each transaction the module applies a fresh mask and forms the published residue <var>z</var><sub><var>t</var></sub> = (<var>y</var><sub><var>t</var></sub> + <var>m</var><sub><var>t</var></sub>) mod 70. The published tuple carries <code>challenge.nonce</code>, <code>challenge.offsets</code>, <code>response.witnesses</code>, and a validation object whose bit is 1 and whose binds field names <code>challenge.nonce</code>. The raw word and the mask stay inside the module.</p>
+      <p>Each added proof selects one point from the compiled Poisson disk and folds that point by the line's microsecond timestamp. <code>challenge.tau</code> is that integer. <code>challenge.nonce</code> is the same integer written as sixteen lowercase hexadecimal digits. <code>challenge.offsets</code> holds the 64 Horner residues of the selected point at that timestamp, reduced into 0..69. <code>response.witnesses</code> holds the 64 released residues <var>z</var><sub><var>t</var></sub> = (<var>y</var><sub><var>t</var></sub> + <var>m</var><sub><var>t</var></sub>) mod 70. <code>validation.bit</code> is 1 and <code>validation.binds</code> is the string <code>challenge.nonce</code>. The module starts at tau 1700000000000000, and each added line uses the next microsecond. The disk, the coordinates, the seed, the Horner accumulators, the raw word, and the mask stay inside the module. The transcript is the observer's view. The fold is not shown.</p>
     </details>
 
     <details id="definitions" class="panel" open>
@@ -27,19 +27,10 @@
     </details>
 
     <div class="controls">
-      <label class="field" for="count">Transaction count
-        <input id="count" type="number" value="100000" min="10000" step="1" list="counts">
-      </label>
-      <datalist id="counts">
-        <option value="10000"></option>
-        <option value="100000"></option>
-        <option value="200000"></option>
-      </datalist>
       <div class="actions">
-        <button type="button" class="primary" id="run">Run observation</button>
-        <button type="button" data-count="10000">10000</button>
-        <button type="button" data-count="100000">100000</button>
-        <button type="button" data-count="200000">200000</button>
+        <button type="button" class="primary" data-add="100">Add 100</button>
+        <button type="button" data-add="1000">Add 1000</button>
+        <button type="button" data-add="10000">Add 10000</button>
       </div>
     </div>
     <p id="status" role="status"></p>
@@ -52,9 +43,10 @@
     </div>
 
     <section id="panel-transcript" class="tabpanel" role="tabpanel" aria-labelledby="tab-transcript">
-      <p>The pane lists the first 200 lines of the module buffer. Each line is one JSON object. The integer at the left is the zero-based index of that line. A line index jumps within the buffer. A nonce filters the buffer. The download writes the full buffer to <code>proof-&lt;count&gt;.ndjson</code>. The pane and the download both read that buffer.</p>
+      <p>The pane lists the latest 200 lines of the module buffer. Each line is one JSON object. The integer at the left is the zero-based index of that line. A line index jumps within the buffer. A nonce filters the buffer. The download writes the full buffer to <code>proof-&lt;count&gt;.ndjson</code>. The pane scrolls sideways. The pane and the download both read that buffer.</p>
       <ul class="legend">
-        <li><code>nonce</code>: <code>challenge.nonce</code>, sixteen hexadecimal characters, once on the line.</li>
+        <li><code>nonce</code>: <code>challenge.nonce</code>, sixteen lowercase hexadecimal digits, equal to <code>challenge.tau</code>, once on the line.</li>
+        <li><code>tau</code>: <code>challenge.tau</code>, the microsecond integer for that line.</li>
         <li><code>offsets</code>: <code>challenge.offsets</code>, 64 integers in 0..69.</li>
         <li><code>witnesses</code>: <code>response.witnesses</code>, the released masked residues.</li>
         <li><code>pass bit</code>: <code>validation.bit</code>, the constant 1, with <code>validation.binds</code> set to <code>challenge.nonce</code>.</li>
@@ -107,8 +99,9 @@
     </section>
 
     <section id="panel-unicity" class="tabpanel" role="tabpanel" aria-labelledby="tab-unicity" hidden>
-      <p>The pass bit is constant and bound to the nonce, so the bit adds no root bit. With both terms at the null, <span class="eq"><var>U</var> ≈ <var>H</var>(<var>K</var>)/(<var>D</var><sub>0</sub> + <var>D</var><sub>1</sub>)</span> has no positive denominator from this log.</p>
-      <p>Inside the detection scale, this transcript does not feed the unicity formula a redundancy, and the sample does not replace Theorem 4 or Theorem 5.</p>
+      <p>The pass bit is constant and bound to the nonce, so the bit adds no root bit. <var>H</var>(<var>K</var>) is not a field of the transcript.</p>
+      <p id="unicity-rule">This transcript supplies no positive denominator.</p>
+      <p>Inside the detection scale, this transcript does not replace Theorem 4 or Theorem 5.</p>
       <p id="unicity-pending">The six figures appear after a run.</p>
       <div class="table-wrap" id="unicity-table" hidden>
         <table>

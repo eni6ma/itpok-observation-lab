@@ -1,0 +1,18 @@
+#!/bin/sh
+set -eu
+ROOT=$(CDPATH= cd -- "$(dirname "$0")" && pwd)
+os=$(uname -s)
+arch=$(uname -m)
+case "$os:$arch" in
+  Darwin:arm64)
+    bin="$ROOT/bin/itpok-observe-darwin-arm64"
+    ;;
+  Linux:x86_64)
+    bin="$ROOT/bin/itpok-observe-linux-amd64"
+    ;;
+  *)
+    echo "unsupported host $os $arch" >&2
+    exit 1
+    ;;
+esac
+exec "$bin" "$@"

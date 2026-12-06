@@ -1,4 +1,4 @@
-const ALLOWED = new Set([10000, 100000, 200000]);
+const CAP = 200000;
 const MATCH_BAND = 0.005;
 const NONCE_AT = 23;
 const NONCE_LEN = 16;
@@ -118,6 +118,15 @@ function fillRun(summary) {
   document.getElementById("correlation-card").hidden = false;
   document.getElementById("unicity-pending").hidden = true;
   document.getElementById("unicity-table").hidden = false;
+  const rule = document.getElementById("unicity-rule");
+  if (rule) {
+    const left = !maxInside || !matchInside || !wholeInside || !lagInside || !pairInside;
+    if (left) {
+      rule.innerHTML = "<span class=\"eq\"><var>U</var> ≈ <var>H</var>(<var>K</var>)/(<var>D</var><sub>0</sub>+<var>D</var><sub>1</sub>)</span>";
+    } else {
+      rule.textContent = "This transcript supplies no positive denominator.";
+    }
+  }
 }
 
 function downloadBuffer(exp, count) {
@@ -174,6 +183,11 @@ function windowFrom(ranges, start) {
   return out;
 }
 
+function latestWindow(ranges) {
+  const start = Math.max(0, ranges.length - PREVIEW);
+  return windowFrom(ranges, start);
+}
+
 function nonceHit(mem, lineStart, needle) {
   const n = needle.length;
   if (n === 0 || n > NONCE_LEN) {
@@ -199,7 +213,6 @@ function nonceHit(mem, lineStart, needle) {
 async function boot() {
   const status = document.getElementById("status");
   const pane = document.getElementById("transcript-pane");
-  const countInput = document.getElementById("count");
   const download = document.getElementById("download");
   const lineJump = document.getElementById("line-jump");
   const nonceFilter = document.getElementById("nonce-filter");
@@ -274,8 +287,8 @@ async function boot() {
     const raw = nonceFilter.value.trim().toLowerCase();
     if (!raw) {
       matchedCount = lineRanges.length;
-      renderIndexes(windowFrom(lineRanges, 0));
-      status.textContent = "Line count " + exp.line_count() + ". The pane shows the first 200 lines. The download contains the full buffer.";
+      renderIndexes(latestWindow(lineRanges));
+      status.textContent = "Line count " + exp.line_count() + ". The pane shows the latest 200 lines. The download contains the full buffer.";
       return;
     }
     const needle = [];
@@ -298,7 +311,7 @@ async function boot() {
     } else if (matchedCount <= PREVIEW) {
       status.textContent = "The nonce filter matched " + matchedCount + " lines.";
     } else {
-      status.textContent = "The nonce filter matched " + matchedCount + " lines. The pane lists the first " + PREVIEW + ".";
+      status.textContent = "The nonce filter matched " + matchedCount + " lines. The pane lists the first " + PREVIEW + " matches.";
     }
   }
 
@@ -335,29 +348,29 @@ async function boot() {
     status.textContent = "The recorder module did not instantiate.";
     return;
   }
-  if (typeof exp.log_ptr !== "function" || typeof exp.log_len !== "function") {
+  if (typeof exp.reset !== "function" || typeof exp.add !== "function" || typeof exp.log_ptr !== "function" || typeof exp.log_len !== "function") {
     status.textContent = "The recorder module did not export the transcript buffer.";
     return;
   }
+  if (exp.reset() !== 0) {
+    status.textContent = "The recorder did not reset.";
+    return;
+  }
 
-  async function runCount(count) {
-    if (!ALLOWED.has(count)) {
-      status.textContent = "The page accepts 10000, 100000, or 200000 transactions.";
-      pane.replaceChildren();
-      displayed = [];
-      lineRanges = [];
-      download.disabled = true;
-      lastCount = 0;
+  async function addProofs(step) {
+    const before = exp.line_count();
+    const room = CAP - before;
+    if (room <= 0) {
+      status.textContent = "The buffer holds " + CAP + " lines.";
       return;
     }
-    status.textContent = "Running the recorder for " + count + " transactions.";
-    pane.replaceChildren();
-    displayed = [];
+    const count = Math.min(step, room);
+    status.textContent = "Adding " + count + " proofs.";
     download.disabled = true;
     await new Promise((resolve) => setTimeout(resolve, 30));
     let rc;
     try {
-      rc = exp.run(count);
+      rc = exp.add(count);
     } catch (err) {
       status.textContent = "The recorder stopped before writing the transcript.";
       return;
@@ -376,23 +389,18 @@ async function boot() {
     }
     lineRanges = buildRanges(exp);
     nonceFilter.value = "";
-    renderIndexes(windowFrom(lineRanges, 0));
+    renderIndexes(latestWindow(lineRanges));
     fillRun(summary);
     document.getElementById("mechanisms").open = false;
     document.getElementById("definitions").open = false;
-    lastCount = count;
+    lastCount = exp.line_count();
     download.disabled = false;
-    status.textContent = "Line count " + exp.line_count() + ". The pane shows the first 200 lines. The download contains the full buffer.";
+    status.textContent = "Line count " + lastCount + ". The pane shows the latest 200 lines. The download contains the full buffer. The transcript is the observer's view. The fold is not shown.";
   }
 
-  document.getElementById("run").addEventListener("click", () => {
-    runCount(Number(countInput.value));
-  });
-  for (const button of document.querySelectorAll("button[data-count]")) {
+  for (const button of document.querySelectorAll("button[data-add]")) {
     button.addEventListener("click", () => {
-      const count = Number(button.getAttribute("data-count"));
-      countInput.value = String(count);
-      runCount(count);
+      addProofs(Number(button.getAttribute("data-add")));
     });
   }
   download.addEventListener("click", () => {

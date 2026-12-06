@@ -18,9 +18,10 @@ MATCH_NULL = 1.0 / Q
 MATCH_BAND = 0.005
 COUNT_MAX = 200000
 MASK64 = (1 << 64) - 1
+PUBLIC_TAU0 = 1700000000000000
 
 TOP_KEYS = frozenset({"challenge", "response", "validation"})
-CHALLENGE_KEYS = frozenset({"nonce", "offsets"})
+CHALLENGE_KEYS = frozenset({"nonce", "tau", "offsets"})
 RESPONSE_KEYS = frozenset({"witnesses"})
 VALIDATION_KEYS = frozenset({"bit", "binds"})
 
