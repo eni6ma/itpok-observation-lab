@@ -15,7 +15,7 @@ The public research laboratory investigates the distribution of released challen
 | Frequency | Individual challenge and witness distributions, normalized counts, standardized residuals, chi-square and entropy tables, frequency heatmap, fixed public holdout predictor |
 | Correlation | All lag-one coefficients, registered pairs, exploratory full matrix, selected position / lag / challenge relationship, categorical joint heatmap, sampled scatter and plug-in MI |
 | Falsification | Ten reproducible and clearly synthetic controls for bias, correlation, hidden joint dependence, delayed effects, and duplicate nonces |
-| Information theory | Binary entropy, candidate posterior, conditional entropy, mutual information, unicity, and single-root guessing |
+| Information theory | Binary entropy, candidate posterior, conditional entropy, mutual information, unicity, the withheld-pad condition, and single-root guessing |
 
 All interactive plots are generated locally as SVG. The static web interface requires no npm installation, external chart CDN, account, API key, or source circuit. An archive can be analyzed even when the recorder module is unavailable. The included 19-record archive is the supplied 64-position excerpt (display indices removed); it is not generated on page load.
 
@@ -32,6 +32,18 @@ For a nondegenerate prior this entails no finite unicity point from that channel
 - Rosario–Wang observation preprint: [Zenodo 10.5281/zenodo.24900852](https://doi.org/10.5281/zenodo.24900852), [Figshare 10.6084/m9.figshare.35235277.v1](https://doi.org/10.6084/m9.figshare.35235277.v1).
 - Public white paper: [Zenodo 10.5281/zenodo.24906268](https://doi.org/10.5281/zenodo.24906268), [Figshare 10.6084/m9.figshare.35235634.v1](https://doi.org/10.6084/m9.figshare.35235634.v1).
 - Claude E. Shannon, *Communication Theory of Secrecy Systems*, Bell System Technical Journal, 1949: [doi:10.1002/j.1538-7305.1949.tb00928.x](https://doi.org/10.1002/j.1538-7305.1949.tb00928.x).
+
+## Withheld pad
+
+Perfect secrecy requires a withheld key \(K\) with \(H(K)\ge H(M)\), uniform and independent of the message \(M\), and absent from the observer tape, so that \(P(M=m\mid C=c)=P(M=m)\). The one-time pad is \(C=M\oplus K\) with that withheld \(K\).
+
+The prover may choose a bookend count. That count hides alignment. Its entropy is at most \(\log_2\) of the size of the count range. The count is not the pad.
+
+Symbols that appear on the tape are part of \(C\). Transmission length is not \(H(K)\).
+
+On this published profile the tape is the timestamp, three labeled offsets, three labeled witnesses, and the pass bit. Bookends are deferred. The histogram result on the labeled residues is a different mechanism from a withheld pad. Frequency and correlation on that tape do not open the commitment. They also do not, by themselves, prove \(I(M;C)=0\) for a pad that this profile does not apply.
+
+Classical and quantum evaluation of a function of a tape independent of \(M\) leaves the posterior on \(M\) equal to the prior. That statement is scoped to this tape. It does not say the published binary, which contains the disk, is outside the observer experiment.
 
 ## Public profiles
 
