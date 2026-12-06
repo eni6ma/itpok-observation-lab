@@ -51,9 +51,11 @@ The independent Python reading of the same log reports max position chi-square 1
 
 The native binary is the macOS arm64 executable that wrote the shipped log through `--count 100000`. The WASM module is the recorder the page instantiates. `run(count)` writes one JSON object per line, and `log_ptr` together with `log_len` expose that buffer. The shipped log is the native recorder's 100000-line file. The module transcript is the buffer from a separate run of that same public tuple schema.
 
-## Browser page
+## Browser pages
 
-The page sections, in order, are Mechanisms, Definitions, Transcript, Results, and Unicity. The sticky contents row names those sections. Exposition stays in a reading column. The transcript pane is full width, monospace, `white-space: pre`, and `overflow-x: auto`. It shows the first 200 lines, each with a zero-based index. The legend names nonce, offsets, witnesses, and the pass bit. The download writes the module buffer to `proof-<count>.ndjson`.
+The site has two routes. `/` carries the Rosario–Wang argument in one centered column. The first screen states the title, the December 6, 2026 line, and the central thesis. The call to action reads Open the lab and links to `/lab/`. Sections 1–13, the conclusion, and the source list are disclosure panels. Equations are HTML in the page. The home page omits the sealed-envelope sentence from section 2 and the four-position clock sentence from section 5. The probability tables remain. The fetch of `/` on 2026-12-06 20:46:38 GMT contained neither `envelope` nor `clock`.
+
+`/lab/` keeps the recorder. Mechanisms and definitions are disclosure panels, open on the first visit and closed after a run. Tabs divide the instrument into Transcript, Frequency, Correlation, and Unicity. The transcript pane is monospace, `white-space: pre`, and `overflow-x: auto`. It shows the first 200 lines, each with a zero-based index. The line-index field jumps to an index. The nonce field filters the buffer. The legend names nonce, offsets, witnesses, and the pass bit. The download writes the module buffer, through `log_ptr` and `log_len`, to `proof-<count>.ndjson`. The module fetch is `/observe.wasm`.
 
 Mechanisms. On each transaction the module applies a fresh mask and forms z_t = (y_t + m_t) mod 70. The published tuple carries the nonce, the offsets, the witnesses, and the pass bit bound to that nonce. The raw word and the mask stay inside the module.
 
@@ -71,11 +73,11 @@ The module run at 10000 lines, read back by `analyze.py`, agreed on max position
 
 Public URL: https://itpok-observation-lab.wasmer.app
 
-HTTP status of a fetch of that URL: 200. The response on 2026-12-06 20:08:09 GMT was HTTP/2 200, request id `28b1f1a4-5cc3-43ff-9b5b-4a1ee13791d2`, edge version `dav_2qMIbt4uwXzr`. The same fetch of `observe.wasm` returned SHA-256 `0a5868d637c9348ac131764861184966e75fe6cdad13fac89d6f8ac4762b41b4`.
+HTTP status of `/` on 2026-12-06 20:46:38 GMT: HTTP/2 200, request id `7efaa779-3c0c-4e35-a68b-21939e89abd3`, edge version `dav_K1EIZtBuDPWM`. HTTP status of `/lab/` at the same time: HTTP/2 200, request id `9962871a-e9df-4a63-9561-d588446f454e`, edge version `dav_K1EIZtBuDPWM`. The same fetch of `observe.wasm` returned SHA-256 `0a5868d637c9348ac131764861184966e75fe6cdad13fac89d6f8ac4762b41b4`. The fetch of `/rosario-wang-public-white-paper.pdf` returned HTTP 200.
 
-App id: `da_Ra7IetdUo9dN`. Active version: `v3` (`dav_2qMIbt4uwXzr`). Package: `soltrinox/itpok-observation-lab@0.1.2`.
+App id: `da_Ra7IetdUo9dN`. Active version: `v4` (`dav_K1EIZtBuDPWM`). Package: `soltrinox/itpok-observation-lab@0.1.3`.
 
-The page accepts 10000, 100000, and 200000. It runs the WASM recorder. The sticky contents row lists Mechanisms, Definitions, Transcript, Results, and Unicity. The transcript pane shows the first 200 one-line tuples from the module buffer, and the download saves the full buffer.
+`/` carries the argument. The call to action reads Open the lab and links to `/lab/`. `/lab/` accepts 10000, 100000, and 200000. It runs the WASM recorder. Tabs list Transcript, Frequency, Correlation, and Unicity. The transcript pane shows the first 200 one-line tuples from the module buffer, and the download saves the full buffer.
 
 Deploy command and result:
 
@@ -87,7 +89,7 @@ Live: https://itpok-observation-lab.wasmer.app
 Deployment complete
 ```
 
-`wasmer app version list` shows v3 created 2026-12-06T20:07:58.945912Z with id `dav_2qMIbt4uwXzr`.
+`wasmer app version list` shows v4 created 2026-12-06T20:46:28.744154Z with id `dav_K1EIZtBuDPWM`.
 
 ## GitHub
 

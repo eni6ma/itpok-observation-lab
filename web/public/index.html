@@ -3,182 +3,267 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>ITPOK observation lab</title>
-  <style>
-    body {
-      margin: 0;
-      color: #1c1c1c;
-      background: #fff;
-      font-family: "Iowan Old Style", Palatino, Georgia, serif;
-      line-height: 1.45;
-    }
-    .read {
-      max-width: 46rem;
-      margin: 0 auto;
-      padding: 0 1rem;
-    }
-    h1 { font-size: 1.6rem; font-weight: 600; margin: 1.4rem 0 0.6rem; }
-    h2 { font-size: 1.25rem; font-weight: 600; margin: 1.6rem 0 0.5rem; }
-    h3 { font-size: 1.05rem; font-weight: 600; margin: 0 0 0.5rem; }
-    a { color: #1a365d; }
-    code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.92em; }
-    .contents {
-      position: sticky;
-      top: 0;
-      z-index: 2;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.75rem 1.25rem;
-      padding: 0.7rem 1rem;
-      background: #faf8f4;
-      border-bottom: 1px solid #e4e0d8;
-    }
-    section { scroll-margin-top: 3.2rem; }
-    label { display: block; margin: 1rem 0 0.4rem; }
-    input { font: inherit; padding: 0.3rem 0.4rem; width: 10rem; }
-    button { font: inherit; margin: 0.4rem 0.4rem 0.4rem 0; padding: 0.35rem 0.7rem; }
-    .legend { padding-left: 1.2rem; }
-    .legend li { margin: 0.25rem 0; }
-    #transcript-pane {
-      white-space: pre;
-      overflow-x: auto;
-      overflow-y: auto;
-      max-height: 32rem;
-      width: 100%;
-      box-sizing: border-box;
-      margin: 0.6rem 0 0;
-      padding: 1rem;
-      background: #f4f1ea;
-      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      font-size: 0.8rem;
-      line-height: 1.35;
-    }
-    .cards {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 1rem;
-      margin: 1rem 0 1.4rem;
-    }
-    .card { background: #f4f1ea; padding: 0.9rem 1rem 1rem; }
-    dl { margin: 0; }
-    dt { font-weight: 600; margin-top: 0.55rem; }
-    dd { margin: 0.15rem 0 0; font-variant-numeric: tabular-nums; }
-    table { width: 100%; border-collapse: collapse; margin: 0.8rem 0 1.4rem; }
-    th, td { text-align: left; vertical-align: top; padding: 0.35rem 0.5rem; border-bottom: 1px solid #e4e0d8; }
-    th { font-weight: 600; }
-    @media (max-width: 720px) {
-      .cards { grid-template-columns: 1fr; }
-    }
-  </style>
+  <title>Beyond Computational Hardness</title>
+  <link rel="stylesheet" href="/theme.css">
 </head>
 <body>
-  <header class="read">
-    <h1>ITPOK observation lab</h1>
-    <p>This page runs the included recorder at 10000, 100000, or 200000 transactions. The sections state the mechanism, the definitions, the transcript, the two checks, and the unicity reading of those checks. Zenodo <a href="https://doi.org/10.5281/zenodo.24900852">10.5281/zenodo.24900852</a>. Figshare <a href="https://doi.org/10.6084/m9.figshare.35235277.v1">10.6084/m9.figshare.35235277.v1</a>.</p>
+  <header class="mast column">
+    <p class="kicker">December 6, 2026</p>
+    <h1>Beyond Computational Hardness: Why Artificial Intelligence Cannot Discover Information That Does Not Exist in the Channel</h1>
+    <p class="dek">ENI6MA, the Rosario–Wang Construction, and HTTP6: A New Foundation for Human and Automated Authentication in the Post-Quantum and Post-AI Era</p>
+    <p class="thesis"><strong>The central thesis:</strong> An artificial intelligence system, however intelligent, cannot extract information about a private credential from observations whose complete probability distribution is independent of that credential. The Rosario–Wang construction investigates how to establish this property for authentication. ENI6MA brings the construction into a proposed verification technology, and <a href="https://www.http6.org">HTTP6.org</a> extends its principles toward continuous, single-use, policy-bound authority for people, software, and autonomous machines.</p>
   </header>
-  <nav class="contents" aria-label="Contents">
-    <a href="#mechanisms">Mechanisms</a>
-    <a href="#definitions">Definitions</a>
-    <a href="#transcript">Transcript</a>
-    <a href="#results">Results</a>
-    <a href="#unicity">Unicity</a>
-  </nav>
 
-  <section id="mechanisms" class="read">
-    <h2>Mechanisms</h2>
-    <p>On each transaction the module applies a fresh mask and forms the published residue z<sub>t</sub> = (y<sub>t</sub> + m<sub>t</sub>) mod 70. The published tuple carries <code>challenge.nonce</code>, <code>challenge.offsets</code>, <code>response.witnesses</code>, and a validation object whose bit is 1 and whose binds field names <code>challenge.nonce</code>. The raw word and the mask stay inside the module.</p>
-  </section>
-
-  <section id="definitions" class="read">
-    <h2>Definitions</h2>
-    <p>The reference profile is q = 70 and n = 64. The frequency check computes one chi-square statistic on 70 bins at each of the 64 positions. The expectation of that statistic is 69, and the pre-registered band is 160. The correlation check computes the lag-1 Pearson coefficient at each position and the Pearson coefficient for 32 position pairs drawn from seed <code>0x4954504F4B</code>. The pre-registered Pearson band is 8/sqrt(N).</p>
-    <p>Unicity distance has the form U ≈ H(K)/D, where D is the redundancy in the observation. Theorem 5 states the identities I(X; L<sub>N</sub>) = 0 and H(X | L<sub>N</sub>) = H(X) under a root-independent kernel. The detection scale of the 70-bin frequency check on N lines is sqrt(70/N).</p>
-    <p id="scale-value"></p>
-  </section>
-
-  <section id="transcript">
-    <div class="read">
-      <h2>Transcript</h2>
-      <p>The pane lists the first 200 lines of the module buffer. Each line is one JSON object. The integer at the left is the zero-based index of that line. The download writes the full buffer to <code>proof-&lt;count&gt;.ndjson</code>. The pane and the download both read that buffer.</p>
-      <ul class="legend">
-        <li><code>nonce</code>: <code>challenge.nonce</code>, sixteen hexadecimal characters, once on the line.</li>
-        <li><code>offsets</code>: <code>challenge.offsets</code>, 64 integers in 0..69.</li>
-        <li><code>witnesses</code>: <code>response.witnesses</code>, the released masked residues.</li>
-        <li><code>pass bit</code>: <code>validation.bit</code>, the constant 1, with <code>validation.binds</code> set to <code>challenge.nonce</code>.</li>
+  <div class="band">
+    <div class="column band-inner">
+      <a class="cta" href="/lab/">Open the lab</a>
+      <ul class="papers">
+        <li><a href="https://github.com/eni6ma/itpok-observation-proof">eni6ma/itpok-observation-proof</a></li>
+        <li><a href="https://doi.org/10.5281/zenodo.24900852">10.5281/zenodo.24900852</a></li>
+        <li><a href="https://doi.org/10.6084/m9.figshare.35235277.v1">10.6084/m9.figshare.35235277.v1</a></li>
+        <li><a href="https://www.http6.org/read/docs/nist-markdown/Rosario_Wang_Consolidated_Formalization/">Rosario–Wang formalization</a></li>
+        <li><a href="https://www.http6.org/research/information-theoretic-security/">HTTP6 information-theoretic note</a></li>
+        <li><a href="/rosario-wang-public-white-paper.pdf">Public white paper</a></li>
       </ul>
-      <label for="count">Transaction count</label>
-      <input id="count" type="number" value="100000" min="10000" step="1" list="counts">
-      <datalist id="counts">
-        <option value="10000"></option>
-        <option value="100000"></option>
-        <option value="200000"></option>
-      </datalist>
-      <div>
-        <button type="button" id="run">Run observation</button>
-        <button type="button" data-count="10000">10000</button>
-        <button type="button" data-count="100000">100000</button>
-        <button type="button" data-count="200000">200000</button>
-        <button type="button" id="download" disabled>Download full buffer</button>
+    </div>
+  </div>
+
+  <main class="column stack">
+    <details class="panel">
+      <summary>1. The week artificial intelligence challenged the foundations of digital trust</summary>
+      <p>On December 5, 2026, <a href="https://openai.com/index/joint-statement-recent-advances-cryptography/">OpenAI and Anthropic issued a joint statement</a> confirming that researchers at both companies had independently identified weaknesses in cryptography used to protect the internet while testing unreleased artificial intelligence models. The discoveries concerned underlying mathematical relationships, rather than newly introduced programming errors. Both companies accelerated their own post-quantum migrations, targeting the first half of 2027, with critical systems moving earlier.</p>
+      <p>The announcement followed a <a href="https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/">December 2 advisory from the National Security Agency</a> urging national security system operators to accelerate modernization. On December 3, the <a href="https://blog.google/security/keeping-https-connections-safe-in-chrome/">Google Chrome security team</a> announced plans to distrust certificate authority keys using ECDSA P-256 beginning March 15, 2027. BleepingComputer subsequently <a href="https://www.bleepingcomputer.com/news/security/google-chrome-to-block-ecdsa-p-256-ca-certs-amid-cryptography-warnings/">reported</a> that cryptographer Bruce Schneier had received information suggesting a break involving P-256. The details and connection between these developments remained unconfirmed.</p>
+      <p>The laboratories emphasized that the undisclosed findings do not affect NIST's post-quantum standards and do not constitute an immediate public threat. A separate set of lattice research papers, disclosed November 30, was <a href="https://cirg.org/statements/1/">assessed by the Cryptography Incident Review Group</a> as having no practical attack against today's standardized parameters.</p>
+      <p>The significance of the week's news therefore extends beyond any single algorithm. Artificial intelligence can help discover mathematical shortcuts that alter the difficulty of attacking security systems. Quantum computers can change the capabilities available to execute certain attacks. Together, they place new pressure on the assumptions used to estimate how long cryptographic protections will remain effective.</p>
+      <p>This is the context in which the ENI6MA Rosario–Wang construction and HTTP6 deserve examination. Their research direction asks whether the fundamental protection of a private credential can rest on the information available to an observer rather than the difficulty of processing that information.</p>
+    </details>
+
+    <details class="panel">
+      <summary>2. Two fundamentally different ways to protect a secret</summary>
+      <p>Modern digital security can be understood through two different questions. The first is: how much work would someone need to recover a secret? The second is: what does the information available to that person reveal about the secret in the first place?</p>
+      <p>Computational cryptography addresses the first question. RSA, for example, exploits mathematical relationships involving large integers. Multiplying two primes is straightforward; recovering the original primes from their product can be extraordinarily difficult. Elliptic curve cryptography uses different relationships in which calculating a public value from a private scalar is easy, while reversing the operation is believed to require substantial effort.</p>
+      <p>These constructions are remarkable achievements. They make communication between strangers practical on a global network. Nevertheless, their protection depends on the best algorithms and computational capabilities available to an adversary. A breakthrough can alter the cost of an attack without changing the information already published.</p>
+      <p>Information-theoretic security addresses the second question. The observer receives a randomly generated number whose distribution is identical regardless of the protected number. More powerful computers may analyze the observation more quickly, but the observation provides no evidence favoring one possible secret over another.</p>
+      <p>This distinction is the foundation of the Rosario–Wang privacy argument. The aim is to construct an authentication exchange whose public evidence satisfies a private verification relationship while its released statistical distribution remains independent of the protected credential.</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Characteristic</th>
+              <th>Computational security</th>
+              <th>Information-theoretic credential privacy</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th>Fundamental protection</th>
+              <td>Computational difficulty</td>
+              <td>Statistical independence</td>
+            </tr>
+            <tr>
+              <th>Adversary considered</th>
+              <td>Computationally bounded</td>
+              <td>Computationally unbounded within the observation model</td>
+            </tr>
+            <tr>
+              <th>New algorithm</th>
+              <td>May reduce attack cost</td>
+              <td>Cannot create secret-dependent information from an independent view</td>
+            </tr>
+            <tr>
+              <th>Quantum computation</th>
+              <td>May change the difficulty of a problem</td>
+              <td>Cannot improve inference from the same independent classical record</td>
+            </tr>
+            <tr>
+              <th>Additional recordings</th>
+              <td>May supply useful attack evidence</td>
+              <td>Preserve prior uncertainty when the sequential privacy conditions hold</td>
+            </tr>
+          </tbody>
+        </table>
       </div>
-      <p id="status"></p>
-    </div>
-    <pre id="transcript-pane"></pre>
-  </section>
+      <p>The most important difference is that a successful information-theoretic argument is a statement about the evidence itself. It remains true across changes in the intelligence of the observer.</p>
+    </details>
 
-  <section id="results" class="read">
-    <h2>Results</h2>
-    <p>The cards report the frequency check and the correlation check on the transcript just written. The figures are the summary fields the module wrote for this run.</p>
-    <p id="results-pending">The cards fill after a run.</p>
-    <p id="results-head" hidden></p>
-    <div class="cards" id="result-cards" hidden>
-      <article class="card">
-        <h3>Frequency</h3>
-        <p>Position chi-square uses 70 bins. The band is 160 and the expectation under uniformity is 69. The modal match rate is the fraction of released residues that equal the word symbol held at that position inside the module, read against 1/70. Whole-word hits count the lines on which every position agrees with that word.</p>
-        <dl>
-          <dt>max position chi-square</dt>
-          <dd><span id="f-max"></span> against band <span id="f-band"></span></dd>
-          <dt>mean position chi-square</dt>
-          <dd><span id="f-mean"></span> against expectation <span id="f-expect"></span></dd>
-          <dt>modal match rate</dt>
-          <dd><span id="f-match"></span> against 1/70 = <span id="f-null"></span></dd>
-          <dt>whole-word hits</dt>
-          <dd id="f-whole"></dd>
-        </dl>
-      </article>
-      <article class="card">
-        <h3>Correlation</h3>
-        <p>Lag-1 Pearson is computed on successive lines at each position. Pair Pearson is computed on the 32 pairs drawn from seed <code>0x4954504F4B</code>. Both maxima are read against 8/sqrt(N).</p>
-        <dl>
-          <dt>max lag-1 absolute Pearson</dt>
-          <dd><span id="c-lag"></span> against 8/sqrt(N) = <span id="c-lag-ref"></span></dd>
-          <dt>max pair absolute Pearson</dt>
-          <dd><span id="c-pair"></span> against 8/sqrt(N) = <span id="c-pair-ref"></span></dd>
-        </dl>
-      </article>
-    </div>
-  </section>
+    <details class="panel">
+      <summary>3. Why a more intelligent machine cannot manufacture missing evidence</summary>
+      <p>Claude Shannon's 1949 paper, <a href="https://doi.org/10.1002/j.1538-7305.1949.tb00928.x">Communication Theory of Secrecy Systems</a>, formalized perfect secrecy. An observer learns nothing from a protected communication when receiving it leaves the probability of every possible secret unchanged.</p>
+      <p>Suppose there are four equally probable credentials. Before observing an authentication exchange, an outsider assigns each a 25 percent probability. If the entire exchange is statistically independent of the credential, the probabilities remain 25 percent afterward. The same is true after any number of further exchanges satisfying the same conditional independence requirements.</p>
+      <p>Information theory expresses this as:</p>
+      <p class="equation"><var>I</var>(<var>X</var>; <var>O</var>) = 0.</p>
+      <p>Here <var>X</var> represents the private credential, <var>O</var> represents the observable information, and <var>I</var> denotes mutual information. The equality states that knowing the observations does not reduce uncertainty about the credential. More generally, prior knowledge <var>B</var> can be included, giving <span class="eq"><var>I</var>(<var>X</var>; <var>O</var> ∣ <var>B</var>) = 0</span>: the observations add nothing to what the adversary already knows.</p>
+      <p>A frontier language model can discover a remarkable new relationship in a dataset. It can invent better statistical tests, automate mathematical reasoning, and propose efficient algorithms. Yet any inference it makes from an independent record must ultimately rely on information already present in that record, its prior knowledge, or another source.</p>
+      <p>This is why the argument extends beyond language models to statistical programs, future supercomputers, and quantum algorithms receiving the same classical archive. The observer can compute an unlimited number of functions of the observations. None can make those observations favor a particular secret when their conditional distributions are identical.</p>
+      <p>The conclusion is not a forecast of how long an attack will take. It is a statement that the specified evidence supplies no informational advantage.</p>
+    </details>
 
-  <section id="unicity" class="read">
-    <h2>Unicity</h2>
-    <p>Zero-order redundancy is D<sub>0</sub> = log<sub>2</sub>(70) − Ĥ(Z<sub>t</sub>). The frequency card is the reading of D<sub>0</sub>. Counts near the uniform expectation and a match rate at 1/70 leave no positive D<sub>0</sub>.</p>
-    <p>First-order redundancy D<sub>1</sub> is dependence across positions and across successive lines. The correlation card is the reading of D<sub>1</sub>. Coefficients under 8/sqrt(N) leave no positive D<sub>1</sub>.</p>
-    <p>The pass bit is constant and bound to the nonce, so the bit adds no root bit. With both terms at the null, U ≈ H(K)/(D<sub>0</sub>+D<sub>1</sub>) has no positive denominator from this log.</p>
-    <p>Inside the detection scale, this transcript does not feed the unicity formula a redundancy, and the sample does not replace Theorem 4 or Theorem 5.</p>
-    <p id="unicity-pending">The six figures appear after a run.</p>
-    <table id="unicity-table" hidden>
-      <thead>
-        <tr><th>Term</th><th>Statistic</th><th>This run</th></tr>
-      </thead>
-      <tbody>
-        <tr><th rowspan="4">D<sub>0</sub></th><td>max position chi-square</td><td id="u-max"></td></tr>
-        <tr><td>mean position chi-square</td><td id="u-mean"></td></tr>
-        <tr><td>modal match rate</td><td id="u-match"></td></tr>
-        <tr><td>whole-word hits</td><td id="u-whole"></td></tr>
-        <tr><th rowspan="2">D<sub>1</sub></th><td>max lag-1 absolute Pearson</td><td id="u-lag"></td></tr>
-        <tr><td>max pair absolute Pearson</td><td id="u-pair"></td></tr>
-      </tbody>
-    </table>
-  </section>
-  <script src="app.js"></script>
+    <details class="panel">
+      <summary>4. The Rosario–Wang construction: proving a private relationship</summary>
+      <p>The <a href="https://www.eni6ma.io/technology/rosario">ENI6MA description of the Rosario construction</a> presents a changing authentication ceremony involving a participant, a designated verifier, and an outside observer. A participant responds to a changing geometric configuration using a private relationship established during enrollment. The verifier checks the required membership conditions against protected reference information.</p>
+      <p>Conceptually, a changing arrangement of symbols can be divided into equally sized geometric regions. A privately selected symbol occupies one of these regions in a particular round. The participant determines the appropriate region, translates it into a private response vocabulary, and applies the required protected transformation before releasing a witness. The legitimate verifier can evaluate the corresponding relationship using its own private resources.</p>
+      <p>The geometry and the private naming relationship define the verification problem. Fresh protected randomness supplies the essential privacy mechanism. Balanced regions alone can make simple frequency patterns less revealing, but the stronger result arises from proving that the complete released distribution is identical across candidate credentials.</p>
+      <p>A changing challenge is public information. A witness is evidence generated in response to that challenge. The enrollment secret, protected mask values, and any private material needed to interpret the evidence remain within the authorized boundary.</p>
+      <p>The construction thus separates what is needed to perform verification from what is visible to someone recording the exchange. The observer need not be denied access to the public challenge or released witness. The privacy proof is designed to account for those observations directly.</p>
+    </details>
+
+    <details class="panel">
+      <summary>5. How the channel loses its secret-dependent information</summary>
+      <p>The <a href="https://www.http6.org/research/information-theoretic-security/">Rosario–Wang mathematical formalization</a> gives a compact illustration. A legitimate unmasked response <var>w</var> belongs to a finite set of <var>H</var> possible values. A private mask <var>m</var>, sampled uniformly and independently from the same set, transforms the released witness <var>z</var>:</p>
+      <p class="equation"><var>z</var> = (<var>w</var> + <var>m</var>) mod <var>H</var>.</p>
+      <p>The modulo operation wraps values around the finite response set. Every possible unmasked response can produce every possible released response with the same probability.</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Private response</th>
+              <th class="num">Probability of released 0</th>
+              <th class="num">Released 1</th>
+              <th class="num">Released 2</th>
+              <th class="num">Released 3</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th>0</th>
+              <td class="num">25%</td>
+              <td class="num">25%</td>
+              <td class="num">25%</td>
+              <td class="num">25%</td>
+            </tr>
+            <tr>
+              <th>1</th>
+              <td class="num">25%</td>
+              <td class="num">25%</td>
+              <td class="num">25%</td>
+              <td class="num">25%</td>
+            </tr>
+            <tr>
+              <th>2</th>
+              <td class="num">25%</td>
+              <td class="num">25%</td>
+              <td class="num">25%</td>
+              <td class="num">25%</td>
+            </tr>
+            <tr>
+              <th>3</th>
+              <td class="num">25%</td>
+              <td class="num">25%</td>
+              <td class="num">25%</td>
+              <td class="num">25%</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p>For each possible private response and released value, exactly one mask produces that result. Because all four masks are equally likely, the released value is uniformly distributed regardless of the private response.</p>
+      <p>For <var>T</var> released responses, the formal argument extends to:</p>
+      <p class="equation">Pr[<var>Z</var> = <var>z</var> ∣ <var>X</var> = <var>x</var>, <var>G</var> = <var>g</var>] = <var>H</var><sup>−<var>T</var></sup>.</p>
+      <p>Here <var>G</var> describes the public challenges, <var>Z</var> is the entire released response sequence, and <var>X</var> is the credential. Under the fresh jointly uniform mask and challenge conditions, every possible credential induces the same probability for the observed sequence. The number of possible witness sequences may be enormous, yet every sequence has the same likelihood under each credential.</p>
+      <p>The authorized verifier can reverse the protected transformation. An observer without that private resource cannot use the public sequence to discriminate among candidate secrets. The mathematical relationship supporting verification is still present inside the private system; the secret-dependent information has been excluded from the released statistical view.</p>
+    </details>
+
+    <details class="panel">
+      <summary>6. A billion recorded authentications remain uninformative</summary>
+      <p>The most compelling implication concerns an adversary who records authentication traffic over years. Rather than attacking one exchange, such an adversary may assemble a vast archive of public challenges, released witnesses, and successful validation results, then train a powerful AI system to discover recurring patterns.</p>
+      <p>The Rosario–Wang <a href="https://www.http6.org/read/docs/nist-markdown/Rosario_Wang_Consolidated_Formalization/c/13/">sequential privacy theorem</a> addresses precisely this form of accumulation. Let 𝒯<sub>1</sub>, …, 𝒯<sub><var>N</var></sub> denote the modeled public records of <var>N</var> authentication events, and let <var>B</var> represent permitted prior information. If each new event has a credential-independent conditional distribution given the previous public history, then:</p>
+      <p class="equation"><var>I</var>(<var>X</var>; 𝒯<sub>1</sub>, …, 𝒯<sub><var>N</var></sub> ∣ <var>B</var>) = 0.</p>
+      <p>The entire finite archive preserves the observer's prior uncertainty. This works because each event contributes a likelihood that is the same for every possible secret. Multiplying those likelihoods across events produces a common likelihood for the entire recording. Bayes' rule then leaves the relative probabilities of the candidate secrets unchanged.</p>
+      <p>This is stronger than saying that individual responses appear random or that a statistical test failed to detect a pattern. Two individually harmless observations can reveal a secret when combined. The theorem requires independence of the joint view, maintained as successive sessions occur.</p>
+      <p>A histogram, a correlation matrix, a neural network, an exhaustive search, and a future mathematical discovery are all transformations of the recorded evidence. The data-processing inequality ensures that processing this record cannot increase its information about the credential. A quantum computer given the same classical record faces the same informational limit.</p>
+      <p>The result applies to the modeled archive, not merely a chosen statistical attack. This is the central post-AI argument: there is no need to predict which correlation or frequency-analysis algorithm will be developed tomorrow when the theorem already quantifies over computations of the independent record.</p>
+    </details>
+
+    <details class="panel">
+      <summary>7. Why validation responses belong in the security proof</summary>
+      <p>Authentication must produce a decision. An institution needs to know whether a participant satisfied the required relationship, so an adversary could also record the verifier's acceptance or rejection.</p>
+      <p>ENI6MA's proposed whole-candidate verification combines the required membership conditions and releases an overall outcome. For completed, error-free honest ceremonies the acceptance bit is constant: every successful authentication yields an acceptance regardless of which enrolled credential was used. Adding that constant result to an otherwise independent transcript does not reveal the credential.</p>
+      <p>More generally, the complete observation must be analyzed jointly. Let <var>V</var> represent the released verdicts and <var>L</var> represent observable metadata, such as timing and errors. The desired complete-view property is:</p>
+      <p class="equation"><var>I</var>(<var>X</var>; <var>G</var>, <var>Z</var>, <var>V</var>, <var>L</var> ∣ <var>B</var>) = 0.</p>
+      <p>It follows when the joint additional observations, conditional on the protected transcript and public context, have a credential-independent distribution. This is the condition that allows the same argument to cover combined challenge, witness, and validation logs.</p>
+      <p>An attacker-driven trial is a different experiment from recording honest sessions. Variable feedback can help test guesses, while a camera, device log, or exposed mask can add information that was never intended to enter the public view. The formal <a href="https://www.http6.org/read/docs/nist-markdown/Rosario_Wang_Consolidated_Formalization/c/17/">active-attack analysis</a> makes that distinction explicit.</p>
+      <p>For engineers, the implication is practical: privacy must extend to the actual interface. Uniform private randomness, protected local computation, controlled error reporting, and joint observation analysis preserve the mathematical guarantee when the system becomes a real product.</p>
+    </details>
+
+    <details class="panel">
+      <summary>8. The answer to quantum computing and frontier AI</summary>
+      <p>The <a href="https://csrc.nist.gov/Projects/post-quantum-cryptography">NIST post-quantum cryptography program</a> provides important standards designed to resist known quantum attacks. ML-KEM supports key establishment, while ML-DSA and SLH-DSA support digital signatures. These standards deserve immediate adoption where appropriate, especially in infrastructure requiring long-term protection.</p>
+      <p>Their objective differs from the Rosario–Wang privacy theorem. Post-quantum computational cryptography aims to maintain a sufficiently high attack cost even against quantum adversaries. Information-theoretic credential privacy establishes a property independent of that cost.</p>
+      <p>A breakthrough against an elliptic curve discrete logarithm problem could undermine systems relying on that problem. A new algorithm against a lattice problem could change the assessment of a lattice-based scheme. Neither discovery changes the probability identity for independently masked Rosario–Wang transcripts. A computation that recovers a conventional private key from its public mathematical counterpart has no analogous secret-dependent public evidence to exploit in this modeled channel.</p>
+      <p>That is the sense in which the native privacy construction addresses both classical and quantum cryptanalysis: it removes reliance on the computational hardness of recovering the credential from its declared public observations. It is not necessary to assume that frontier models will remain less capable than a hypothetical attacker.</p>
+      <p>ENI6MA and HTTP6 pursue a broader objective of post-quantum completeness across the security stack. Realizing it means extending independent guarantees to every relevant component, including verification soundness, private randomness provisioning, integrity, communication, recovery, and endpoint security. The privacy result provides a mathematically distinct foundation on which that work can build.</p>
+    </details>
+
+    <details class="panel">
+      <summary>9. Privacy is one foundation; authentication is another</summary>
+      <p>A private credential and an authenticated participant are related, but they are not mathematically identical concepts. A system can hide a secret perfectly while failing to reject unauthorized requests. Effective authentication requires both privacy and an independently justified verification guarantee.</p>
+      <p>The Rosario–Wang construction is described by its developers as an information-theoretic proof of knowledge, or ITPoK, within its private-reference model. The <a href="https://www.http6.org/read/docs/nist-markdown/Rosario_Wang_Consolidated_Formalization/c/15/">formal research</a> develops completeness, passive privacy, and privileged recovery from accepted transcripts under stated conditions. It separately identifies universal knowledge extraction and broader active soundness as formal targets.</p>
+      <p>One concrete result shows the difference. In the restricted blind-injection experiment, an adversary submits one full response word for a fresh event without the private masks or access to that event's legitimate response. With <var>q</var> independent uniform masks and <var>H</var> response values, exact whole-word verification gives:</p>
+      <p class="equation">Pr[accept] = <var>H</var><sup>−<var>q</var></sup>.</p>
+      <p>The probability follows from counting the equally probable mask assignments: exactly one makes the attacker's chosen word correct. This is an information-theoretic bound in the specified experiment, not an estimate of processor speed. Other attack interfaces, including access to a legitimate masking component, require their own bounds.</p>
+      <p>The combination is important: the transcript does not improve knowledge of the credential, while the native verification experiment constrains blind forgery. These are distinct contributions toward a more durable authentication foundation.</p>
+    </details>
+
+    <details class="panel">
+      <summary>10. Removing the authority that attackers steal</summary>
+      <p>Many successful cyberattacks do not require breaking mathematical cryptography. A stolen session cookie, API key, or bearer access token can sometimes be used directly. When the receiving service treats possession of a reusable credential as sufficient authority, the thief inherits the access it conveys.</p>
+      <p>HTTP6 approaches this problem through <a href="https://www.http6.org/architecture/">request-specific authority</a>. Each protected action is connected to a particular operation and fresh evidence that the presenter is entitled to perform it. The receiving resource evaluates the request and records the use of its authorization identifier.</p>
+      <p>ENI6MA's privacy construction and HTTP6's operational controls address different surfaces. The former prevents the specified transcript from teaching an outsider about the credential. The latter aims to prevent recorded evidence from becoming portable permission. A fresh nonce, holder verification, operation binding, and atomic consumption of authority are the mechanisms that make the architectural difference.</p>
+      <p>In a <a href="https://www.http6.org/developers/adversarial-tests/stolen-jwt/">published controlled HTTP6 demonstration</a>, a copied token succeeded against a deliberately bearer-only comparison service. The proof-bound counterpart rejected copied presentations without the requisite fresh holder evidence, and the legitimate operation completed once. The experiment illustrates the authorization pattern rather than establishing superiority over every existing security design; conventional systems can also implement proof of possession and replay protection.</p>
+      <p>The desired result is an internet where collecting proof records is neither a method of recovering root knowledge nor a method of acquiring reusable transaction authority.</p>
+    </details>
+
+    <details class="panel">
+      <summary>11. Human authentication becomes continuous, private, and action-specific</summary>
+      <p>Consider a person accessing a bank, a hospital, or a government service. Instead of treating authentication as a single gateway followed by a long-lived session, a participating system can require fresh evidence for particularly sensitive actions. The evidence can be tied to the destination, operation, amount, or approved purpose.</p>
+      <p>A person who approves a transfer of $100 should authorize that transfer, not every transaction that someone might later submit using a copied session credential. A patient who authorizes access to one medical document should be able to distinguish that permission from access to their complete medical history.</p>
+      <p>A designated-verifier authentication system offers a way to keep underlying private enrollment relationships away from public traffic. HTTP6's resource-side verification pattern adds the context in which a valid proof may be used. Together, these mechanisms aim to preserve both private knowledge and the scope of a person's decision.</p>
+      <p>Worldwide adoption would require accessible enrollment, reliable recovery, interoperability, revocation, and independently audited custody of private verification resources. These are essential design responsibilities when authentication systems serve people across different institutions, devices, languages, and circumstances.</p>
+      <p>The societal objective is to establish digital participation in which people can prove their entitlement to act without unnecessarily turning their private credentials into recoverable artifacts of routine online activity.</p>
+    </details>
+
+    <details class="panel">
+      <summary>12. The authentication of autonomous AI and hereditary human authority</summary>
+      <p>Autonomous AI changes the scale of authentication. An agent can invoke services continuously, delegate work, and initiate operations without a person observing each individual decision. A compromised credential may therefore be exploited at machine speed. Even an authorized agent can act outside human intentions if its instructions are manipulated.</p>
+      <p>Suppose a human authorizes an agent to pay a named supplier $100 every Friday. The agent encounters malicious text instructing it to send $10,000 to another recipient on Wednesday. A general-purpose access credential may establish the agent's identity without deciding whether the new payment conforms to the original authorization.</p>
+      <p>The HTTP6 pattern places that decision at the resource. It checks the amount, recipient, schedule, and relevant policy against request-bound proof before executing the operation. A model may propose an action, but the service determines whether it is permitted. Persuasive language cannot expand a policy independently enforced outside the model.</p>
+      <p>This idea becomes especially significant when agents create other agents. Hereditary authority describes a chain in which each delegated permission remains within its parent's limits. A procurement agent may delegate research to a worker without giving it payment rights. A software agent may delegate testing without granting production deployment permissions.</p>
+      <p>The machine's ability to reason and its authority to act become separate properties. Combined with fresh evidence and consumption state, this approach creates a basis for tracing an operation back to its originating permission while constraining delegated authority across organizations and automated workflows.</p>
+    </details>
+
+    <details class="panel">
+      <summary>13. From a mathematical construction to worldwide infrastructure</summary>
+      <p>The worldwide opportunity is substantial because authentication occurs throughout finance, healthcare, manufacturing, cloud services, telecommunications, and critical infrastructure. Long-lived systems benefit from separating durable private knowledge from the repeated public evidence used to conduct business.</p>
+      <p>A comprehensive implementation must preserve the assumptions of the mathematical proof across that infrastructure. Fresh randomness must remain private and sufficient for the number of responses released. Verifiers must be protected. Request binding and consumption must be enforced consistently. When a transport channel, signature, or key provisioning mechanism still relies on computational cryptography, that dependency needs its own protection.</p>
+      <p>HTTP6's documented W1 profile currently uses Ed25519-signed requests over HTTPS. Its native-channel research pursues a broader replacement of computational dependencies. This distinction allows organizations to adopt improved authorization patterns alongside standardized post-quantum migration while evaluating the native construction independently.</p>
+      <p>The idea of a post-quantum-complete information-theoretic proof-of-knowledge architecture is a significant research objective. Its distinguishing contribution is the integration of private geometric verification, the specified zero-information credential channel, and request-bound hereditary authority. Other information-theoretic authentication techniques already exist, and global exclusivity or complete-stack security would require additional evidence. The Rosario–Wang privacy theorem stands on its own mathematical merits.</p>
+    </details>
+
+    <details class="panel">
+      <summary>Conclusion: Intelligence cannot overcome an absence of information</summary>
+      <p>The December 2026 news should prompt a distinction between improving computational defenses and changing the mathematical category of a defense. Established post-quantum standards offer an important practical response to emerging cryptanalytic capabilities. The Rosario–Wang research asks a complementary, more foundational question: can repeated public authentication evidence be constructed so that it never improves an observer's knowledge of the enrolled secret?</p>
+      <p>Under the specified conditional privacy theorem, the answer is yes. A frontier AI laboratory can invent a new frequency-analysis method. A quantum computer can evaluate a new algorithm. An adversary can accumulate a billion honest transcripts. If their complete joint record remains independent of the credential, those computations cannot provide information about it beyond what was already known.</p>
+      <p>ENI6MA and HTTP6 seek to connect that durable privacy property to a second transformation: authority that is fresh, specific, verifiable, and constrained by human intent. The result would be a new way to think about the security of digital civilization, encompassing people, organizations, connected devices, and autonomous machines.</p>
+      <p>The future of authentication should increasingly be defined by what an adversary is mathematically capable of learning and what a participant is actually authorized to do, rather than by a prediction of how long humanity can stay ahead of its most intelligent computers.</p>
+      <p><strong>The fundamental opportunity is to make intelligence irrelevant to the recovery of a credential from the protected channel, and to make possession of recorded evidence insufficient to obtain unauthorized power.</strong></p>
+    </details>
+
+    <details class="panel">
+      <summary>Sources and further reading</summary>
+      <ol class="sources">
+        <li><a href="https://openai.com/index/joint-statement-recent-advances-cryptography/">OpenAI and Anthropic, joint statement on recent advances in cryptography</a>, December 5, 2026.</li>
+        <li><a href="https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/">NSA, immediate transition to post-quantum cryptography</a>, December 2, 2026.</li>
+        <li><a href="https://blog.google/security/keeping-https-connections-safe-in-chrome/">Google Chrome Security Team, Keeping HTTPS Connections Safe in Chrome</a>, December 3, 2026.</li>
+        <li><a href="https://www.bleepingcomputer.com/news/security/google-chrome-to-block-ecdsa-p-256-ca-certs-amid-cryptography-warnings/">BleepingComputer, Google Chrome to block ECDSA P-256 CA certs amid cryptography warnings</a>, December 4, 2026.</li>
+        <li><a href="https://cirg.org/statements/1/">Cryptography Incident Review Group, initial assessment of Anthropic's findings on lattice cryptography</a>, November 30, 2026.</li>
+        <li><a href="https://csrc.nist.gov/Projects/post-quantum-cryptography">NIST, Post-Quantum Cryptography</a>.</li>
+        <li><a href="https://doi.org/10.1002/j.1538-7305.1949.tb00928.x">Claude E. Shannon, Communication Theory of Secrecy Systems</a>, 1949.</li>
+        <li><a href="https://www.eni6ma.io/technology/rosario">ENI6MA, How Rosario works</a>.</li>
+        <li><a href="https://www.http6.org/research/information-theoretic-security/">HTTP6, Information-theoretic security: research and equations</a>.</li>
+        <li><a href="https://www.http6.org/read/docs/nist-markdown/Rosario_Wang_Consolidated_Formalization/">Rosario–Wang, Information-theoretic privacy: consolidated formalization</a>, neutral reading edition, especially <a href="https://www.http6.org/read/docs/nist-markdown/Rosario_Wang_Consolidated_Formalization/c/13/">sequential privacy</a>, <a href="https://www.http6.org/read/docs/nist-markdown/Rosario_Wang_Consolidated_Formalization/c/15/">knowledge and soundness</a>, and <a href="https://www.http6.org/read/docs/nist-markdown/Rosario_Wang_Consolidated_Formalization/c/17/">active experiments</a>.</li>
+        <li><a href="https://www.http6.org/architecture/">HTTP6, Architecture</a> and <a href="https://www.http6.org/moonshot/">Rebuilding the Foundations of Digital Security</a>.</li>
+        <li><a href="https://www.http6.org/developers/adversarial-tests/stolen-jwt/">HTTP6, adversarial demonstration of a copied bearer JWT</a>.</li>
+      </ol>
+    </details>
+  </main>
 </body>
 </html>
