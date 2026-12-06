@@ -1,0 +1,2 @@
+[PASS] etp-verify issued artifact verifies
+[PASS] etp-verify wrong pool hash rejected

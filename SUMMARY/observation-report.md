@@ -2,94 +2,90 @@
 
 Date: 2026-12-06
 
-The recorder wrote 100000 public proof tuples for one synthetic enrollment at `q=70` and `n=64`. Each tuple carries a challenge (`request`, `offsets`, `nonce`, `timestamp`), a response (`payload` and the witnesses, the released masked residues), and validation bit 1. The raw word, the mask, the credential, and the bijection were wiped inside the process and are absent from the log, the statistics file, and this tree.
+Profile `ITPOK-POISSON-ETP-HORNER-V1`. The recorder compiles one Bridson disk with \(d_{\min}=0.25\), \(w=h=1\), \(k=30\), and \(n_{\mathrm{limit}}=256\). That sample has length 13. Each admitted line is one JSON object. Offsets are the three Horner residues of the selected disk point at that line's microsecond timestamp, reduced by moduli \((30, 30, 12)\). The same process checks the row against the compiled disk at that timestamp and writes `validation.bit` 1, bound to `challenge.nonce`. The disk, the coordinates, the seed, the Horner accumulators, the raw word, and the mask are not fields of the log.
 
-The sample checks the distributional hypothesis behind Theorem 5 and the masked-word case of Theorem 4 on this declared log. It does not replace those proofs.
+Zenodo DOI [10.5281/zenodo.24900852](https://doi.org/10.5281/zenodo.24900852). Figshare DOI [10.6084/m9.figshare.35235277.v1](https://doi.org/10.6084/m9.figshare.35235277.v1).
 
-- Zenodo DOI: [10.5281/zenodo.24900852](https://doi.org/10.5281/zenodo.24900852)
-- Figshare DOI: [10.6084/m9.figshare.35235277.v1](https://doi.org/10.6084/m9.figshare.35235277.v1)
+## Line
 
-## Producer and log
+Top-level keys are exactly `challenge`, `response`, and `validation`.
 
-| Object | Value |
-| --- | --- |
-| Native binary | `bin/itpok-observe` |
-| Binary sha256 | `fc285dd65fa08ba2bdb696327b84f62c1d4d8ff6f58097063a8381cb65c9d8fb` |
-| WASM module | `wasm/observe.wasm` (same bytes as `web/public/observe.wasm`) |
-| WASM sha256 | `3fc8308e6da272d8a0e37ae2079ac6b7a1f50791fdc4d8687189986e0af13797` |
-| Shipped log | `logs/proof-100000.ndjson` |
-| Line count | 100000 |
-| Log sha256 | `b06c7af05aed841958f97e0cef7226d4a79f5e62f3b8b6f7989d7a1f954d410c` |
-| Log size | 64270961 bytes |
+- `challenge` keys are exactly `nonce`, `tau`, and `offsets`.
+- `challenge.tau` is the decimal string of an integer microsecond. Replicated line `i` uses `tau0 + i` with public `tau0 = 1700000000000000`.
+- `challenge.nonce` is `format(tau, "016x")`. The hex string occurs once.
+- `offsets` and `witnesses` are each 3 integers. The column ranges are 0..29, 0..29, and 0..11.
+- `validation` is `{"bit": 1, "binds": "challenge.nonce"}`.
 
-Command:
+`analyze.py` scores witnesses only on lines that have already passed that check. It does not reimplement the disk.
 
-```sh
-./bin/itpok-observe --count 100000 --out logs/proof-100000.ndjson --stats logs/proof-100000.stats.json
+First line of `logs/proof-100000.ndjson`:
+
+```json
+{"challenge":{"nonce":"00060a24181e4000","tau":"1700000000000000","offsets":[2,14,8]},"response":{"witnesses":[8,24,9]},"validation":{"bit":1,"binds":"challenge.nonce"}}
 ```
 
-## Frequency and correlation
+## Replication
 
-The analyzer read only the public log. Per-position chi-square is scored against the uniform 70-bin alphabet. Lag-1 dependence and 32 position pairs drawn from seed `0x4954504F4B` are scored by absolute Pearson correlation. The Pearson threshold at this length is `8/sqrt(100000) ≈ 0.0253`. The chi-square null band is 160, above ordinary sampling of a chi-square with 69 degrees of freedom and below the shift produced by a one-percent single-bin bias at this length.
+Public command:
 
-Detection scale of a 70-bin frequency check at 100000 lines: sqrt(70/100000) ≈ 0.026.
+```bash
+./observe --count 100000 --out logs/proof-100000.ndjson --stats logs/proof-100000.stats.json
+python3 analyze.py logs/proof-100000.ndjson
+python3 grade.py logs/proof-100000.ndjson logs/proof-100000.stats.json
+node tests/wasm_sample.mjs wasm/observe.wasm 200
+```
 
-| Check | Observed | Null band | Result |
-| --- | --- | --- | --- |
-| Max per-position chi-square | 103.7226000000 | ≤ 160 | inside |
-| Mean per-position chi-square | 67.0849718750 | mean of the reference law is 69 | inside |
-| Max lag-1 absolute correlation | 0.0083978738 | ≤ 0.0252982213 | inside |
-| Max pair absolute correlation | 0.0054375941 | ≤ 0.0252982213 | inside |
-| Validation bit 1 | 100000 of 100000 | constant accept | inside |
-| Schema, request hash, payload hash, timestamp | pass | public tuple rule | inside |
-| Extractor whole-word hits | 0 | 0 under a fresh mask | inside |
-| Mean per-position match rate | 0.0143059374 | 1/70 ≈ 0.0142857142, band 0.005 | inside |
+`analyze.py` on the 100000-line log:
 
-`python3 grade.py logs/proof-100000.ndjson logs/proof-100000.stats.json` printed `GRADE PASS`. The analyzer and the recorder agreed on the chi-square and correlation figures within the grade tolerance.
+```text
+lines 100000
+n 3
+column_moduli 30,30,12
+schema_ok 1
+nonce_bound 1
+validation_ones 100000
+max_position_chi_square 27.8498000000
+mean_position_chi_square 19.7432400000
+position_chi_square_threshold 90.0000000000
+max_lag1_abs_r 0.0086232445
+max_pair_abs_r 0.0881352903
+pearson_threshold 0.0252982213
+gate_applied 1
+inside_null 0
+```
 
-## In-memory controls
+`grade.py` printed `GRADE FAIL`, `recorder null band missed`, and `analyzer null band missed`. The chi-square and the lag-1 coefficient sit inside their bands. The pair coefficient does not. Witness positions 0 and 1 have Pearson correlation about \(-0.088\) at 100000 lines, about \(-0.081\) at 10000 lines, and about \(-0.085\) at 200000 lines. Counts 10000 and 200000 exited 0 with those line counts. The full capture is `evidence/analyze-100000.log.txt`.
 
-The published log is the honest subject tape. Exposure tapes are not stored here, because those tapes would publish a root bit, a repeated coordinate, or a fiber index in place of the masked residue. `python3 -m unittest discover -s tests -v` ran 12 tests, all passing, including these controls:
+`python3 -m unittest discover -s tests -v` ran 13 tests, all passing. `node tests/wasm_sample.mjs wasm/observe.wasm 200` printed `PASS line_count 200`, `PASS one-line-json`, `PASS nonce-binding`, and `PASS preview 200`. The notebook source was updated for the three-residue schema. Jupyter was not installed, so the cell was not re-executed.
 
-| Control | Exposed field | Statistic that moved |
-| --- | --- | --- |
-| Cleartext constant word | the witness equals the word on every line | modal match rate 1 and whole-word hits equal the line count |
-| Counterexample 5 | verdict equals the protected bit while the residue stays uniform | mutual information of the verdict above 0.9 bit; residue chi-square stays under 160 and residue mutual information stays under 0.05 bit |
-| Counterexample 7 | one coordinate repeated | Pearson correlation 1; both margins stay under the chi-square threshold |
-| Counterexample 3 | `z0 XOR z1` equals a fixed bit on a 2-symbol word | Pearson correlation −1; both margins stay under the 2-bin chi-square threshold |
-| Fiber index | the published value is the fiber index under fresh offsets | the candidate rank set shrinks to the single enrolled rank |
+The Linux binary's `--self-test`, inside `alpine:3.20` on `linux/amd64`, printed the Horner, ETP, and wrong-tau `[PASS]` lines and `self-test ok`.
 
-## Classroom estimator
+## Artifacts
 
-`tests/test_controls.py` draws 20000 independent lines at `q=4`, `n=2`, with a balanced binary label. Plug-in mutual information stayed under 0.05 bit. Nearest-centroid accuracy on the held-out half stayed within 0.02 of 1/2. That check is the finite-sample reading of a label-independent line. It is not a second 100000-line tape.
+| Artifact | SHA-256 |
+| --- | --- |
+| `bin/itpok-observe-darwin-arm64` and `bin/itpok-observe` | `1caf258472bdd5b27ff1b8e2d3af1a692bc66feb0023b6881f5d649b3dbacddd` |
+| `bin/itpok-observe-linux-amd64` | `0a054b8525b165bea5073bfb3f278736db8069099d0c622a535d0eb65c077004` |
+| `wasm/observe.wasm` and `web/public/observe.wasm` | `f461c61a36b9ce76123bb49bc4850f39fcb8d8a0b4b2a4775384562f07736281` |
+| `logs/proof-100000.ndjson` | `4d9e47c072605a8b9c563f79f186fd4ebbf35d241b6fc0259fb2a229ce1d1354` |
 
-## Notebook
+The module exports `reset`, `add`, `line_count`, `log_ptr`, `log_len`, `summary_ptr`, `summary_len`, memory, and `__getrandom_custom`. Imports are empty. `add(k)` appends `k` lines and stops at 200000. Line 0 of the module shares the native offsets `[2,14,8]` and carries witnesses `[7,5,8]`, where the native log carries `[8,24,9]`. Bridson placement uses `f32`, and later lines diverge. The shipped frequency reading remains the native log.
 
-`notebooks/observation-lab.ipynb` was executed with `COUNT = 500`. The recorder, analyzer, and grader all completed. The gate is not applied below the page sizes, and `grade.py` printed `GRADE PASS` on the public tuple checks. The extractor match rate on that run was 0.0148437500, beside the null 0.0142857142.
+## Evidence
+
+| File | Marker |
+| --- | --- |
+| `evidence/horner-rotation.log.txt` | `[PASS] horner-rotation same disk point at tau and tau+1 produced different offsets` |
+| `evidence/etp-verify.log.txt` | `[PASS] etp-verify issued artifact verifies` and `[PASS] etp-verify wrong pool hash rejected` |
+| `evidence/wrong-tau.log.txt` | `[PASS] wrong-tau offsets from tau+1 do not validate at tau` |
+| `evidence/analyze-100000.log.txt` | `[PASS]` on D0 and on lag-1; `[FAIL]` on the pair term and on `inside_null` |
+
+## Browser pages
+
+`/` carries the Rosario–Wang argument. The call to action reads Open the lab and links to `/lab/`.
+
+`/lab/` fetches `/observe.wasm`. Add proofs uses steps 10000, 100000, and 200000. The page states that offsets are the Horner residues of a disk point at tau, with moduli 30, 30, and 12. The frequency and correlation cards read D0 and D1 after each batch. The unicity rule prints \(U \approx H(K)/(D_0+D_1)\) when a term has left its null band.
 
 ## Wasmer
 
-Deploy command, from `web/`:
-
-```sh
-wasmer deploy --non-interactive --publish-package
-```
-
-| Field | Value |
-| --- | --- |
-| Namespace | `soltrinox` |
-| App | `itpok-observation-lab` |
-| App id | `da_Ra7IetdUo9dN` |
-| Version | `v1` |
-| Version id | `dav_KgYIZtZu86ow` |
-| Public URL | https://itpok-observation-lab.wasmer.app |
-| Fetch | `HTTP/2 200` on `GET /` at 2026-12-06T19:28:31Z |
-| Request id | `3589f68b-0914-4da5-97f6-6ac3ede1a521` |
-
-The response `content-type` was `text/html; charset=utf-8`. The body is the observation page. The page states that it accepts 10000, 100000, and 200000, and the served HTML contains the public tuple fields, including validation bit 1.
-
-## GitHub
-
-Public repository: https://github.com/eni6ma/itpok-observation-lab
-
-The committed proof set is the native binary, the WASM module, the 100000-line log, the frequency and correlation test, the notebook, this report, and the README. Circuit source, mint source, the raw word, the mask, the credential, the bijection, and `out/grader/` are not in the tree.
+`wasmer deploy --non-interactive --publish-package` from `web/` completed for `soltrinox/itpok-observation-lab` at version `0.1.5`. The live URL reported by the CLI is [https://itpok-observation-lab.wasmer.app](https://itpok-observation-lab.wasmer.app). Fetches of `/` and `/lab/` returned HTTP/2 200 on edge version `dav_KwGIWtPu8dkl` (request ids `684544cc-2ea3-4ea1-b53e-b1e8912a44cf` and `209676c3-31e3-42c6-ac78-1ecc1121060b`). `/observe.wasm` returned SHA-256 `f461c61a36b9ce76123bb49bc4850f39fcb8d8a0b4b2a4775384562f07736281`.

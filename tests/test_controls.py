@@ -13,7 +13,10 @@ from analyze import (  # noqa: E402
     pearson_lists,
     plugin_mi,
 )
-from constants import POSITION_CHI_MAX  # noqa: E402
+# These controls draw a 70-symbol alphabet. Their chi-square reference stays
+# at 160, the band for that alphabet. The profile band in constants.py is 90
+# and applies to COLUMN_MODULI (30, 30, 12).
+CONTROL_CHI_MAX = 160.0
 
 
 class ControlTests(unittest.TestCase):
@@ -34,7 +37,7 @@ class ControlTests(unittest.TestCase):
             labels.append(bit)
             residues.append(rng.randrange(70))
             verdicts.append(bit)
-        self.assertLess(chi_square_values(residues, 70), POSITION_CHI_MAX)
+        self.assertLess(chi_square_values(residues, 70), CONTROL_CHI_MAX)
         self.assertLess(plugin_mi(labels, residues), 0.05)
         self.assertGreater(plugin_mi(labels, verdicts), 0.9)
 
@@ -46,8 +49,8 @@ class ControlTests(unittest.TestCase):
             value = rng.randrange(70)
             left.append(value)
             right.append(value)
-        self.assertLess(chi_square_values(left, 70), POSITION_CHI_MAX)
-        self.assertLess(chi_square_values(right, 70), POSITION_CHI_MAX)
+        self.assertLess(chi_square_values(left, 70), CONTROL_CHI_MAX)
+        self.assertLess(chi_square_values(right, 70), CONTROL_CHI_MAX)
         self.assertAlmostEqual(pearson_lists(left, right), 1.0, places=9)
 
     def test_counterexample_3_uniform_margins_joint_relation(self):

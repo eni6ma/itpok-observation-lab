@@ -1,32 +1,119 @@
-# ITPOK observation lab
+# ENI6MA · Rosario–Wang ITPoK Observation Laboratory
 
-The recorder in `bin/itpok-observe` writes a public proof transcript from a synthetic enrollment that stays inside the process. Each line is one retired event. The line carries a challenge (`request`, `offsets`, `nonce`, `timestamp`), a response (`payload` and `witnesses`, the released masked residues), and validation bit 1. The raw word, the mask, the credential, and the bijection are not written. `out/grader/` is not part of this tree.
+[**Open the interactive laboratory**](https://itpok-observation-lab.wasmer.app/lab/) · [The argument](https://itpok-observation-lab.wasmer.app/) · [Pass+](https://eni6ma.com/pass-plus) · [HTTP6](https://www.http6.org/)
 
-`request` is the SHA-256 hex digest of the offset list joined by commas. `payload` is the SHA-256 hex digest of the 64 witness bytes. `timestamp` is `1700000000000` plus the line index. Residues lie in `0..69`. The reference profile is `q=70`, `n=64`, one synthetic enrollment, and 100000 lines.
+**More observations. Unchanged uncertainty.**
 
-The shipped transcript is `logs/proof-100000.ndjson`. The native binary that wrote it is a macOS arm64 executable. The same recorder, compiled to WebAssembly, is `wasm/observe.wasm` and `web/public/observe.wasm`. The page at [https://itpok-observation-lab.wasmer.app](https://itpok-observation-lab.wasmer.app) accepts 10000, 100000, and 200000 transactions, runs that module, and displays the line count, the frequency and correlation statistics, and one sample tuple. The default is 100000.
+The public research laboratory investigates the distribution of released challenge–witness–validation records. Its mathematical exhibits illustrate the consequence of a complete root-independent observation law: under that premise, the observer's credential uncertainty is unchanged at every admissible observation count. A finite empirical log characterizes the public channel; it does not itself prove the premise or authenticate a private witness.
 
-A 70-bin frequency check at 100000 lines resolves symbol bias on the order of sqrt(70/100000) ≈ 0.026. The sample checks the distributional hypothesis on the declared log. It does not prove the theorems in Zenodo [10.5281/zenodo.24900852](https://doi.org/10.5281/zenodo.24900852) or Figshare [10.6084/m9.figshare.35235277.v1](https://doi.org/10.6084/m9.figshare.35235277.v1).
+## Interactive laboratory
 
-## Commands
+| Workspace | What visitors can explore |
+|---|---|
+| Unlimited observation | Logarithmic slider, exact integer horizons up to 100 digits, infinity limit, hypothetical entropy and comparison redundancy, theoretical equivocation and unicity |
+| Public transcript | Live batch recorder where compatible, archive import, public schema, nonce correspondence and uniqueness, row inspection, NDJSON and report downloads |
+| Frequency | Individual challenge and witness distributions, normalized counts, standardized residuals, chi-square and entropy tables, frequency heatmap, fixed public holdout predictor |
+| Correlation | All lag-one coefficients, registered pairs, exploratory full matrix, selected position / lag / challenge relationship, categorical joint heatmap, sampled scatter and plug-in MI |
+| Falsification | Ten reproducible and clearly synthetic controls for bias, correlation, hidden joint dependence, delayed effects, and duplicate nonces |
+| Information theory | Binary entropy, candidate posterior, conditional entropy, mutual information, unicity, and single-root guessing |
 
-Record, then analyze, then grade. Counts 10000, 100000, and 200000 are the pre-registered page sizes. The native binary also accepts any count from 1 through 200000 so a local notebook can use a smaller count. The null-band gate is applied at the three page sizes.
+All interactive plots are generated locally as SVG. The static web interface requires no npm installation, external chart CDN, account, API key, or source circuit. An archive can be analyzed even when the recorder module is unavailable. The included 19-record archive is the supplied 64-position excerpt (display indices removed); it is not generated on page load.
 
-```sh
-./bin/itpok-observe --count 10000 --out /tmp/itpok-10000.ndjson --stats /tmp/itpok-10000.stats.json
-./bin/itpok-observe --count 100000 --out logs/proof-100000.ndjson --stats logs/proof-100000.stats.json
-./bin/itpok-observe --count 200000 --out /tmp/itpok-200000.ndjson --stats /tmp/itpok-200000.stats.json
-python3 analyze.py logs/proof-100000.ndjson
+## Research and mathematical scope
+
+Let X be the private root and L_N the complete public history. Under a sequential root-independent conditional observation law,
+
+$$I(X;L_N)=\sum_{i=1}^{N}I(X;T_i\mid L_{i-1})=0,$$
+
+$$H(X\mid L_N)=H(X).$$
+
+For a nondegenerate prior this entails no finite unicity point from that channel. The calculator's approximate comparison relationship is Shannon's random-cipher model, $U\approx H(K)/D$. The model plots do not claim to have recorded a trillion transactions, nor do they treat Pearson coefficients or observable marginal entropy deficits as leakage about X. A finite-width nonce namespace has finite implementation capacity. Passive observation and active authentication soundness are distinct experiments.
+
+- Rosario–Wang observation preprint: [Zenodo 10.5281/zenodo.24900852](https://doi.org/10.5281/zenodo.24900852), [Figshare 10.6084/m9.figshare.35235277.v1](https://doi.org/10.6084/m9.figshare.35235277.v1).
+- Public white paper: [Zenodo 10.5281/zenodo.24906268](https://doi.org/10.5281/zenodo.24906268), [Figshare 10.6084/m9.figshare.35235634.v1](https://doi.org/10.6084/m9.figshare.35235634.v1).
+- Claude E. Shannon, *Communication Theory of Secrecy Systems*, Bell System Technical Journal, 1949: [doi:10.1002/j.1538-7305.1949.tb00928.x](https://doi.org/10.1002/j.1538-7305.1949.tb00928.x).
+
+## Public profiles
+
+| Profile switch | Width and alphabets | `challenge.tau` | Registered χ² maximum | Registered Pearson pairs |
+|---|---|---|---|---|
+| `horner` | 3; 30, 30, 12 | canonical decimal string | 90 | (0,1), (0,2), (1,2) |
+| `legacy` | 64; 70 at each position | decimal JSON integer | 160 | 32 pairs from SplitMix64 seed `0x4954504F4B` |
+
+Both profiles use microseconds since Unix epoch; nonce is the same positive integer as exactly sixteen lowercase hexadecimal characters. The timestamp JSON type is part of the profile. Nanosecond formats and legacy records without `tau` are not silently accepted. Both profiles use Pearson reference band `8/sqrt(N)` and registered counts of 10,000, 100,000 and 200,000. The browser and additive independent analyzer reject undefined Pearson statistics as a passing registered gate. Expected counts below five per bin are flagged as sparse. The existing recorder may publish a private-reference extractor summary; this public observer neither uses it nor attempts to recover or compare a hidden enrolled word.
+
+One current-profile line (illustrative schema, not a measured or validated circuit execution):
+
+```json
+{"challenge":{"nonce":"00060a24181e4000","tau":"1700000000000000","offsets":[0,1,2]},"response":{"witnesses":[4,5,6]},"validation":{"bit":1,"binds":"challenge.nonce"}}
+```
+
+Exactly these keys are admitted; residues must be in the position's alphabet; `tau` is parsed losslessly; `validation.bit` must be the integer 1 and `validation.binds` the literal `challenge.nonce`. Duplicate keys, unknown fields, repeated nonces, malformed objects, non-integer residues and noncanonical number types fail. The public log contains no extra labels, seeds, coordinates, enrollment, private root, raw word or masks. A positive verdict is reported by the oracle, not independently verified by this interpreter. Rejected oracle attempts and side channels, if part of a formal threat model, require separate evidence; this success-only schema does not capture them.
+
+## Local preview
+
+Clone the repository, or extract the overlay into its existing root as described in [installation and deployment](docs/DEPLOYMENT.md). Keep the existing Wasmer configuration and recorder binary untouched.
+
+```bash
+python3 -m http.server 8000 --directory web/public
+# Open http://localhost:8000/ or http://localhost:8000/lab/
+```
+
+Serve over HTTP(S), not `file://`, because ES modules and the observation worker need a normal web origin. The page initially shows the supplied historical 19-record excerpt. Choose a schema profile and import a different NDJSON archive, or select the current recorder profile and inspect the installed WASM exports. Use the **Use actual N** button to transfer the recorded count into the theoretical horizon control without implying that secret entropy has been measured.
+
+## Command-line use
+
+### Independent analysis of public logs
+
+```bash
+python3 tools/analyze_public.py web/public/lab/data/supplied-excerpt.ndjson --profile legacy
+python3 tools/analyze_public.py logs/proof-100000.ndjson --profile horner --out public-100000.json
+```
+
+Use the profile that matches the actual archive. A historical Git checkout may contain a different schema. The additive analyzer stops at the first invalid row and returns a nonzero exit status. It independently reproduces public histograms, chi-square, marginal entropy, registered lag and pair coefficients, public holdout statistics, sample counts and a SHA-256 of the input. It is not a grader for private extraction or a proof of root independence.
+
+### Portable recorder adapter (requires the existing compatible WASM)
+
+```bash
+node cli.mjs --help
+node cli.mjs --count 10000 --batch 1000 --profile horner \
+  --out proof-10000.ndjson --stats proof-10000.public-stats.json
+python3 tools/analyze_public.py proof-10000.ndjson --profile horner
+```
+
+`--wasm` optionally points to the existing recorder. Node 18+ is required. The adapter checks the public ABI and reserves the fixed microsecond range before issuing proofs, using a durable local ledger at `~/.itpok-observer/nonce-ledger.json` by default. A second fixed-start run in the same ledger is refused rather than reusing timestamps. The browser uses an origin-local IndexedDB ledger. These two local ledgers are **not** a shared global ledger. Do not use different ledgers to bypass one-use requirements. A real multi-client issuer must reserve and burn nonces centrally and expose a compatible fresh-range public interface. The current documented fixed-start binary is an educational recorder, not a global fresh-nonce issuer. For repeated offline experiments, reanalyze an archived log or use the separately labelled synthetic controls.
+
+Historical native and Python commands remain available in the repository where the corresponding original binary/profile is installed:
+
+```bash
+./bin/itpok-observe --help                 # historical native macOS arm64 binary
+python3 analyze.py logs/proof-100000.ndjson # historical analyzer, matching checkout/profile required
 python3 grade.py logs/proof-100000.ndjson logs/proof-100000.stats.json
 python3 -m unittest discover -s tests -v
 ```
 
-`notebooks/observation-lab.ipynb` runs the same sequence locally. Its count parameter was executed at 500.
+The original `analyze.py`, `constants.py`, `grade.py`, `wasm/`, `bin/`, notebooks and historical logs are intentionally not replaced by this web overlay. The separate public analyzer avoids altering the existing private-reference grader semantics. Recompute artifact hashes from the actual checkout rather than copying old hashes into a new profile's documentation:
 
-The Wasmer package is the `web/` directory. The deploy command, run from `web/`, was:
-
-```sh
-wasmer deploy --non-interactive --publish-package
+```bash
+shasum -a 256 wasm/observe.wasm web/public/observe.wasm logs/proof-100000.ndjson
+cmp wasm/observe.wasm web/public/observe.wasm
 ```
 
-The public repository is [https://github.com/eni6ma/itpok-observation-lab](https://github.com/eni6ma/itpok-observation-lab).
+## Test the observer
+
+```bash
+node --test tests/public-observer.test.mjs
+python3 tools/analyze_public.py web/public/lab/data/supplied-excerpt.ndjson --profile legacy
+# Optional: pip install playwright; install a supported Chromium, then:
+python3 tests/browser_smoke.py
+```
+
+The offline UI smoke test runs the production analysis and worker handler via an in-memory test transport in Chromium. Real-origin worker loading, persistent reservation, Wasmer MIME configuration, and circuit ABI execution require a deployment smoke test using the actual binary. See [verification notes](docs/VALIDATION.md).
+
+## Deploy to Wasmer
+
+Copy the `web/public/` overlay into the existing static public directory, **preserving** the existing `observe.wasm`, Wasmer manifest, server configuration and unrelated assets. Archive the existing root argument before replacing `index.html`. Deploy with the repository's established Wasmer command/pipeline. Verify `/`, `/lab/`, the `.mjs` modules and `/observe.wasm` on the resulting origin before switching the public release.
+
+[Detailed deployment instructions](docs/DEPLOYMENT.md) · [Interface and statistical design](docs/INTERFACE.md) · [Validation](docs/VALIDATION.md)
+
+The theme is a local Pass+-inspired implementation (light blue/white surfaces, dark navy type, blue controls, rounded cards). All visual tokens are in `web/public/lab/assets/theme.css`. Apply the canonical Pass+ font and CSS variables there if those original source assets are available. No proprietary fonts or circuit sources are included.

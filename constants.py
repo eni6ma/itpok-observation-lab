@@ -1,27 +1,32 @@
-"""Pre-registered constants for the observation checks.
+"""Pre-registered constants for ITPOK-POISSON-ETP-HORNER-V1.
 
-Pair indices are 32 unordered positions drawn from PAIR_SEED. The draw uses
-splitmix64 and rejection sampling. The full pair family is not scored.
+Each witness position is reduced by COLUMN_MODULI. The correlation check
+scores the three unordered pairs among those positions. POSITION_CHI_MAX is
+the band on the maximum position chi-square at the gate counts.
 """
 
 import math
 
-Q = 70
-N = 64
-N_PAIRS = 32
-POSITION_CHI_MAX = 160.0
+COLUMN_MODULI = (30, 30, 12)
+N = 3
+N_PAIRS = 3
+PROFILE_PAIRS = ((0, 1), (0, 2), (1, 2))
+POSITION_CHI_MAX = 90.0
 PEARSON_SIGMA = 8.0
 PAIR_SEED = 0x4954504F4B
-TIMESTAMP0 = 1700000000000
+NONCE_BIND = "challenge.nonce"
 PAGE_COUNTS = (10000, 100000, 200000)
-MATCH_NULL = 1.0 / Q
 MATCH_BAND = 0.005
+MATCH_NULL = sum(1.0 / modulus for modulus in COLUMN_MODULI) / float(N)
 COUNT_MAX = 200000
 MASK64 = (1 << 64) - 1
+PUBLIC_TAU0 = 1700000000000000
+PROFILE_ID = "ITPOK-POISSON-ETP-HORNER-V1"
 
 TOP_KEYS = frozenset({"challenge", "response", "validation"})
-CHALLENGE_KEYS = frozenset({"request", "offsets", "nonce", "timestamp"})
-RESPONSE_KEYS = frozenset({"payload", "witnesses"})
+CHALLENGE_KEYS = frozenset({"nonce", "tau", "offsets"})
+RESPONSE_KEYS = frozenset({"witnesses"})
+VALIDATION_KEYS = frozenset({"bit", "binds"})
 
 
 def pearson_threshold(count):

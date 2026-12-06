@@ -30,7 +30,7 @@ def main(argv):
     problems = []
     if public["lines"] != stats["lines"]:
         problems.append("line count differs")
-    if not public["schema_ok"] or not public["hash_ok"] or not public["timestamp_ok"]:
+    if not public["schema_ok"] or not public["nonce_bound"]:
         problems.append("public tuple check failed")
     if public["validation_ones"] != public["lines"]:
         problems.append("validation bit is not 1 on every line")

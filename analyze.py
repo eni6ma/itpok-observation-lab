@@ -5,7 +5,6 @@ The analyzer reads public tuples only. A path whose components include grader,
 or whose final name is enrollment.json, is refused before the file is opened.
 """
 
-import hashlib
 import json
 import math
 import sys
@@ -13,14 +12,15 @@ from pathlib import Path
 
 from constants import (
     CHALLENGE_KEYS,
+    COLUMN_MODULI,
     N,
+    NONCE_BIND,
     PAGE_COUNTS,
     POSITION_CHI_MAX,
-    Q,
+    PROFILE_PAIRS,
     RESPONSE_KEYS,
-    TIMESTAMP0,
     TOP_KEYS,
-    draw_pairs,
+    VALIDATION_KEYS,
     gate_applies,
     pearson_threshold,
 )
@@ -46,47 +46,60 @@ def hex_ok(value, width):
     return True
 
 
+def parse_tau(value):
+    """Accept the decimal string written by the recorder. Reject other JSON types."""
+    if isinstance(value, bool) or not isinstance(value, str):
+        return None
+    if not value.isdigit() or (len(value) > 1 and value.startswith("0")):
+        return None
+    tau = int(value)
+    if tau <= 0:
+        return None
+    return tau
+
+
+def residues_ok(values):
+    if not isinstance(values, list) or len(values) != N:
+        return False
+    for index, value in enumerate(values):
+        modulus = COLUMN_MODULI[index]
+        if not is_int(value) or value < 0 or value >= modulus:
+            return False
+    return True
+
+
 def schema_ok(obj):
     if not isinstance(obj, dict) or set(obj) != TOP_KEYS:
         return False
     challenge = obj["challenge"]
     response = obj["response"]
+    validation = obj["validation"]
     if not isinstance(challenge, dict) or set(challenge) != CHALLENGE_KEYS:
         return False
     if not isinstance(response, dict) or set(response) != RESPONSE_KEYS:
         return False
-    if not is_int(obj["validation"]) or obj["validation"] != 1:
+    if not isinstance(validation, dict) or set(validation) != VALIDATION_KEYS:
         return False
-    offsets = challenge["offsets"]
-    witnesses = response["witnesses"]
-    if not isinstance(offsets, list) or len(offsets) != N:
+    if not is_int(validation["bit"]) or validation["bit"] != 1:
         return False
-    if not isinstance(witnesses, list) or len(witnesses) != N:
+    if validation["binds"] != NONCE_BIND:
         return False
-    for value in offsets:
-        if not is_int(value) or value < 0 or value >= Q:
-            return False
-    for value in witnesses:
-        if not is_int(value) or value < 0 or value >= Q:
-            return False
-    if not hex_ok(challenge["request"], 64):
+    if not residues_ok(challenge["offsets"]) or not residues_ok(response["witnesses"]):
         return False
     if not hex_ok(challenge["nonce"], 16):
         return False
-    if not hex_ok(response["payload"], 64):
+    tau = parse_tau(challenge["tau"])
+    if tau is None:
         return False
-    if not is_int(challenge["timestamp"]):
+    if challenge["nonce"] != format(tau, "016x"):
         return False
     return True
 
 
-def hashes_ok(obj):
-    offsets = obj["challenge"]["offsets"]
-    csv = ",".join(str(int(value)) for value in offsets).encode("ascii")
-    request = hashlib.sha256(csv).hexdigest()
-    witnesses = bytes(int(value) for value in obj["response"]["witnesses"])
-    payload = hashlib.sha256(witnesses).hexdigest()
-    return request == obj["challenge"]["request"] and payload == obj["response"]["payload"]
+def nonce_bound(raw, obj):
+    """The nonce value occurs once, and validation names that same field."""
+    nonce = obj["challenge"]["nonce"]
+    return raw.count(nonce) == 1 and obj["validation"]["binds"] == NONCE_BIND and obj["validation"]["bit"] == 1
 
 
 def pearson(count, sumx, sumy, sumxy, sumx2, sumy2):
@@ -183,7 +196,15 @@ def nearest_centroid_accuracy(labels, vectors, train_n):
 def modal_match(lines, word):
     """Score a constant word against the per-position mode of witness lines."""
     width = len(word)
-    hist = [[0] * Q for _ in range(width)]
+    alphabet = 1
+    for value in list(word):
+        if value + 1 > alphabet:
+            alphabet = value + 1
+    for line in lines:
+        for value in line:
+            if value + 1 > alphabet:
+                alphabet = value + 1
+    hist = [[0] * alphabet for _ in range(width)]
     for line in lines:
         for pos, value in enumerate(line):
             hist[pos][value] += 1
@@ -191,7 +212,7 @@ def modal_match(lines, word):
     for pos, symbol in enumerate(word):
         mode = 0
         best = -1
-        for residue in range(Q):
+        for residue in range(alphabet):
             if hist[pos][residue] > best:
                 best = hist[pos][residue]
                 mode = residue
@@ -210,8 +231,8 @@ def analyze(path):
     candidate = Path(path)
     if path_is_withheld(candidate):
         raise PermissionError("refusing withheld-field path")
-    pairs = draw_pairs()
-    hist = [[0] * Q for _ in range(N)]
+    pairs = PROFILE_PAIRS
+    hist = [[0] * COLUMN_MODULI[pos] for pos in range(N)]
     sumx = [0] * N
     sumx2 = [0] * N
     lag_sx = [0] * N
@@ -223,9 +244,10 @@ def analyze(path):
     prev = None
     lines = 0
     schema = True
-    hashes = True
-    timestamps = True
+    bound = True
     validation_ones = 0
+    seen_tau = set()
+    seen_nonce = set()
     with candidate.open("r", encoding="utf-8") as handle:
         for raw in handle:
             raw = raw.rstrip("\n")
@@ -236,15 +258,19 @@ def analyze(path):
             except json.JSONDecodeError:
                 schema = False
                 break
-            if not schema_ok(obj):
+            if not schema_ok(obj) or not nonce_bound(raw, obj):
                 schema = False
+                bound = False
                 break
-            if obj["validation"] == 1:
-                validation_ones += 1
-            if obj["challenge"]["timestamp"] != TIMESTAMP0 + lines:
-                timestamps = False
-            if not hashes_ok(obj):
-                hashes = False
+            tau = parse_tau(obj["challenge"]["tau"])
+            nonce = obj["challenge"]["nonce"]
+            if tau in seen_tau or nonce in seen_nonce:
+                schema = False
+                bound = False
+                break
+            seen_tau.add(tau)
+            seen_nonce.add(nonce)
+            validation_ones += 1
             witnesses = obj["response"]["witnesses"]
             for pos, value in enumerate(witnesses):
                 hist[pos][value] += 1
@@ -261,31 +287,24 @@ def analyze(path):
             for index, (left, right) in enumerate(pairs):
                 pair_sxy[index] += witnesses[left] * witnesses[right]
             lines += 1
-    pos_chi = []
-    if lines and schema:
-        for pos in range(N):
-            pos_chi.append(chi_square_counts(hist[pos], lines))
+    pos_chi = [chi_square_counts(hist[pos], lines) for pos in range(N)] if lines and schema else []
     max_chi = max(pos_chi) if pos_chi else 0.0
     mean_chi = sum(pos_chi) / len(pos_chi) if pos_chi else 0.0
     lag_n = lines - 1 if lines else 0
-    lag_abs = []
-    for pos in range(N):
-        lag_abs.append(
-            abs(pearson(lag_n, lag_sx[pos], lag_sy[pos], lag_sxy[pos], lag_sx2[pos], lag_sy2[pos]))
-        )
+    lag_abs = [
+        abs(pearson(lag_n, lag_sx[pos], lag_sy[pos], lag_sxy[pos], lag_sx2[pos], lag_sy2[pos]))
+        for pos in range(N)
+    ]
     pair_abs = []
     for index, (left, right) in enumerate(pairs):
-        pair_abs.append(
-            abs(pearson(lines, sumx[left], sumx[right], pair_sxy[index], sumx2[left], sumx2[right]))
-        )
+        pair_abs.append(abs(pearson(lines, sumx[left], sumx[right], pair_sxy[index], sumx2[left], sumx2[right])))
     max_lag = max(lag_abs) if lag_abs else 0.0
     max_pair = max(pair_abs) if pair_abs else 0.0
     threshold = pearson_threshold(lines) if lines else 0.0
     applied = gate_applies(lines)
     public_ok = (
         schema
-        and hashes
-        and timestamps
+        and bound
         and lines > 0
         and validation_ones == lines
         and max_chi <= POSITION_CHI_MAX
@@ -294,11 +313,10 @@ def analyze(path):
     )
     return {
         "lines": lines,
-        "q": Q,
         "n": N,
+        "column_moduli": COLUMN_MODULI,
         "schema_ok": schema,
-        "hash_ok": hashes,
-        "timestamp_ok": timestamps,
+        "nonce_bound": bound,
         "validation_ones": validation_ones,
         "max_position_chi_square": max_chi,
         "mean_position_chi_square": mean_chi,
@@ -314,13 +332,14 @@ def analyze(path):
 
 
 def format_result(result):
-    rows = [
+    lines = [
         "lines {lines}".format(**result),
-        "q {q}".format(**result),
         "n {n}".format(**result),
+        "column_moduli {moduli}".format(
+            moduli=",".join(str(item) for item in result["column_moduli"])
+        ),
         "schema_ok {schema_ok}".format(schema_ok=int(result["schema_ok"])),
-        "hash_ok {hash_ok}".format(hash_ok=int(result["hash_ok"])),
-        "timestamp_ok {timestamp_ok}".format(timestamp_ok=int(result["timestamp_ok"])),
+        "nonce_bound {nonce_bound}".format(nonce_bound=int(result["nonce_bound"])),
         "validation_ones {validation_ones}".format(**result),
         "max_position_chi_square {max_position_chi_square:.10f}".format(**result),
         "mean_position_chi_square {mean_position_chi_square:.10f}".format(**result),
@@ -331,7 +350,7 @@ def format_result(result):
         "gate_applied {gate_applied}".format(gate_applied=int(result["gate_applied"])),
         "inside_null {inside_null}".format(inside_null=int(result["inside_null"])),
     ]
-    return "\n".join(rows) + "\n"
+    return "\n".join(lines) + "\n"
 
 
 def main(argv):
@@ -347,7 +366,7 @@ def main(argv):
         return 3
     result = analyze(path)
     sys.stdout.write(format_result(result))
-    if not result["schema_ok"] or not result["hash_ok"] or not result["timestamp_ok"]:
+    if not result["schema_ok"] or not result["nonce_bound"]:
         return 1
     if result["gate_applied"] and not result["inside_null"]:
         return 1
