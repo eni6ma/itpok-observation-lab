@@ -12,15 +12,15 @@ from pathlib import Path
 
 from constants import (
     CHALLENGE_KEYS,
+    COLUMN_MODULI,
     N,
     NONCE_BIND,
     PAGE_COUNTS,
     POSITION_CHI_MAX,
-    Q,
+    PROFILE_PAIRS,
     RESPONSE_KEYS,
     TOP_KEYS,
     VALIDATION_KEYS,
-    draw_pairs,
     gate_applies,
     pearson_threshold,
 )
@@ -46,6 +46,28 @@ def hex_ok(value, width):
     return True
 
 
+def parse_tau(value):
+    """Accept the decimal string written by the recorder. Reject other JSON types."""
+    if isinstance(value, bool) or not isinstance(value, str):
+        return None
+    if not value.isdigit() or (len(value) > 1 and value.startswith("0")):
+        return None
+    tau = int(value)
+    if tau <= 0:
+        return None
+    return tau
+
+
+def residues_ok(values):
+    if not isinstance(values, list) or len(values) != N:
+        return False
+    for index, value in enumerate(values):
+        modulus = COLUMN_MODULI[index]
+        if not is_int(value) or value < 0 or value >= modulus:
+            return False
+    return True
+
+
 def schema_ok(obj):
     if not isinstance(obj, dict) or set(obj) != TOP_KEYS:
         return False
@@ -62,19 +84,12 @@ def schema_ok(obj):
         return False
     if validation["binds"] != NONCE_BIND:
         return False
-    offsets = challenge["offsets"]
-    witnesses = response["witnesses"]
-    if not isinstance(offsets, list) or len(offsets) != N:
+    if not residues_ok(challenge["offsets"]) or not residues_ok(response["witnesses"]):
         return False
-    if not isinstance(witnesses, list) or len(witnesses) != N:
-        return False
-    for value in list(offsets) + list(witnesses):
-        if not is_int(value) or value < 0 or value >= Q:
-            return False
     if not hex_ok(challenge["nonce"], 16):
         return False
-    tau = challenge["tau"]
-    if not is_int(tau) or tau <= 0:
+    tau = parse_tau(challenge["tau"])
+    if tau is None:
         return False
     if challenge["nonce"] != format(tau, "016x"):
         return False
@@ -181,7 +196,15 @@ def nearest_centroid_accuracy(labels, vectors, train_n):
 def modal_match(lines, word):
     """Score a constant word against the per-position mode of witness lines."""
     width = len(word)
-    hist = [[0] * Q for _ in range(width)]
+    alphabet = 1
+    for value in list(word):
+        if value + 1 > alphabet:
+            alphabet = value + 1
+    for line in lines:
+        for value in line:
+            if value + 1 > alphabet:
+                alphabet = value + 1
+    hist = [[0] * alphabet for _ in range(width)]
     for line in lines:
         for pos, value in enumerate(line):
             hist[pos][value] += 1
@@ -189,7 +212,7 @@ def modal_match(lines, word):
     for pos, symbol in enumerate(word):
         mode = 0
         best = -1
-        for residue in range(Q):
+        for residue in range(alphabet):
             if hist[pos][residue] > best:
                 best = hist[pos][residue]
                 mode = residue
@@ -208,8 +231,8 @@ def analyze(path):
     candidate = Path(path)
     if path_is_withheld(candidate):
         raise PermissionError("refusing withheld-field path")
-    pairs = draw_pairs()
-    hist = [[0] * Q for _ in range(N)]
+    pairs = PROFILE_PAIRS
+    hist = [[0] * COLUMN_MODULI[pos] for pos in range(N)]
     sumx = [0] * N
     sumx2 = [0] * N
     lag_sx = [0] * N
@@ -239,7 +262,7 @@ def analyze(path):
                 schema = False
                 bound = False
                 break
-            tau = obj["challenge"]["tau"]
+            tau = parse_tau(obj["challenge"]["tau"])
             nonce = obj["challenge"]["nonce"]
             if tau in seen_tau or nonce in seen_nonce:
                 schema = False
@@ -290,8 +313,8 @@ def analyze(path):
     )
     return {
         "lines": lines,
-        "q": Q,
         "n": N,
+        "column_moduli": COLUMN_MODULI,
         "schema_ok": schema,
         "nonce_bound": bound,
         "validation_ones": validation_ones,
@@ -311,8 +334,10 @@ def analyze(path):
 def format_result(result):
     lines = [
         "lines {lines}".format(**result),
-        "q {q}".format(**result),
         "n {n}".format(**result),
+        "column_moduli {moduli}".format(
+            moduli=",".join(str(item) for item in result["column_moduli"])
+        ),
         "schema_ok {schema_ok}".format(schema_ok=int(result["schema_ok"])),
         "nonce_bound {nonce_bound}".format(nonce_bound=int(result["nonce_bound"])),
         "validation_ones {validation_ones}".format(**result),

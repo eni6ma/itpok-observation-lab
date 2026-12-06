@@ -9,6 +9,10 @@ case "$os:$arch" in
     ;;
   Linux:x86_64)
     bin="$ROOT/bin/itpok-observe-linux-amd64"
+    if [ ! -x "$bin" ]; then
+      echo "bin/itpok-observe-linux-amd64 is absent. The musl cross-link did not leave a binary in this tree." >&2
+      exit 1
+    fi
     ;;
   *)
     echo "unsupported host $os $arch" >&2

@@ -10,27 +10,27 @@
   <header class="mast column">
     <p class="return"><a href="/">The argument</a></p>
     <h1>ITPOK observation lab</h1>
-    <p class="lede">This page adds proofs from the included recorder in steps of 100, 1000, and 10000. The transcript, the frequency check, the correlation check, and the unicity reading follow those additions. Zenodo <a href="https://doi.org/10.5281/zenodo.24900852">10.5281/zenodo.24900852</a>. Figshare <a href="https://doi.org/10.6084/m9.figshare.35235277.v1">10.6084/m9.figshare.35235277.v1</a>.</p>
+    <p class="lede">This page adds proofs from the included recorder in steps of 10000, 100000, and 200000. The transcript, the frequency check, the correlation check, and the unicity reading follow those additions. Profile <code>ITPOK-POISSON-ETP-HORNER-V1</code>. Zenodo <a href="https://doi.org/10.5281/zenodo.24900852">10.5281/zenodo.24900852</a>. Figshare <a href="https://doi.org/10.6084/m9.figshare.35235277.v1">10.6084/m9.figshare.35235277.v1</a>.</p>
   </header>
 
   <main class="column stack">
     <details id="mechanisms" class="panel" open>
       <summary>Mechanisms</summary>
-      <p>Each added proof selects one point from the compiled Poisson disk and folds that point by the line's microsecond timestamp. <code>challenge.tau</code> is that integer. <code>challenge.nonce</code> is the same integer written as sixteen lowercase hexadecimal digits. <code>challenge.offsets</code> holds the 64 Horner residues of the selected point at that timestamp, reduced into 0..69. <code>response.witnesses</code> holds the 64 released residues <var>z</var><sub><var>t</var></sub> = (<var>y</var><sub><var>t</var></sub> + <var>m</var><sub><var>t</var></sub>) mod 70. <code>validation.bit</code> is 1 and <code>validation.binds</code> is the string <code>challenge.nonce</code>. The module starts at tau 1700000000000000, and each added line uses the next microsecond. The disk, the coordinates, the seed, the Horner accumulators, the raw word, and the mask stay inside the module. The transcript is the observer's view. The fold is not shown.</p>
+      <p>Each added proof selects one point from the compiled Poisson disk and folds that point by the line's microsecond timestamp. <code>challenge.tau</code> is the decimal string of that microsecond count. <code>challenge.nonce</code> is the same integer written as sixteen lowercase hexadecimal digits. <code>challenge.offsets</code> holds the three Horner residues of the selected disk point at that tau, reduced by the column moduli 30, 30, and 12. <code>response.witnesses</code> holds the three released residues in those same moduli. <code>validation.bit</code> is 1 and <code>validation.binds</code> is the string <code>challenge.nonce</code>. The module starts at tau 1700000000000000, and each added line uses the next microsecond. The disk, the coordinates, the seed, the Horner accumulators, the raw word, and the mask stay inside the module. The transcript is the observer's view. The fold is not shown.</p>
     </details>
 
     <details id="definitions" class="panel" open>
       <summary>Definitions</summary>
-      <p>The reference profile is <var>q</var> = 70 and <var>n</var> = 64. The frequency check computes one chi-square statistic on 70 bins at each of the 64 positions. The expectation of that statistic is 69, and the pre-registered band is 160. The correlation check computes the lag-1 Pearson coefficient at each position and the Pearson coefficient for 32 position pairs drawn from seed <code>0x4954504F4B</code>. The pre-registered Pearson band is 8/sqrt(<var>N</var>).</p>
-      <p>Unicity distance has the form <span class="eq"><var>U</var> ≈ <var>H</var>(<var>K</var>)/<var>D</var></span>, where <var>D</var> is the redundancy in the observation. Theorem 5 states the identities <span class="eq"><var>I</var>(<var>X</var>; <var>L</var><sub><var>N</var></sub>) = 0</span> and <span class="eq"><var>H</var>(<var>X</var> ∣ <var>L</var><sub><var>N</var></sub>) = <var>H</var>(<var>X</var>)</span> under a root-independent kernel. The detection scale of the 70-bin frequency check on <var>N</var> lines is sqrt(70/<var>N</var>).</p>
+      <p>Profile <code>ITPOK-POISSON-ETP-HORNER-V1</code> writes three witness positions. The column moduli are 30, 30, and 12. The frequency check computes one chi-square statistic per position, on 30, 30, and 12 bins. The expectations are 29, 29, and 11. The pre-registered band on the maximum is 90. The correlation check computes the lag-1 Pearson coefficient at each position and the Pearson coefficient for the three unordered pairs of positions. The pre-registered Pearson band is 8/sqrt(<var>N</var>).</p>
+      <p>Unicity distance has the form <span class="eq"><var>U</var> ≈ <var>H</var>(<var>K</var>)/<var>D</var></span>, where <var>D</var> is the redundancy in the observation. Theorem 5 states the identities <span class="eq"><var>I</var>(<var>X</var>; <var>L</var><sub><var>N</var></sub>) = 0</span> and <span class="eq"><var>H</var>(<var>X</var> ∣ <var>L</var><sub><var>N</var></sub>) = <var>H</var>(<var>X</var>)</span> under a root-independent kernel. The detection scale quoted beside a run is sqrt(30/<var>N</var>), using the widest column. On <code>logs/proof-100000.ndjson</code> the position chi-square stays inside 90 and the pair correlation of positions 0 and 1 does not stay inside 8/sqrt(<var>N</var>).</p>
       <p id="scale-value"></p>
     </details>
 
     <div class="controls">
       <div class="actions">
-        <button type="button" class="primary" data-add="100">Add 100</button>
-        <button type="button" data-add="1000">Add 1000</button>
-        <button type="button" data-add="10000">Add 10000</button>
+        <button type="button" class="primary" data-add="10000">Add 10000</button>
+        <button type="button" data-add="100000">Add 100000</button>
+        <button type="button" data-add="200000">Add 200000</button>
       </div>
     </div>
     <p id="status" role="status"></p>
@@ -46,9 +46,9 @@
       <p>The pane lists the latest 200 lines of the module buffer. Each line is one JSON object. The integer at the left is the zero-based index of that line. A line index jumps within the buffer. A nonce filters the buffer. The download writes the full buffer to <code>proof-&lt;count&gt;.ndjson</code>. The pane scrolls sideways. The pane and the download both read that buffer.</p>
       <ul class="legend">
         <li><code>nonce</code>: <code>challenge.nonce</code>, sixteen lowercase hexadecimal digits, equal to <code>challenge.tau</code>, once on the line.</li>
-        <li><code>tau</code>: <code>challenge.tau</code>, the microsecond integer for that line.</li>
-        <li><code>offsets</code>: <code>challenge.offsets</code>, 64 integers in 0..69.</li>
-        <li><code>witnesses</code>: <code>response.witnesses</code>, the released masked residues.</li>
+        <li><code>tau</code>: <code>challenge.tau</code>, the microsecond count as a decimal string.</li>
+        <li><code>offsets</code>: <code>challenge.offsets</code>, three Horner residues in 0..29, 0..29, and 0..11.</li>
+        <li><code>witnesses</code>: <code>response.witnesses</code>, three released residues in those same ranges.</li>
         <li><code>pass bit</code>: <code>validation.bit</code>, the constant 1, with <code>validation.binds</code> set to <code>challenge.nonce</code>.</li>
       </ul>
       <div class="controls">
@@ -65,18 +65,18 @@
     </section>
 
     <section id="panel-frequency" class="tabpanel" role="tabpanel" aria-labelledby="tab-frequency" hidden>
-      <p>Zero-order redundancy is <span class="eq"><var>D</var><sub>0</sub> = log<sub>2</sub>(70) − <var>H</var>&#770;(<var>Z</var><sub><var>t</var></sub>)</span>. The frequency card is the reading of <var>D</var><sub>0</sub>. Counts near the uniform expectation and a match rate at 1/70 leave no positive <var>D</var><sub>0</sub>.</p>
+      <p>Zero-order redundancy at a column is <span class="eq"><var>D</var><sub>0</sub> = log<sub>2</sub>(<var>m</var>) − <var>H</var>&#770;(<var>Z</var><sub><var>t</var></sub>)</span>, where <var>m</var> is that column's modulus. The frequency card is the reading of <var>D</var><sub>0</sub>. Counts near the uniform expectation, and a residue-match rate near the average of 1/30, 1/30, and 1/12, leave no positive <var>D</var><sub>0</sub> from the frequency check.</p>
       <p id="frequency-pending">The card fills after a run.</p>
       <article class="card" id="frequency-card" hidden>
         <h2>Frequency</h2>
-        <p>Position chi-square uses 70 bins. The band is 160 and the expectation under uniformity is 69. The modal match rate is the fraction of released residues that equal the word symbol held at that position inside the module, read against 1/70. Whole-word hits count the lines on which every position agrees with that word. The lime chip marks a figure inside its null band.</p>
+        <p>Position chi-square uses 30, 30, and 12 bins. The band on the maximum is 90. The expectations under uniformity are 29, 29, and 11. The summary field <code>chi_square_expectation</code> reports 29, the largest of those values. The match rate is the average, across the three columns, of the fraction of released residues equal to the enrolled residue at that column, read against the average of 1/30, 1/30, and 1/12. Whole-word hits equal the line count when the modal residue equals the enrolled residue at every column, and equal 0 otherwise. The lime chip marks a figure inside its null band.</p>
         <dl>
           <dt>max position chi-square</dt>
           <dd><span id="f-max"></span> against band <span id="f-band"></span> <span id="f-max-chip" class="chip" hidden>inside null band</span></dd>
           <dt>mean position chi-square</dt>
           <dd><span id="f-mean"></span> against expectation <span id="f-expect"></span></dd>
           <dt>modal match rate</dt>
-          <dd><span id="f-match"></span> against 1/70 = <span id="f-null"></span> <span id="f-match-chip" class="chip" hidden>inside null band</span></dd>
+          <dd><span id="f-match"></span> against the column-average null <span id="f-null"></span> <span id="f-match-chip" class="chip" hidden>inside null band</span></dd>
           <dt>whole-word hits</dt>
           <dd><span id="f-whole"></span> <span id="f-whole-chip" class="chip" hidden>inside null band</span></dd>
         </dl>
@@ -88,7 +88,7 @@
       <p id="correlation-pending">The card fills after a run.</p>
       <article class="card" id="correlation-card" hidden>
         <h2>Correlation</h2>
-        <p>Lag-1 Pearson is computed on successive lines at each position. Pair Pearson is computed on the 32 pairs drawn from seed <code>0x4954504F4B</code>. Both maxima are read against 8/sqrt(<var>N</var>). The lime chip marks a figure inside its null band.</p>
+        <p>Lag-1 Pearson is computed on successive lines at each position. Pair Pearson is computed on the three unordered pairs of the three positions. Both maxima are read against 8/sqrt(<var>N</var>). The lime chip marks a figure inside its null band. On the 100000-line log, the pair of positions 0 and 1 leaves that band.</p>
         <dl>
           <dt>max lag-1 absolute Pearson</dt>
           <dd><span id="c-lag"></span> against 8/sqrt(<var>N</var>) = <span id="c-lag-ref"></span> <span id="c-lag-chip" class="chip" hidden>inside null band</span></dd>

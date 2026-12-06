@@ -110,7 +110,7 @@ function fillRun(summary) {
   setChip("u-pair-chip", pairInside);
   setText(
     "scale-value",
-    "For this run, N = " + summary.lines + " and sqrt(70/N) = " + summary.detection_scale + "."
+    "For this run, N = " + summary.lines + " and sqrt(30/N) = " + summary.detection_scale + "."
   );
   document.getElementById("frequency-pending").hidden = true;
   document.getElementById("frequency-card").hidden = false;

@@ -1,7 +1,7 @@
 [package]
 name = "soltrinox/itpok-observation-lab"
-version = "0.1.4"
-description = "Educational observation of a masked residue transcript"
+version = "0.1.5"
+description = "ITPOK-POISSON-ETP-HORNER-V1 observation of a three-residue transcript"
 
 [dependencies]
 "wasmer/static-web-server" = "1"

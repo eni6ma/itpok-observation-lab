@@ -8,7 +8,7 @@ const mod = new WebAssembly.Module(bytes);
 const instance = new WebAssembly.Instance(mod, {});
 const exp = instance.exports;
 
-const EXPORTS = [
+const REQUIRED = [
   "add",
   "line_count",
   "log_len",
@@ -18,6 +18,8 @@ const EXPORTS = [
   "summary_len",
   "summary_ptr",
 ];
+const OPTIONAL = new Set(["__getrandom_custom"]);
+const COLUMN_MODULI = [30, 30, 12];
 
 function fail(message) {
   process.stderr.write(message + "\n");
@@ -32,7 +34,9 @@ function exportNames() {
 
 function assertExports() {
   const names = exportNames();
-  if (names.join(",") !== EXPORTS.join(",")) {
+  const missing = REQUIRED.filter((name) => !names.includes(name));
+  const extras = names.filter((name) => !REQUIRED.includes(name) && !OPTIONAL.has(name));
+  if (missing.length !== 0 || extras.length !== 0) {
     fail("exports " + names.join(","));
   }
   if (WebAssembly.Module.imports(mod).length !== 0) {
@@ -103,10 +107,14 @@ function checkLines(logBytes, count) {
     if (!challenge || typeof challenge.nonce !== "string" || !/^[0-9a-f]{16}$/.test(challenge.nonce)) {
       fail("nonce is not 16 hex characters");
     }
-    if (!Number.isSafeInteger(challenge.tau) || challenge.tau <= 0) {
-      fail("tau is not a positive safe integer");
+    if (typeof challenge.tau !== "string" || !/^[1-9][0-9]*$/.test(challenge.tau)) {
+      fail("tau is not a positive decimal string");
     }
-    const expected = challenge.tau.toString(16).padStart(16, "0");
+    const tau = Number(challenge.tau);
+    if (!Number.isSafeInteger(tau) || tau <= 0) {
+      fail("tau is outside the safe integer range");
+    }
+    const expected = tau.toString(16).padStart(16, "0");
     if (challenge.nonce !== expected) {
       fail("nonce is not the hexadecimal form of tau");
     }
@@ -120,19 +128,25 @@ function checkLines(logBytes, count) {
       fail("repeated nonce");
     }
     seen.add(challenge.nonce);
-    if (previous !== null && challenge.tau !== previous + 1) {
+    if (previous !== null && tau !== previous + 1) {
       fail("tau is not the next microsecond");
     }
-    previous = challenge.tau;
-    if (!Array.isArray(challenge.offsets) || challenge.offsets.length !== 64) {
+    previous = tau;
+    if (!Array.isArray(challenge.offsets) || challenge.offsets.length !== COLUMN_MODULI.length) {
       fail("offsets length");
     }
-    if (!response || !Array.isArray(response.witnesses) || response.witnesses.length !== 64) {
+    if (!response || !Array.isArray(response.witnesses) || response.witnesses.length !== COLUMN_MODULI.length) {
       fail("witnesses length");
     }
-    for (const value of challenge.offsets.concat(response.witnesses)) {
-      if (!Number.isInteger(value) || value < 0 || value >= 70) {
-        fail("residue out of range");
+    for (let index = 0; index < COLUMN_MODULI.length; index++) {
+      const offset = challenge.offsets[index];
+      const witness = response.witnesses[index];
+      const modulus = COLUMN_MODULI[index];
+      if (!Number.isInteger(offset) || offset < 0 || offset >= modulus) {
+        fail("offset out of range");
+      }
+      if (!Number.isInteger(witness) || witness < 0 || witness >= modulus) {
+        fail("witness out of range");
       }
     }
   }

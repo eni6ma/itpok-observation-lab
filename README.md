@@ -1,12 +1,30 @@
 # ITPOK observation lab
 
-The recorder is a black-box oracle. One Poisson disk is compiled into the WebAssembly module and both native binaries. Each line folds the selected disk point by a distinct microsecond timestamp, checks that row against the same disk at that timestamp, and writes one public tuple. The disk, the coordinates, the seed, the Horner accumulators, the raw word, and the mask stay inside the binary. They are not command flags, and `--self-test` does not print them.
+The recorder is a black-box oracle for profile `ITPOK-POISSON-ETP-HORNER-V1`. One Poisson disk is compiled into the WebAssembly module and the native binaries. Each line selects a disk point, folds that point by a distinct microsecond timestamp through `derive_row_mod_enhanced`, checks the row against the same disk at that timestamp, and writes one public tuple. The disk, the coordinates, the seed, the Horner accumulators, the raw word, and the mask stay inside the binary.
 
 The published file is one JSON object per line, with no extra whitespace. The interpreter accepts a line only when the object matches the schema below. Frequency and correlation then score the witness residues of the accepted lines.
 
 Zenodo record [10.5281/zenodo.24900852](https://doi.org/10.5281/zenodo.24900852). Figshare version [10.6084/m9.figshare.35235277.v1](https://doi.org/10.6084/m9.figshare.35235277.v1).
 
 Public white paper (Post-AI / Post-Quantum Authentication): Zenodo [10.5281/zenodo.24906268](https://doi.org/10.5281/zenodo.24906268), Figshare [10.6084/m9.figshare.35235634.v1](https://doi.org/10.6084/m9.figshare.35235634.v1). PDF MD5 `457417ce7845ddfe2a9155434c99cdcf`.
+
+## Profile ITPOK-POISSON-ETP-HORNER-V1
+
+Bridson parameters, left at the locked values: \(d_{\min}=0.25\), \(w=1\), \(h=1\), \(k=30\), \(n_{\mathrm{limit}}=256\). Sampling the unit square at that minimum distance produced `disk_len` 13. Index selection normalizes the entropy index into \(0..154\) and then reduces the index modulo the disk length.
+
+Horner column moduli are \((30, 30, 12)\). `challenge.offsets` holds the three residues of the selected disk point at `challenge.tau`.
+
+| Object | Contents | Where it lives | What the public log shows |
+| --- | --- | --- | --- |
+| Poisson disk | Bridson points and their identifiers | Inside the binary | Absent. `disk_len` 13 is the measured length, not a coordinate list |
+| Alphabet | Column moduli 30, 30, and 12 | The reduction rule | The legal range of each residue |
+| Offsets | Horner residues of one disk point at \(\tau\) | `challenge.offsets` | Three integers, one per column |
+| Witnesses | Released residues in the same moduli | `response.witnesses` | Three integers |
+| Timestamp \(\tau\) | Microsecond count for the line | `challenge.tau` | Decimal string. The nonce is the same integer in sixteen lowercase hex digits |
+
+Reconstruction and frequency are different readings, as in section 10 of `SUMMARY/2026-12-06-poisson-circuit-construction.md`. Rebuilding the circuit on the same snapshot at the recorded \(\tau\) reproduces the offsets. `evidence/horner-rotation.log.txt` records that the same disk point at \(\tau\) and at \(\tau+1\) produced different offsets. `evidence/wrong-tau.log.txt` records that offsets taken from \(\tau+1\) do not validate at \(\tau\). `evidence/etp-verify.log.txt` records that an issued artifact verifies and that a wrong pool hash is rejected.
+
+`analyze.py` reads the released witnesses only. It does not rebuild the disk. On `logs/proof-100000.ndjson` the maximum position chi-square is 27.8498000000, inside the band 90. The maximum lag-1 absolute Pearson is 0.0086232445, inside \(8/\sqrt{100000}=0.0252982213\). The maximum pair absolute Pearson is 0.0881352903, outside that band. The coefficient outside the band is the correlation of witness positions 0 and 1. `inside_null` is 0. The bands stay at 90 and \(8/\sqrt{N}\).
 
 ## Line
 
@@ -15,51 +33,64 @@ Top-level keys are exactly `challenge`, `response`, and `validation`.
 - `challenge` keys are exactly `nonce`, `tau`, and `offsets`.
 - `response` keys are exactly `witnesses`.
 - `validation` keys are exactly `bit` and `binds`.
-- `challenge.tau` is an integer microsecond. On a replicated run, line `i` has `tau0 + i`.
+- `challenge.tau` is the decimal string of an integer microsecond. On a replicated run, line `i` has `tau0 + i`.
 - `challenge.nonce` is `format(tau, "016x")`: sixteen lowercase hexadecimal digits. That hex string occurs once in the line.
-- `challenge.offsets` is 64 integers, each in 0..69. Each offset is the Horner residue of the selected disk point at that tau, reduced into 0..69.
-- `response.witnesses` is 64 integers, each in 0..69.
+- `challenge.offsets` is 3 integers. Index 0 lies in 0..29, index 1 lies in 0..29, and index 2 lies in 0..11. Each offset is the Horner residue of the selected disk point at that tau.
+- `response.witnesses` is 3 integers in those same ranges.
 - `validation.bit` is 1.
 - `validation.binds` is the string `challenge.nonce`.
 
-A repeated tau or nonce is rejected. The reference profile scored after acceptance is q = 70 and n = 64. The pre-registered position chi-square band is 160. The pre-registered Pearson band is 8/sqrt(N). The gate counts are 10000, 100000, and 200000. At every other count, `gate_applied` is 0 and `inside_null` is 0. While both readings stay inside their null bands, the transcript supplies no positive denominator for U ≈ H(K)/(D0+D1).
+A repeated tau or nonce is rejected. The pre-registered position chi-square band is 90. The pre-registered Pearson band is \(8/\sqrt{N}\). The scored pairs are \((0,1)\), \((0,2)\), and \((1,2)\). The gate counts are 10000, 100000, and 200000. At every other count, `gate_applied` is 0 and the analyzer's `inside_null` is 0. When a gate count leaves the chi-square band or the Pearson band, `inside_null` is 0 and the denominator of \(U \approx H(K)/(D_0+D_1)\) is the term that left its band.
+
+First line of `logs/proof-100000.ndjson`:
+
+```json
+{"challenge":{"nonce":"00060a24181e4000","tau":"1700000000000000","offsets":[2,14,8]},"response":{"witnesses":[8,24,9]},"validation":{"bit":1,"binds":"challenge.nonce"}}
+```
 
 ## Commands
 
-`observe` selects `bin/itpok-observe-darwin-arm64` on Apple silicon and `bin/itpok-observe-linux-amd64` on Linux amd64. `bin/itpok-observe` is the Apple silicon binary. The public replication timestamp is `1700000000000000`. There is no `--seed` flag. The flags are `--tau0`, `--count`, `--out`, `--stats`, and `--self-test`.
+`observe` selects `bin/itpok-observe-darwin-arm64` on Apple silicon and `bin/itpok-observe-linux-amd64` on Linux amd64. When the Linux file is absent, the wrapper exits 1 and names that absence. `bin/itpok-observe` is the Apple silicon binary. The public replication timestamp is `1700000000000000`. Published runs omit `--seed`, so the binary uses the seed compiled into it. The flags are `--tau0`, `--count`, `--out`, `--stats`, `--seed`, `--self-test`, and `--evidence`.
 
 ```bash
 ./observe --tau0 1700000000000000 --count 200 --out /tmp/itpok-200.ndjson --stats /tmp/itpok-200.stats.json
-python3 analyze.py /tmp/itpok-200.ndjson
-python3 grade.py /tmp/itpok-10000.ndjson /tmp/itpok-10000.stats.json
+./observe --count 10000 --out /tmp/itpok-proof-10000.ndjson --stats /tmp/itpok-proof-10000.stats.json
+./observe --count 100000 --out logs/proof-100000.ndjson --stats logs/proof-100000.stats.json
+./observe --count 200000 --out /tmp/itpok-proof-200000.ndjson --stats /tmp/itpok-proof-200000.stats.json
+python3 analyze.py logs/proof-100000.ndjson
+python3 grade.py logs/proof-100000.ndjson logs/proof-100000.stats.json
 python3 -m unittest discover -s tests -v
 node tests/wasm_sample.mjs wasm/observe.wasm 200
-./observe --self-test
+./observe --self-test --evidence evidence
 ```
 
-`analyze.py` reads the public log and refuses a path whose components include `grader` or whose name is `enrollment.json`. It accepts `tau` and requires `nonce == format(tau, "016x")`, with each tau and nonce unique in the file. It does not reimplement the disk. `grade.py` compares that reading with the recorder's aggregate statistics.
+`analyze.py` reads the public log and refuses a path whose components include `grader` or whose name is `enrollment.json`. It accepts `tau` as a decimal string and requires `nonce == format(int(tau), "016x")`, with each tau and nonce unique in the file. Residues are checked against \((30, 30, 12)\). It does not reimplement the disk. `grade.py` compares that reading with the recorder's aggregate statistics.
 
-The notebook `notebooks/observation-lab.ipynb` calls `observe` at count 200 and then `analyze.py`. The stored output shows the log SHA-256, one public line, the analyzer summary, and the six figures.
+On the 100000-line log, `analyze.py` exits 1 and `grade.py` prints `GRADE FAIL` with `recorder null band missed` and `analyzer null band missed`. The chi-square and lag-1 figures agree between the two programs and sit inside their bands. The pair figure agrees and sits outside its band. The captured reading is `evidence/analyze-100000.log.txt`.
+
+The notebook `notebooks/observation-lab.ipynb` calls `observe` at count 200 and then `analyze.py`. Jupyter was not installed when the cell was updated for this profile, so the cell was not re-executed and the previous stored output was cleared.
 
 ## Shipped artifacts
 
 | Artifact | SHA-256 |
 | --- | --- |
-| `bin/itpok-observe-darwin-arm64` | `86f325b88cc9bb19127969afb950eefc1081216d2849e720e2fafab6d390df4e` |
-| `bin/itpok-observe` | `86f325b88cc9bb19127969afb950eefc1081216d2849e720e2fafab6d390df4e` |
-| `bin/itpok-observe-linux-amd64` | `f083b958aac5209543c355eaf7911f9b28e80404e8ba281c5bcfb642aa3ba69e` |
-| `wasm/observe.wasm` | `d807eb0c7bb8fbecd5830dea021a965d2299799fe159baacf37f776a04e1db55` |
-| `logs/proof-200.ndjson` | `920066d9a577f5882c34ae5cead779adf71bc2993a558c507a4cb2eab64b94f2` |
+| `bin/itpok-observe-darwin-arm64` | `1caf258472bdd5b27ff1b8e2d3af1a692bc66feb0023b6881f5d649b3dbacddd` |
+| `bin/itpok-observe` | `1caf258472bdd5b27ff1b8e2d3af1a692bc66feb0023b6881f5d649b3dbacddd` |
+| `bin/itpok-observe-linux-amd64` | `0a054b8525b165bea5073bfb3f278736db8069099d0c622a535d0eb65c077004` |
+| `wasm/observe.wasm` | `f461c61a36b9ce76123bb49bc4850f39fcb8d8a0b4b2a4775384562f07736281` |
+| `logs/proof-100000.ndjson` | `4d9e47c072605a8b9c563f79f186fd4ebbf35d241b6fc0259fb2a229ce1d1354` |
 
-`web/public/observe.wasm` has the same SHA-256 as `wasm/observe.wasm`. The module exports `reset`, `add`, `line_count`, `log_ptr`, `log_len`, `summary_ptr`, `summary_len`, and the linear memory those pointers address. `add(k)` appends `k` lines and stops at 200000. The Linux binary is an ELF 64-bit x86-64 static-pie executable.
+`web/public/observe.wasm` has the same SHA-256 as `wasm/observe.wasm`. The module exports `reset`, `add`, `line_count`, `log_ptr`, `log_len`, `summary_ptr`, `summary_len`, memory, and `__getrandom_custom`. It imports nothing. `add(k)` appends `k` lines and stops at 200000. The Linux binary is an ELF 64-bit x86-64 static-pie executable, linked on this Darwin host with `x86_64-linux-musl-gcc` 14.2.0. A `linux/amd64` container on `alpine:3.20` ran `./observe --self-test` from that binary and printed `self-test ok` together with the three `[PASS]` evidence lines.
 
-The 200-line log SHA-256 above is the same value from the Apple silicon binary, from `node` on `wasm/observe.wasm`, and from the Linux binary inside a `linux/amd64` container. `analyze.py` on that log matches the module summary: max position chi-square `122.7000000000`, max lag-1 absolute Pearson `0.1817253926`, max pair absolute Pearson `0.1567225431`, `gate_applied` 0, and `inside_null` 0.
+Counts 10000 and 200000 exited 0 and wrote 10000 and 200000 lines. Those two files were left under `/tmp` (`/tmp/itpok-proof-10000.ndjson`, `/tmp/itpok-proof-200000.ndjson`). The shipped log is `logs/proof-100000.ndjson`.
+
+Line 0 of the native log and line 0 from `node` on `wasm/observe.wasm` share tau `1700000000000000`, nonce `00060a24181e4000`, and offsets `[2,14,8]`. The witness triple is `[8,24,9]` in the native log and `[7,5,8]` in the wasm log. Later lines diverge in the offsets as well. Bridson placement uses `f32` distances, and the two targets do not reproduce one disk. The shipped frequency reading is the native file. A 10000-line run of the published page reported line count 10000, maximum position chi-square `26.317999999999994` inside band 90, and maximum pair absolute Pearson `0.33174223212638454` outside \(8/\sqrt{10000}=0.08\).
 
 ## Wasmer
 
-The site is [https://itpok-observation-lab.wasmer.app](https://itpok-observation-lab.wasmer.app). `/` carries the Rosario–Wang argument. The call to action reads **Open the lab** and links to `/lab/`.
+The site package is `soltrinox/itpok-observation-lab`. `/` carries the Rosario–Wang argument. The call to action reads **Open the lab** and links to `/lab/`.
 
-`/lab/` keeps the PassPlus column. It fetches `/observe.wasm`. Add proofs uses steps 100, 1000, and 10000. The transcript shows the latest 200 one-line tuples, scrolls sideways, jumps to a line index, filters by nonce, and downloads the full buffer. The frequency and correlation cards read D0 and D1 after each batch. The unicity line prints U ≈ H(K)/(D0+D1) only when a term has left its null band. Otherwise it states that this transcript supplies no positive denominator.
+`/lab/` fetches `/observe.wasm`. Add proofs uses steps 10000, 100000, and 200000. The transcript shows the latest 200 one-line tuples. Offsets on the page are the three Horner residues of a disk point at tau. Frequency, correlation, and unicity use three positions, moduli \((30,30,12)\), chi-square band 90, and the three column pairs. The unicity line prints \(U \approx H(K)/(D_0+D_1)\) when a term has left its null band.
 
 Deploy command:
 
@@ -67,7 +98,9 @@ Deploy command:
 cd web && wasmer deploy --non-interactive --publish-package
 ```
 
-Package `soltrinox/itpok-observation-lab@0.1.4`. On 2026-12-06 21:59:49 GMT the fetch of `/` returned HTTP/2 200, request id `c7a2fb5f-4ad9-42e4-8ddc-fe8d9b8bf2a3`, edge version `dav_2OPIqtEuA5j6`. The fetch of `/lab/` at the same time returned HTTP/2 200, request id `d7941c9d-a7df-4041-ae1f-8161617b8f67`, edge version `dav_2OPIqtEuA5j6`. The fetch of `/observe.wasm` returned SHA-256 `d807eb0c7bb8fbecd5830dea021a965d2299799fe159baacf37f776a04e1db55`, the same hash as the module that wrote the replicated log.
+Package version in `web/wasmer.toml` is `0.1.5`. On 2026-12-06 `wasmer deploy --non-interactive --publish-package` from `web/` completed for app `itpok-observation-lab` (`soltrinox`). The CLI reported [https://itpok-observation-lab.wasmer.app](https://itpok-observation-lab.wasmer.app).
+
+A fetch of `/` returned HTTP/2 200, request id `684544cc-2ea3-4ea1-b53e-b1e8912a44cf`, edge version `dav_KwGIWtPu8dkl`. A fetch of `/lab/` at the same deployment returned HTTP/2 200, request id `209676c3-31e3-42c6-ac78-1ecc1121060b`, edge version `dav_KwGIWtPu8dkl`, and the profile text for `ITPOK-POISSON-ETP-HORNER-V1` with count steps 10000, 100000, and 200000. A fetch of `/observe.wasm` returned SHA-256 `f461c61a36b9ce76123bb49bc4850f39fcb8d8a0b4b2a4775384562f07736281`, the same hash as `wasm/observe.wasm`, content length 255578, request id `5f5ad4e9-40cf-4bef-9dc8-cd0a39092953`.
 
 ## GitHub
 

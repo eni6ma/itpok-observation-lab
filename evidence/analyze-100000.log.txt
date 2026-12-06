@@ -1,0 +1,38 @@
+command: python3 analyze.py logs/proof-100000.ndjson
+lines 100000
+n 3
+column_moduli 30,30,12
+schema_ok 1
+nonce_bound 1
+validation_ones 100000
+max_position_chi_square 27.8498000000
+mean_position_chi_square 19.7432400000
+position_chi_square_threshold 90.0000000000
+max_lag1_abs_r 0.0086232445
+max_pair_abs_r 0.0881352903
+pearson_threshold 0.0252982213
+gate_applied 1
+inside_null 0
+analyze_exit 1
+command: python3 grade.py logs/proof-100000.ndjson logs/proof-100000.stats.json
+GRADE FAIL
+recorder null band missed
+analyzer null band missed
+grade_exit 1
+
+D0, the position chi-square, has maximum 27.8498000000. The pre-registered band is 90. That maximum sits inside the band.
+[PASS] D0 position chi-square inside band 90
+
+D1 lag-1 absolute Pearson has maximum 0.0086232445. The pre-registered band at 100000 lines is 8/sqrt(100000) = 0.0252982213. That maximum sits inside the band.
+[PASS] D1 lag-1 absolute Pearson inside 8/sqrt(N)
+
+D1 pair absolute Pearson has maximum 0.0881352903. That maximum sits outside 8/sqrt(N).
+The coefficient outside the band is the Pearson correlation of witness positions 0 and 1, measured at -0.088135. The pairs of positions (0, 2) and (1, 2) stay inside the band.
+The same pair stays near -0.08 at 10000 lines (-0.081449) and at 200000 lines (-0.084524). The coefficient does not shrink as a sampling fluctuation would.
+[FAIL] D1 pair absolute Pearson outside 8/sqrt(N)
+
+The recorder residue-match rate is 0.0491766667 against the column-average null 0.0500000000. The difference sits inside the band 0.005. extractor_whole_word_hits is 0.
+inside_null is 0 because the pair term leaves its band.
+[FAIL] inside_null
+
+The bands stay at POSITION_CHI_MAX 90 and PEARSON_SIGMA 8. analyze.py read logs/proof-100000.ndjson only.
