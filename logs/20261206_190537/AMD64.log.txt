@@ -1,3 +1,0 @@
-=== itpok-observe-linux-amd64 (AMD64) ===
-
-node: bad option: --experimental-wasm-mutable

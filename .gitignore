@@ -5,3 +5,11 @@ __pycache__/
 .ipynb_checkpoints/
 .DS_Store
 *.pyc
+SUMMARY/2026-03-06-private-producer-install.md
+SUMMARY/2026-12-06-live-lab-browser-check.md
+SUMMARY/2026-12-06-post-ai-post-quantum-publication.md
+SUMMARY/2026-12-06-publish-main.md
+SUMMARY/2026-12-06-replicated-public-log.md
+docs/publish-staging/
+logs/20261206_190537/
+logs/20261206_190722/
