@@ -109,7 +109,43 @@ def main():
             assert page.locator("#its-rows").inner_text() == "10,000 / 10,000"
             assert page.locator("#its-check-count").inner_text() == "231 / 231"
 
-            # 5. Responsive mobile check (no horizontal overflow)
+            # 5. Verify interactive info icons & native <dialog> theory modals across the lab
+            info_count = page.locator("[data-info-topic]").count()
+            assert info_count >= 16, f"Expected >= 16 info icons, found {info_count}"
+            page.locator('[data-info-topic="test-verdict"]').click()
+            assert page.locator("#lab-info-dialog").evaluate("el => el.open === true")
+            assert "BLOCKED" in page.locator("#info-dialog-title").inner_text()
+            assert len(page.locator("#info-dialog-watch").inner_text()) > 20
+            page.locator("#lab-info-dialog .info-dialog-close").click()
+            assert page.locator("#lab-info-dialog").evaluate("el => el.open === false")
+
+            # Test How This Lab Works guide button & jump action
+            page.locator('[data-info-topic="lab-tour"]').click()
+            assert page.locator("#lab-info-dialog").evaluate("el => el.open === true")
+            page.locator("#info-dialog-jump").click()
+            assert page.locator("#lab-info-dialog").evaluate("el => el.open === false")
+
+            # 6. Verify centralized top navigation, 4-stage research flow bar, and unified footer across all 4 pages
+            expected_nav = ["Overview", "Performance", "Proof & Evidence", "IEEE/NIST Archive", "GitHub", "Pass+", "Open the lab"]
+            for path, active_label, step_num in [
+                ("/", "Overview", "01"),
+                ("/lab/", "Open the lab", "02"),
+                ("/ieee-nist/performance.html", "Performance", "03"),
+                ("/ieee-nist/", "IEEE/NIST Archive", "04"),
+            ]:
+                page.goto(f"http://127.0.0.1:{port}{path}", wait_until="networkidle")
+                nav_texts = [t.strip() for t in page.locator("header.top nav a").all_inner_texts()]
+                assert nav_texts == expected_nav, f"Nav mismatch on {path}: {nav_texts}"
+                active_text = page.locator('header.top nav a[aria-current="page"]').inner_text().strip()
+                assert active_text == active_label, f"Active nav mismatch on {path}: {active_text}"
+                assert page.locator(".site-flow a").count() == 4, f"Missing 4-stage flow bar on {path}"
+                cur_step = page.locator('.site-flow a[aria-current="step"] .site-flow-num').inner_text().strip()
+                assert cur_step == step_num, f"Flow step mismatch on {path}: {cur_step}"
+                assert page.locator(".site-next-card").is_visible(), f"Missing next-stage card on {path}"
+                assert "Overview" in page.locator("footer.footer").inner_text()
+
+            # 7. Responsive mobile check on /lab/ (no horizontal overflow)
+            page.goto(f"http://127.0.0.1:{port}/lab/", wait_until="networkidle")
             page.set_viewport_size({"width": 390, "height": 844})
             page.wait_for_timeout(150)
             assert page.evaluate(
@@ -117,8 +153,8 @@ def main():
             )
             assert not errors, f"Page JS errors: {errors}"
             print(
-                "PASS: live WASM auto-run (10K -> BLOCKED, 231/231), Unicity actual-N sync, "
-                "guided step-through, Full Reset IndexedDB wipe, and clean 2nd-run BLOCKED recovery; 0 JS errors."
+                f"PASS: single-button live WASM auto-run (10K -> BLOCKED, 231/231), Unicity actual-N sync, "
+                f"Full Reset wipe & 2nd-run recovery, {info_count} info-icon native modals, and centralized 4-stage site nav/flow; 0 JS errors."
             )
             browser.close()
     finally:
