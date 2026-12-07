@@ -1,0 +1,84 @@
+# Staged Pre-Publication Figshare Deposit Metadata (DO NOT PUBLISH UNTIL REVIEWED)
+# Matches ITPOK six-author byline conventions (given-name-first, ORCID on Frank Dylan Rosario)
+
+slug: preprint-20261206-eni6ma-ieee-nist-unicity-performance
+defined_type: preprint
+license_id: 1
+license_name: CC BY 4.0
+publication_date: "2026-12-06"
+
+title: >-
+  Information-Theoretic Unicity Security and Microsecond-Scale Proof Generation in ENI6MA:
+  Theoretical Foundations, Empirical Validation, and Architectural Positioning of the
+  Rosario–Wang ITPoK Construction
+
+authors:
+  - name: Frank Dylan Rosario
+    orcid_id: "0009-0008-2740-6840"
+    affiliation: ENI6MA and Rosario Cybernetics
+  - name: Lin Grant Wang
+    affiliation: ENI6MA and Rosario Cybernetics
+  - name: Octavia Sulea
+    affiliation: ENI6MA and Rosario Cybernetics
+  - name: Francisco Perez
+    affiliation: ENI6MA and Rosario Cybernetics
+  - name: Taher Elgamal
+    affiliation: ENI6MA and Rosario Cybernetics
+  - name: Lucas Root
+    affiliation: ENI6MA and Rosario Cybernetics
+
+description: >-
+  This eight-chapter IEEE and NIST technical white paper presents a unified theoretical and
+  empirical investigation of ENI6MA and the Rosario–Wang Information-Theoretic Proof of
+  Knowledge (ITPoK) construction under the ITPOK-POISSON-ETP-HORNER-V1 profile (64 × 70
+  fiber projection over a 50,050-entry UTF-8 catalog). Under the sequential root-independent
+  conditional observation law, mutual information vanishes identically across arbitrary finite
+  observation horizons, I(X; T_1, ..., T_N | B) = 0, conserving full prior equivocation
+  H(X | L_N) = H(X) and driving Shannon's random-cipher unicity distance U ≈ H(K)/D to
+  infinity (U → ∞ as D → 0). The canonical uniform credential prior spans H(K) = 64 log2(50,050)
+  ≈ 999.1093 bits (single-guess probability 1.7304 × 10^-301), paired with a 392.2741-bit
+  response domain (70^64) and an exact blind-injection forgery bound of Pr[accept] = 70^-64
+  ≈ 8.1983 × 10^-119. Empirically, native Apple Silicon ARM64 benchmarking of the 485 KB
+  itpok-observe binary generates 100,000 complete 64-column NDJSON proofs in 2.58 seconds
+  (25.80 µs/proof, 38,759.69 proofs/second single-core), passing all pre-registered statistical
+  gates without post-hoc correction (GRADE PASS, INSIDE_NULL = True): max position χ² = 101.8242
+  ≤ 160 (mean 69.0093 vs. exact expectation df = 69), max lag-1 |r| = 0.007364 ≤ 0.025298,
+  max SplitMix64 pair |r| = 0.009108 ≤ 0.025298, and zero whole-word extractor hits. All
+  supporting proof archives, logs, and SHA-256 manifests are hosted at
+  https://itpok-observation-lab.wasmer.app/ieee-nist/ and
+  https://github.com/eni6ma/itpok-observation-lab.
+
+keywords:
+  - information-theoretic security
+  - unicity distance
+  - ITPoK
+  - Information-Theoretic Proof of Knowledge
+  - Rosario-Wang construction
+  - ENI6MA
+  - Shannon perfect secrecy
+  - sequential privacy
+  - Poisson-disk sampling
+  - Horner polynomial folding
+  - post-quantum authentication
+  - post-AI cryptography
+  - HTTP6
+  - IEEE
+  - NIST
+
+references:
+  - "https://doi.org/10.1002/j.1538-7305.1949.tb00928.x"
+  - "https://doi.org/10.5281/zenodo.24693000"
+  - "https://doi.org/10.5281/zenodo.24900852"
+  - "https://doi.org/10.6084/m9.figshare.35235277.v1"
+  - "https://doi.org/10.5281/zenodo.24906268"
+  - "https://doi.org/10.6084/m9.figshare.35235634.v1"
+  - "https://itpok-observation-lab.wasmer.app/ieee-nist/"
+  - "https://github.com/eni6ma/itpok-observation-lab"
+
+staged_file:
+  path: docs/publish-staging/ENI6MA_Rosario_Wang_IEEE_NIST_Unicity_Performance_White_Paper.pdf
+  filename: ENI6MA_Rosario_Wang_IEEE_NIST_Unicity_Performance_White_Paper.pdf
+  pages: 42
+  size_bytes: 349555
+  md5: "89ebffbab57d933f6d2f490bc8339a7e"
+  sha256: "eb12657f2f2649e8cc53df6438c5ed4f35642374b9ba305f4892566d02d658a2"

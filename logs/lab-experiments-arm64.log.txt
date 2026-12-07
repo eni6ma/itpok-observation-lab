@@ -1,0 +1,197 @@
+# ITPoK Lab Experiments — ARM64 Binary Test
+# Generated: 2026-12-06T19:14:07.234595
+# Binary: itpok-observe --count 100
+# Architecture: macOS Darwin arm64
+
+### NDJSON Transcript (for web interface)
+
+{"timestamp": "2026-12-06 19:14:07.232", "seq": 1, "nonce": "00060a24181e4000", "tau": "1700000000000000", "offsets": [60, 18, 17, 4, 46, "..."], "witnesses": [22, 60, 13, 21, 10, "..."], "validation_bit": 1, "bound_to": "challenge.nonce"}
+{"timestamp": "2026-12-06 19:14:07.233", "seq": 2, "nonce": "00060a24181e4001", "tau": "1700000000000001", "offsets": [3, 65, 9, 0, 48, "..."], "witnesses": [38, 24, 5, 38, 19, "..."], "validation_bit": 1, "bound_to": "challenge.nonce"}
+{"timestamp": "2026-12-06 19:14:07.233", "seq": 3, "nonce": "00060a24181e4002", "tau": "1700000000000002", "offsets": [13, 14, 1, 27, 5, "..."], "witnesses": [49, 19, 20, 45, 38, "..."], "validation_bit": 1, "bound_to": "challenge.nonce"}
+{"timestamp": "2026-12-06 19:14:07.233", "seq": 4, "nonce": "00060a24181e4003", "tau": "1700000000000003", "offsets": [20, 53, 64, 28, 18, "..."], "witnesses": [39, 10, 6, 15, 3, "..."], "validation_bit": 1, "bound_to": "challenge.nonce"}
+{"timestamp": "2026-12-06 19:14:07.233", "seq": 5, "nonce": "00060a24181e4004", "tau": "1700000000000004", "offsets": [0, 60, 48, 57, 16, "..."], "witnesses": [13, 57, 44, 18, 29, "..."], "validation_bit": 1, "bound_to": "challenge.nonce"}
+{"timestamp": "2026-12-06 19:14:07.233", "seq": 6, "nonce": "00060a24181e4005", "tau": "1700000000000005", "offsets": [51, 37, 14, 23, 63, "..."], "witnesses": [67, 22, 62, 47, 4, "..."], "validation_bit": 1, "bound_to": "challenge.nonce"}
+{"timestamp": "2026-12-06 19:14:07.233", "seq": 7, "nonce": "00060a24181e4006", "tau": "1700000000000006", "offsets": [34, 13, 54, 54, 16, "..."], "witnesses": [21, 35, 15, 63, 39, "..."], "validation_bit": 1, "bound_to": "challenge.nonce"}
+{"timestamp": "2026-12-06 19:14:07.233", "seq": 8, "nonce": "00060a24181e4007", "tau": "1700000000000007", "offsets": [54, 14, 39, 29, 8, "..."], "witnesses": [17, 5, 14, 53, 15, "..."], "validation_bit": 1, "bound_to": "challenge.nonce"}
+{"timestamp": "2026-12-06 19:14:07.233", "seq": 9, "nonce": "00060a24181e4008", "tau": "1700000000000008", "offsets": [32, 5, 31, 13, 28, "..."], "witnesses": [0, 25, 53, 11, 52, "..."], "validation_bit": 1, "bound_to": "challenge.nonce"}
+{"timestamp": "2026-12-06 19:14:07.233", "seq": 10, "nonce": "00060a24181e4009", "tau": "1700000000000009", "offsets": [56, 51, 31, 67, 5, "..."], "witnesses": [22, 8, 26, 18, 12, "..."], "validation_bit": 1, "bound_to": "challenge.nonce"}
+{"timestamp": "2026-12-06 19:14:07.233", "seq": 11, "nonce": "00060a24181e400a", "tau": "1700000000000010", "offsets": [28, 33, 35, 18, 66, "..."], "witnesses": [54, 34, 13, 60, 25, "..."], "validation_bit": 1, "bound_to": "challenge.nonce"}
+{"timestamp": "2026-12-06 19:14:07.233", "seq": 12, "nonce": "00060a24181e400b", "tau": "1700000000000011", "offsets": [31, 8, 25, 53, 6, "..."], "witnesses": [69, 51, 69, 21, 21, "..."], "validation_bit": 1, "bound_to": "challenge.nonce"}
+{"timestamp": "2026-12-06 19:14:07.233", "seq": 13, "nonce": "00060a24181e400c", "tau": "1700000000000012", "offsets": [30, 68, 57, 39, 25, "..."], "witnesses": [0, 47, 15, 62, 60, "..."], "validation_bit": 1, "bound_to": "challenge.nonce"}
+{"timestamp": "2026-12-06 19:14:07.233", "seq": 14, "nonce": "00060a24181e400d", "tau": "1700000000000013", "offsets": [33, 32, 20, 24, 47, "..."], "witnesses": [60, 29, 13, 60, 50, "..."], "validation_bit": 1, "bound_to": "challenge.nonce"}
+{"timestamp": "2026-12-06 19:14:07.233", "seq": 15, "nonce": "00060a24181e400e", "tau": "1700000000000014", "offsets": [53, 5, 42, 45, 52, "..."], "witnesses": [47, 39, 13, 29, 50, "..."], "validation_bit": 1, "bound_to": "challenge.nonce"}
+{"timestamp": "2026-12-06 19:14:07.233", "seq": 16, "nonce": "00060a24181e400f", "tau": "1700000000000015", "offsets": [69, 30, 47, 41, 28, "..."], "witnesses": [63, 59, 6, 18, 29, "..."], "validation_bit": 1, "bound_to": "challenge.nonce"}
+{"timestamp": "2026-12-06 19:14:07.233", "seq": 17, "nonce": "00060a24181e4010", "tau": "1700000000000016", "offsets": [17, 41, 1, 3, 17, "..."], "witnesses": [26, 45, 12, 37, 46, "..."], "validation_bit": 1, "bound_to": "challenge.nonce"}
+{"timestamp": "2026-12-06 19:14:07.233", "seq": 18, "nonce": "00060a24181e4011", "tau": "1700000000000017", "offsets": [64, 30, 14, 46, 57, "..."], "witnesses": [10, 8, 59, 14, 65, "..."], "validation_bit": 1, "bound_to": "challenge.nonce"}
+{"timestamp": "2026-12-06 19:14:07.233", "seq": 19, "nonce": "00060a24181e4012", "tau": "1700000000000018", "offsets": [47, 58, 29, 29, 59, "..."], "witnesses": [20, 30, 53, 11, 9, "..."], "validation_bit": 1, "bound_to": "challenge.nonce"}
+{"timestamp": "2026-12-06 19:14:07.233", "seq": 20, "nonce": "00060a24181e4013", "tau": "1700000000000019", "offsets": [24, 30, 18, 47, 4, "..."], "witnesses": [22, 35, 26, 25, 40, "..."], "validation_bit": 1, "bound_to": "challenge.nonce"}
+{"timestamp": "2026-12-06 19:14:07.233", "seq": 21, "nonce": "00060a24181e4014", "tau": "1700000000000020", "offsets": [4, 5, 33, 65, 20, "..."], "witnesses": [39, 14, 0, 6, 69, "..."], "validation_bit": 1, "bound_to": "challenge.nonce"}
+{"timestamp": "2026-12-06 19:14:07.233", "seq": 22, "nonce": "00060a24181e4015", "tau": "1700000000000021", "offsets": [3, 39, 6, 24, 4, "..."], "witnesses": [53, 7, 18, 39, 1, "..."], "validation_bit": 1, "bound_to": "challenge.nonce"}
+{"timestamp": "2026-12-06 19:14:07.233", "seq": 23, "nonce": "00060a24181e4016", "tau": "1700000000000022", "offsets": [35, 53, 16, 44, 7, "..."], "witnesses": [57, 4, 24, 5, 64, "..."], "validation_bit": 1, "bound_to": "challenge.nonce"}
+{"timestamp": "2026-12-06 19:14:07.233", "seq": 24, "nonce": "00060a24181e4017", "tau": "1700000000000023", "offsets": [19, 68, 50, 62, 24, "..."], "witnesses": [39, 57, 49, 69, 53, "..."], "validation_bit": 1, "bound_to": "challenge.nonce"}
+{"timestamp": "2026-12-06 19:14:07.233", "seq": 25, "nonce": "00060a24181e4018", "tau": "1700000000000024", "offsets": [20, 11, 41, 42, 23, "..."], "witnesses": [1, 34, 18, 45, 25, "..."], "validation_bit": 1, "bound_to": "challenge.nonce"}
+{"timestamp": "2026-12-06 19:14:07.233", "seq": 26, "nonce": "00060a24181e4019", "tau": "1700000000000025", "offsets": [22, 47, 5, 8, 27, "..."], "witnesses": [0, 17, 39, 45, 11, "..."], "validation_bit": 1, "bound_to": "challenge.nonce"}
+{"timestamp": "2026-12-06 19:14:07.233", "seq": 27, "nonce": "00060a24181e401a", "tau": "1700000000000026", "offsets": [5, 17, 20, 26, 23, "..."], "witnesses": [48, 42, 55, 27, 36, "..."], "validation_bit": 1, "bound_to": "challenge.nonce"}
+{"timestamp": "2026-12-06 19:14:07.233", "seq": 28, "nonce": "00060a24181e401b", "tau": "1700000000000027", "offsets": [23, 35, 59, 38, 52, "..."], "witnesses": [17, 44, 3, 47, 18, "..."], "validation_bit": 1, "bound_to": "challenge.nonce"}
+{"timestamp": "2026-12-06 19:14:07.233", "seq": 29, "nonce": "00060a24181e401c", "tau": "1700000000000028", "offsets": [10, 33, 14, 53, 61, "..."], "witnesses": [35, 52, 42, 8, 33, "..."], "validation_bit": 1, "bound_to": "challenge.nonce"}
+{"timestamp": "2026-12-06 19:14:07.233", "seq": 30, "nonce": "00060a24181e401d", "tau": "1700000000000029", "offsets": [38, 44, 9, 26, 37, "..."], "witnesses": [45, 43, 23, 55, 13, "..."], "validation_bit": 1, "bound_to": "challenge.nonce"}
+{"timestamp": "2026-12-06 19:14:07.233", "seq": 31, "nonce": "00060a24181e401e", "tau": "1700000000000030", "offsets": [51, 14, 20, 67, 20, "..."], "witnesses": [34, 46, 60, 25, 3, "..."], "validation_bit": 1, "bound_to": "challenge.nonce"}
+{"timestamp": "2026-12-06 19:14:07.233", "seq": 32, "nonce": "00060a24181e401f", "tau": "1700000000000031", "offsets": [32, 29, 55, 36, 3, "..."], "witnesses": [28, 27, 8, 0, 14, "..."], "validation_bit": 1, "bound_to": "challenge.nonce"}
+{"timestamp": "2026-12-06 19:14:07.233", "seq": 33, "nonce": "00060a24181e4020", "tau": "1700000000000032", "offsets": [49, 59, 30, 23, 40, "..."], "witnesses": [42, 19, 61, 9, 7, "..."], "validation_bit": 1, "bound_to": "challenge.nonce"}
+{"timestamp": "2026-12-06 19:14:07.233", "seq": 34, "nonce": "00060a24181e4021", "tau": "1700000000000033", "offsets": [34, 6, 69, 35, 47, "..."], "witnesses": [63, 45, 50, 38, 66, "..."], "validation_bit": 1, "bound_to": "challenge.nonce"}
+{"timestamp": "2026-12-06 19:14:07.233", "seq": 35, "nonce": "00060a24181e4022", "tau": "1700000000000034", "offsets": [16, 46, 53, 27, 3, "..."], "witnesses": [65, 25, 6, 15, 41, "..."], "validation_bit": 1, "bound_to": "challenge.nonce"}
+{"timestamp": "2026-12-06 19:14:07.233", "seq": 36, "nonce": "00060a24181e4023", "tau": "1700000000000035", "offsets": [16, 37, 11, 20, 37, "..."], "witnesses": [16, 64, 30, 13, 34, "..."], "validation_bit": 1, "bound_to": "challenge.nonce"}
+{"timestamp": "2026-12-06 19:14:07.233", "seq": 37, "nonce": "00060a24181e4024", "tau": "1700000000000036", "offsets": [28, 44, 9, 64, 34, "..."], "witnesses": [68, 19, 38, 42, 25, "..."], "validation_bit": 1, "bound_to": "challenge.nonce"}
+{"timestamp": "2026-12-06 19:14:07.233", "seq": 38, "nonce": "00060a24181e4025", "tau": "1700000000000037", "offsets": [45, 12, 52, 61, 31, "..."], "witnesses": [61, 55, 10, 7, 45, "..."], "validation_bit": 1, "bound_to": "challenge.nonce"}
+{"timestamp": "2026-12-06 19:14:07.233", "seq": 39, "nonce": "00060a24181e4026", "tau": "1700000000000038", "offsets": [49, 1, 14, 54, 21, "..."], "witnesses": [39, 38, 10, 63, 43, "..."], "validation_bit": 1, "bound_to": "challenge.nonce"}
+{"timestamp": "2026-12-06 19:14:07.233", "seq": 40, "nonce": "00060a24181e4027", "tau": "1700000000000039", "offsets": [62, 56, 33, 62, 5, "..."], "witnesses": [5, 55, 50, 34, 47, "..."], "validation_bit": 1, "bound_to": "challenge.nonce"}
+{"timestamp": "2026-12-06 19:14:07.233", "seq": 41, "nonce": "00060a24181e4028", "tau": "1700000000000040", "offsets": [46, 50, 44, 0, 35, "..."], "witnesses": [11, 61, 8, 35, 11, "..."], "validation_bit": 1, "bound_to": "challenge.nonce"}
+{"timestamp": "2026-12-06 19:14:07.233", "seq": 42, "nonce": "00060a24181e4029", "tau": "1700000000000041", "offsets": [44, 28, 6, 31, 35, "..."], "witnesses": [42, 19, 22, 62, 44, "..."], "validation_bit": 1, "bound_to": "challenge.nonce"}
+{"timestamp": "2026-12-06 19:14:07.233", "seq": 43, "nonce": "00060a24181e402a", "tau": "1700000000000042", "offsets": [45, 54, 25, 10, 47, "..."], "witnesses": [62, 65, 46, 21, 63, "..."], "validation_bit": 1, "bound_to": "challenge.nonce"}
+{"timestamp": "2026-12-06 19:14:07.233", "seq": 44, "nonce": "00060a24181e402b", "tau": "1700000000000043", "offsets": [49, 45, 6, 64, 12, "..."], "witnesses": [14, 48, 2, 52, 9, "..."], "validation_bit": 1, "bound_to": "challenge.nonce"}
+{"timestamp": "2026-12-06 19:14:07.233", "seq": 45, "nonce": "00060a24181e402c", "tau": "1700000000000044", "offsets": [22, 42, 7, 60, 10, "..."], "witnesses": [62, 40, 51, 31, 61, "..."], "validation_bit": 1, "bound_to": "challenge.nonce"}
+{"timestamp": "2026-12-06 19:14:07.233", "seq": 46, "nonce": "00060a24181e402d", "tau": "1700000000000045", "offsets": [37, 42, 66, 67, 5, "..."], "witnesses": [63, 29, 2, 8, 29, "..."], "validation_bit": 1, "bound_to": "challenge.nonce"}
+{"timestamp": "2026-12-06 19:14:07.233", "seq": 47, "nonce": "00060a24181e402e", "tau": "1700000000000046", "offsets": [1, 18, 21, 50, 66, "..."], "witnesses": [45, 27, 25, 16, 40, "..."], "validation_bit": 1, "bound_to": "challenge.nonce"}
+{"timestamp": "2026-12-06 19:14:07.233", "seq": 48, "nonce": "00060a24181e402f", "tau": "1700000000000047", "offsets": [20, 12, 26, 21, 35, "..."], "witnesses": [27, 64, 49, 14, 19, "..."], "validation_bit": 1, "bound_to": "challenge.nonce"}
+{"timestamp": "2026-12-06 19:14:07.233", "seq": 49, "nonce": "00060a24181e4030", "tau": "1700000000000048", "offsets": [49, 32, 18, 35, 66, "..."], "witnesses": [48, 13, 6, 34, 51, "..."], "validation_bit": 1, "bound_to": "challenge.nonce"}
+{"timestamp": "2026-12-06 19:14:07.233", "seq": 50, "nonce": "00060a24181e4031", "tau": "1700000000000049", "offsets": [54, 9, 62, 57, 60, "..."], "witnesses": [32, 37, 13, 1, 65, "..."], "validation_bit": 1, "bound_to": "challenge.nonce"}
+{"timestamp": "2026-12-06 19:14:07.233", "seq": 51, "nonce": "00060a24181e4032", "tau": "1700000000000050", "offsets": [58, 18, 63, 59, 20, "..."], "witnesses": [58, 51, 14, 69, 62, "..."], "validation_bit": 1, "bound_to": "challenge.nonce"}
+{"timestamp": "2026-12-06 19:14:07.233", "seq": 52, "nonce": "00060a24181e4033", "tau": "1700000000000051", "offsets": [0, 20, 49, 20, 22, "..."], "witnesses": [38, 49, 25, 32, 8, "..."], "validation_bit": 1, "bound_to": "challenge.nonce"}
+{"timestamp": "2026-12-06 19:14:07.233", "seq": 53, "nonce": "00060a24181e4034", "tau": "1700000000000052", "offsets": [54, 59, 10, 29, 25, "..."], "witnesses": [12, 65, 56, 22, 16, "..."], "validation_bit": 1, "bound_to": "challenge.nonce"}
+{"timestamp": "2026-12-06 19:14:07.233", "seq": 54, "nonce": "00060a24181e4035", "tau": "1700000000000053", "offsets": [18, 44, 55, 43, 56, "..."], "witnesses": [3, 69, 64, 66, 53, "..."], "validation_bit": 1, "bound_to": "challenge.nonce"}
+{"timestamp": "2026-12-06 19:14:07.233", "seq": 55, "nonce": "00060a24181e4036", "tau": "1700000000000054", "offsets": [28, 7, 56, 43, 57, "..."], "witnesses": [12, 67, 22, 22, 22, "..."], "validation_bit": 1, "bound_to": "challenge.nonce"}
+{"timestamp": "2026-12-06 19:14:07.233", "seq": 56, "nonce": "00060a24181e4037", "tau": "1700000000000055", "offsets": [21, 26, 3, 45, 22, "..."], "witnesses": [24, 14, 17, 37, 7, "..."], "validation_bit": 1, "bound_to": "challenge.nonce"}
+{"timestamp": "2026-12-06 19:14:07.233", "seq": 57, "nonce": "00060a24181e4038", "tau": "1700000000000056", "offsets": [44, 10, 23, 52, 27, "..."], "witnesses": [38, 28, 40, 55, 64, "..."], "validation_bit": 1, "bound_to": "challenge.nonce"}
+{"timestamp": "2026-12-06 19:14:07.233", "seq": 58, "nonce": "00060a24181e4039", "tau": "1700000000000057", "offsets": [37, 62, 26, 47, 22, "..."], "witnesses": [48, 8, 49, 38, 61, "..."], "validation_bit": 1, "bound_to": "challenge.nonce"}
+{"timestamp": "2026-12-06 19:14:07.233", "seq": 59, "nonce": "00060a24181e403a", "tau": "1700000000000058", "offsets": [53, 10, 16, 48, 61, "..."], "witnesses": [35, 14, 1, 22, 30, "..."], "validation_bit": 1, "bound_to": "challenge.nonce"}
+{"timestamp": "2026-12-06 19:14:07.233", "seq": 60, "nonce": "00060a24181e403b", "tau": "1700000000000059", "offsets": [27, 23, 69, 65, 31, "..."], "witnesses": [59, 67, 1, 5, 21, "..."], "validation_bit": 1, "bound_to": "challenge.nonce"}
+{"timestamp": "2026-12-06 19:14:07.233", "seq": 61, "nonce": "00060a24181e403c", "tau": "1700000000000060", "offsets": [42, 9, 0, 67, 60, "..."], "witnesses": [32, 12, 31, 17, 63, "..."], "validation_bit": 1, "bound_to": "challenge.nonce"}
+{"timestamp": "2026-12-06 19:14:07.233", "seq": 62, "nonce": "00060a24181e403d", "tau": "1700000000000061", "offsets": [21, 8, 3, 48, 56, "..."], "witnesses": [14, 27, 44, 27, 67, "..."], "validation_bit": 1, "bound_to": "challenge.nonce"}
+{"timestamp": "2026-12-06 19:14:07.233", "seq": 63, "nonce": "00060a24181e403e", "tau": "1700000000000062", "offsets": [33, 34, 35, 9, 45, "..."], "witnesses": [47, 47, 58, 43, 36, "..."], "validation_bit": 1, "bound_to": "challenge.nonce"}
+{"timestamp": "2026-12-06 19:14:07.233", "seq": 64, "nonce": "00060a24181e403f", "tau": "1700000000000063", "offsets": [34, 50, 7, 0, 44, "..."], "witnesses": [3, 68, 32, 56, 42, "..."], "validation_bit": 1, "bound_to": "challenge.nonce"}
+{"timestamp": "2026-12-06 19:14:07.234", "seq": 65, "nonce": "00060a24181e4040", "tau": "1700000000000064", "offsets": [15, 47, 11, 43, 48, "..."], "witnesses": [69, 66, 23, 4, 22, "..."], "validation_bit": 1, "bound_to": "challenge.nonce"}
+{"timestamp": "2026-12-06 19:14:07.234", "seq": 66, "nonce": "00060a24181e4041", "tau": "1700000000000065", "offsets": [63, 7, 64, 8, 31, "..."], "witnesses": [25, 27, 28, 13, 63, "..."], "validation_bit": 1, "bound_to": "challenge.nonce"}
+{"timestamp": "2026-12-06 19:14:07.234", "seq": 67, "nonce": "00060a24181e4042", "tau": "1700000000000066", "offsets": [12, 20, 0, 51, 0, "..."], "witnesses": [67, 7, 2, 29, 5, "..."], "validation_bit": 1, "bound_to": "challenge.nonce"}
+{"timestamp": "2026-12-06 19:14:07.234", "seq": 68, "nonce": "00060a24181e4043", "tau": "1700000000000067", "offsets": [35, 55, 16, 55, 15, "..."], "witnesses": [6, 57, 28, 14, 5, "..."], "validation_bit": 1, "bound_to": "challenge.nonce"}
+{"timestamp": "2026-12-06 19:14:07.234", "seq": 69, "nonce": "00060a24181e4044", "tau": "1700000000000068", "offsets": [52, 10, 26, 32, 11, "..."], "witnesses": [32, 48, 42, 30, 10, "..."], "validation_bit": 1, "bound_to": "challenge.nonce"}
+{"timestamp": "2026-12-06 19:14:07.234", "seq": 70, "nonce": "00060a24181e4045", "tau": "1700000000000069", "offsets": [56, 6, 46, 13, 33, "..."], "witnesses": [17, 18, 53, 46, 4, "..."], "validation_bit": 1, "bound_to": "challenge.nonce"}
+{"timestamp": "2026-12-06 19:14:07.234", "seq": 71, "nonce": "00060a24181e4046", "tau": "1700000000000070", "offsets": [47, 24, 42, 17, 56, "..."], "witnesses": [30, 68, 53, 2, 61, "..."], "validation_bit": 1, "bound_to": "challenge.nonce"}
+{"timestamp": "2026-12-06 19:14:07.234", "seq": 72, "nonce": "00060a24181e4047", "tau": "1700000000000071", "offsets": [35, 49, 6, 15, 31, "..."], "witnesses": [10, 27, 58, 66, 51, "..."], "validation_bit": 1, "bound_to": "challenge.nonce"}
+{"timestamp": "2026-12-06 19:14:07.234", "seq": 73, "nonce": "00060a24181e4048", "tau": "1700000000000072", "offsets": [59, 26, 68, 63, 57, "..."], "witnesses": [51, 43, 51, 0, 16, "..."], "validation_bit": 1, "bound_to": "challenge.nonce"}
+{"timestamp": "2026-12-06 19:14:07.234", "seq": 74, "nonce": "00060a24181e4049", "tau": "1700000000000073", "offsets": [3, 59, 68, 65, 11, "..."], "witnesses": [7, 56, 2, 16, 27, "..."], "validation_bit": 1, "bound_to": "challenge.nonce"}
+{"timestamp": "2026-12-06 19:14:07.234", "seq": 75, "nonce": "00060a24181e404a", "tau": "1700000000000074", "offsets": [47, 3, 7, 14, 47, "..."], "witnesses": [64, 19, 68, 14, 30, "..."], "validation_bit": 1, "bound_to": "challenge.nonce"}
+{"timestamp": "2026-12-06 19:14:07.234", "seq": 76, "nonce": "00060a24181e404b", "tau": "1700000000000075", "offsets": [60, 65, 58, 6, 8, "..."], "witnesses": [11, 42, 34, 61, 54, "..."], "validation_bit": 1, "bound_to": "challenge.nonce"}
+{"timestamp": "2026-12-06 19:14:07.234", "seq": 77, "nonce": "00060a24181e404c", "tau": "1700000000000076", "offsets": [50, 64, 56, 47, 45, "..."], "witnesses": [22, 35, 52, 63, 10, "..."], "validation_bit": 1, "bound_to": "challenge.nonce"}
+{"timestamp": "2026-12-06 19:14:07.234", "seq": 78, "nonce": "00060a24181e404d", "tau": "1700000000000077", "offsets": [41, 22, 19, 41, 56, "..."], "witnesses": [68, 23, 64, 0, 49, "..."], "validation_bit": 1, "bound_to": "challenge.nonce"}
+{"timestamp": "2026-12-06 19:14:07.234", "seq": 79, "nonce": "00060a24181e404e", "tau": "1700000000000078", "offsets": [7, 63, 3, 33, 64, "..."], "witnesses": [46, 29, 11, 23, 58, "..."], "validation_bit": 1, "bound_to": "challenge.nonce"}
+{"timestamp": "2026-12-06 19:14:07.234", "seq": 80, "nonce": "00060a24181e404f", "tau": "1700000000000079", "offsets": [15, 48, 69, 64, 5, "..."], "witnesses": [20, 62, 43, 62, 24, "..."], "validation_bit": 1, "bound_to": "challenge.nonce"}
+{"timestamp": "2026-12-06 19:14:07.234", "seq": 81, "nonce": "00060a24181e4050", "tau": "1700000000000080", "offsets": [19, 60, 4, 5, 41, "..."], "witnesses": [60, 2, 30, 5, 49, "..."], "validation_bit": 1, "bound_to": "challenge.nonce"}
+{"timestamp": "2026-12-06 19:14:07.234", "seq": 82, "nonce": "00060a24181e4051", "tau": "1700000000000081", "offsets": [0, 25, 36, 54, 53, "..."], "witnesses": [49, 15, 59, 38, 34, "..."], "validation_bit": 1, "bound_to": "challenge.nonce"}
+{"timestamp": "2026-12-06 19:14:07.234", "seq": 83, "nonce": "00060a24181e4052", "tau": "1700000000000082", "offsets": [35, 16, 26, 36, 53, "..."], "witnesses": [2, 61, 22, 25, 38, "..."], "validation_bit": 1, "bound_to": "challenge.nonce"}
+{"timestamp": "2026-12-06 19:14:07.234", "seq": 84, "nonce": "00060a24181e4053", "tau": "1700000000000083", "offsets": [29, 50, 42, 24, 50, "..."], "witnesses": [56, 1, 65, 30, 30, "..."], "validation_bit": 1, "bound_to": "challenge.nonce"}
+{"timestamp": "2026-12-06 19:14:07.234", "seq": 85, "nonce": "00060a24181e4054", "tau": "1700000000000084", "offsets": [61, 61, 28, 17, 56, "..."], "witnesses": [4, 12, 54, 25, 60, "..."], "validation_bit": 1, "bound_to": "challenge.nonce"}
+{"timestamp": "2026-12-06 19:14:07.234", "seq": 86, "nonce": "00060a24181e4055", "tau": "1700000000000085", "offsets": [51, 45, 1, 43, 24, "..."], "witnesses": [34, 27, 9, 30, 28, "..."], "validation_bit": 1, "bound_to": "challenge.nonce"}
+{"timestamp": "2026-12-06 19:14:07.234", "seq": 87, "nonce": "00060a24181e4056", "tau": "1700000000000086", "offsets": [63, 34, 27, 53, 60, "..."], "witnesses": [28, 65, 32, 30, 23, "..."], "validation_bit": 1, "bound_to": "challenge.nonce"}
+{"timestamp": "2026-12-06 19:14:07.234", "seq": 88, "nonce": "00060a24181e4057", "tau": "1700000000000087", "offsets": [61, 18, 4, 35, 5, "..."], "witnesses": [23, 45, 65, 48, 38, "..."], "validation_bit": 1, "bound_to": "challenge.nonce"}
+{"timestamp": "2026-12-06 19:14:07.234", "seq": 89, "nonce": "00060a24181e4058", "tau": "1700000000000088", "offsets": [62, 19, 12, 31, 8, "..."], "witnesses": [53, 55, 24, 9, 51, "..."], "validation_bit": 1, "bound_to": "challenge.nonce"}
+{"timestamp": "2026-12-06 19:14:07.234", "seq": 90, "nonce": "00060a24181e4059", "tau": "1700000000000089", "offsets": [34, 16, 52, 5, 19, "..."], "witnesses": [47, 10, 53, 36, 69, "..."], "validation_bit": 1, "bound_to": "challenge.nonce"}
+{"timestamp": "2026-12-06 19:14:07.234", "seq": 91, "nonce": "00060a24181e405a", "tau": "1700000000000090", "offsets": [27, 9, 17, 46, 46, "..."], "witnesses": [42, 20, 47, 58, 0, "..."], "validation_bit": 1, "bound_to": "challenge.nonce"}
+{"timestamp": "2026-12-06 19:14:07.234", "seq": 92, "nonce": "00060a24181e405b", "tau": "1700000000000091", "offsets": [37, 31, 36, 25, 57, "..."], "witnesses": [52, 39, 3, 42, 69, "..."], "validation_bit": 1, "bound_to": "challenge.nonce"}
+{"timestamp": "2026-12-06 19:14:07.234", "seq": 93, "nonce": "00060a24181e405c", "tau": "1700000000000092", "offsets": [64, 69, 24, 58, 18, "..."], "witnesses": [32, 53, 63, 42, 52, "..."], "validation_bit": 1, "bound_to": "challenge.nonce"}
+{"timestamp": "2026-12-06 19:14:07.234", "seq": 94, "nonce": "00060a24181e405d", "tau": "1700000000000093", "offsets": [18, 28, 25, 20, 35, "..."], "witnesses": [33, 22, 24, 6, 0, "..."], "validation_bit": 1, "bound_to": "challenge.nonce"}
+{"timestamp": "2026-12-06 19:14:07.234", "seq": 95, "nonce": "00060a24181e405e", "tau": "1700000000000094", "offsets": [40, 23, 19, 27, 57, "..."], "witnesses": [49, 69, 58, 47, 29, "..."], "validation_bit": 1, "bound_to": "challenge.nonce"}
+{"timestamp": "2026-12-06 19:14:07.234", "seq": 96, "nonce": "00060a24181e405f", "tau": "1700000000000095", "offsets": [43, 44, 40, 41, 43, "..."], "witnesses": [66, 31, 26, 49, 3, "..."], "validation_bit": 1, "bound_to": "challenge.nonce"}
+{"timestamp": "2026-12-06 19:14:07.234", "seq": 97, "nonce": "00060a24181e4060", "tau": "1700000000000096", "offsets": [15, 64, 68, 1, 63, "..."], "witnesses": [60, 4, 14, 41, 16, "..."], "validation_bit": 1, "bound_to": "challenge.nonce"}
+{"timestamp": "2026-12-06 19:14:07.234", "seq": 98, "nonce": "00060a24181e4061", "tau": "1700000000000097", "offsets": [47, 62, 34, 8, 21, "..."], "witnesses": [6, 42, 12, 35, 30, "..."], "validation_bit": 1, "bound_to": "challenge.nonce"}
+{"timestamp": "2026-12-06 19:14:07.234", "seq": 99, "nonce": "00060a24181e4062", "tau": "1700000000000098", "offsets": [24, 36, 11, 32, 46, "..."], "witnesses": [42, 20, 68, 26, 56, "..."], "validation_bit": 1, "bound_to": "challenge.nonce"}
+{"timestamp": "2026-12-06 19:14:07.234", "seq": 100, "nonce": "00060a24181e4063", "tau": "1700000000000099", "offsets": [39, 21, 54, 53, 18, "..."], "witnesses": [23, 0, 56, 53, 59, "..."], "validation_bit": 1, "bound_to": "challenge.nonce"}
+### Statistics Summarylines: 100
+max_position_chi_square: 95.99999999999999
+mean_position_chi_square: 68.30624999999999
+position_chi_square_threshold: 160
+max_lag1_abs_r: 0.20917617326197874
+max_pair_abs_r: 0.3391369076377006
+pearson_threshold: 0.8
+gate_applied: False
+inside_null: True
+extractor_whole_word_hits: 0
+extractor_mean_position_match: 0.013125000000000005
+null_match_rate: 0.014285714285714264
+chi_square_expectation: 69
+detection_scale: 0.8366600265340756
+profile: ITPOK-POISSON-ETP-HORNER-V1
+column_moduli: [70, 70, 70, 70, 70, 70, 70, 70, 70, 70, 70, 70, 70, 70, 70, 70, 70, 70, 70, 70, 70, 70, 70, 70, 70, 70, 70, 70, 70, 70, 70, 70, 70, 70, 70, 70, 70, 70, 70, 70, 70, 70, 70, 70, 70, 70, 70, 70, 70, 70, 70, 70, 70, 70, 70, 70, 70, 70, 70, 70, 70, 70, 70, 70]
+
+
+### Sample Records (from generated data)
+
+{
+  "nonce": "00060a24181e4000",
+  "offsets_sample": [
+    60,
+    18,
+    17
+  ],
+  "witnesses_sample": [
+    22,
+    60,
+    13
+  ]
+}
+
+{
+  "nonce": "00060a24181e4002",
+  "offsets_sample": [
+    13,
+    14,
+    1
+  ],
+  "witnesses_sample": [
+    49,
+    19,
+    20
+  ]
+}
+
+{
+  "nonce": "00060a24181e4004",
+  "offsets_sample": [
+    0,
+    60,
+    48
+  ],
+  "witnesses_sample": [
+    13,
+    57,
+    44
+  ]
+}
+
+{
+  "nonce": "00060a24181e4006",
+  "offsets_sample": [
+    34,
+    13,
+    54
+  ],
+  "witnesses_sample": [
+    21,
+    35,
+    15
+  ]
+}
+
+{
+  "nonce": "00060a24181e4008",
+  "offsets_sample": [
+    32,
+    5,
+    31
+  ],
+  "witnesses_sample": [
+    0,
+    25,
+    53
+  ]
+}
+

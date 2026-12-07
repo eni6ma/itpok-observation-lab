@@ -1,0 +1,10 @@
+=== itpok-observe ===
+
+Exit code: 2
+usage: itpok-observe --count N --out PATH --stats PATH
+
+Profile: ITPOK-POISSON-ETP-HORNER-V1
+Bridson: d_min=0.05 w=1 h=1 k=30 point_limit=256
+Horner: derive_horner_domain + 50,050 UTF-8 4-track fiber projection → moduli (64 x 70)
+Optional: --tau0 N --seed HEX64 --self-test --evidence DIR
+Count range: 1..=200000
