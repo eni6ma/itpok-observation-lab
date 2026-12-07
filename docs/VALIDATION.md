@@ -11,6 +11,29 @@
 
 Direct HTTP navigation was blocked by the container browser policy; module-worker transport was also unavailable in that offline browser context. The offline test substitutes transport and fetch assets only. It does not certify Wasmer hosting, module-worker delivery, IndexedDB reservation, or actual circuit execution. The actual recorder WASM bytes were not present in this workspace. The existing binary and release manifest must be retained and exercised on the target origin. No private circuit source has been accessed, fabricated, or included. No GitHub push or Wasmer deployment has been made. The exact original Pass+ stylesheet and font assets were not accessible; the visible theme was reproduced through local tokens.
 
+## Motion overlay and public suite (local)
+
+Run from the repository root after the guarded motion installer has been applied:
+
+```bash
+node --test tests/public-observer.test.mjs
+node tests/motion-core.test.mjs
+node tests/suite.test.mjs "$PWD"
+python3 tests/browser_motion.py --repo "$PWD"
+python3 tests/browser_suite.py --repo "$PWD"
+```
+
+Local expectations:
+
+- `motion-core.test.mjs`: Shannon entropy endpoints and symmetry; ideal retention for finite N and the infinity limit; unicity for zero and positive redundancy; Bayesian prior invariance when the likelihood ratio is one; binary-channel mutual information; sensitivity bands; strictly ordered checkpoint validation.
+- `suite.test.mjs`: deterministic synthetic current-profile null fixture at 10,000 → scoped BLOCKED; biased fixture at 10,000 → OUT OF BAND even with undefined lag; 19 rows → INCONCLUSIVE; mismatched original snapshot → error; failed prefix and empty input rejected; actual monotonic counters; synthetic joint-leak complete recovery.
+- `browser_motion.py`: offline Chromium coverage of the six educational exhibits, controls and play/pause, mobile width; three replay plots, checkpoint stepping/speed, missing values, failed-prefix warning, empty history, no page JavaScript errors.
+- `browser_suite.py`: offline Chromium with the actual public worker handler and analyzer via test-only transport; tab and unified views; legacy and current suite counts; exact scan counts; source change resets verdict; synthetic recovery red card separate from real-data outcome; missing WASM produces visible STOPPED; mobile width; no page JavaScript errors.
+
+All generated example datasets are TEST-ONLY. The application must not substitute them for a recorder. Preview images are teaching examples and test fixtures, not production results.
+
+Staging notes (do not invent production results here): after local PASS, confirm `.mjs` MIME type, `/` and `/lab/` static paths, CSP, archive suite against the independent Python analyzer, synthetic HACKED isolation, and Wasmer configuration on a reviewed staging origin before any deploy.
+
 ## Acceptance criteria before release
 
 1. The actual `observe.wasm` loads with the expected exports, returns success statuses, appends valid LF-terminated records, advances line count and preserves earlier public bytes.
@@ -20,3 +43,4 @@ Direct HTTP navigation was blocked by the container browser policy; module-worke
 5. Synthetic controls never mutate the public log. Review expected-cell warnings and fixed/checkpoint versus exploratory results. Repeat controls with multiple seeds if making a statistical power claim.
 6. Confirm desktop/mobile styling and keyboard navigation with the deployed assets and canonical brand tokens if available. Test downloads, pause at batch boundaries and exact timestamp rendering.
 7. Inspect Git changes and deployment logs. Preserve the existing WASM/native binary and configuration. Keep private source out of the public directory.
+8. Motion/suite local Node and Playwright checks listed above pass against this checkout before staging review.

@@ -19,6 +19,16 @@ The public research laboratory investigates the distribution of released challen
 
 All interactive plots are generated locally as SVG. The static web interface requires no npm installation, external chart CDN, account, API key, or source circuit. An archive can be analyzed even when the recorder module is unavailable. The included 19-record archive is the supplied 64-position excerpt (display indices removed); it is not generated on page load.
 
+## Animated exhibits and public test suite
+
+The research homepage mounts six animated undergraduate-level Shannon exhibits (entropy, conditional entropy, Bayesian updating, mutual information, unicity distance, and observable statistical resolution). Those exhibits are equation-driven teaching models, not measurements of a credential or generated transcripts. Under a complete root-independent observation law the ideal model retains the original credential uncertainty at every admissible observation horizon; the mathematical limit is distinct from the recorder's finite nonce namespace.
+
+The laboratory page mounts animated recorded checkpoints, tabbed or unified navigation, and a one-click complete public test. Visitors select a loaded archive or explicitly generate or extend an eligible existing recorder session. The public worker revalidates accepted NDJSON and recomputes frequency, marginal entropy, and registered Pearson statistics, reporting actual row and check counts as it proceeds. The full report is downloadable. The existing independent Python analyzer remains available for independent verification. The worker uses the existing public WASM interface and one-use timestamp reservation policy; the circuit remains a black-box oracle.
+
+The **BLOCKED** outcome is expressly limited to passing the registered public statistical challenge. **OUT OF BAND** reports a measured departure; **INCONCLUSIVE** marks counts or statistics that do not yield a registered decision. A separate controlled synthetic joint-leak experiment may show **HACKED** after exact toy label recovery. Neither a passing public gate nor a departure establishes real active proof-of-knowledge soundness or secret recovery. No private root, mask, disk data, or enrollment is read by the interface.
+
+Shared native SVG components and responsive Pass+ styles run without external charting dependencies. Educational and empirical views remain distinct, and animations respect reduced-motion preferences.
+
 ## Research and mathematical scope
 
 Let X be the private root and L_N the complete public history. Under a sequential root-independent conditional observation law,
@@ -115,12 +125,16 @@ cmp wasm/observe.wasm web/public/observe.wasm
 
 ```bash
 node --test tests/public-observer.test.mjs
+node tests/motion-core.test.mjs
+node tests/suite.test.mjs "$PWD"
 python3 tools/analyze_public.py web/public/lab/data/supplied-excerpt.ndjson --profile legacy
 # Optional: pip install playwright; install a supported Chromium, then:
 python3 tests/browser_smoke.py
+python3 tests/browser_motion.py --repo "$PWD"
+python3 tests/browser_suite.py --repo "$PWD"
 ```
 
-The offline UI smoke test runs the production analysis and worker handler via an in-memory test transport in Chromium. Real-origin worker loading, persistent reservation, Wasmer MIME configuration, and circuit ABI execution require a deployment smoke test using the actual binary. See [verification notes](docs/VALIDATION.md).
+The offline UI smoke tests run the production analysis and worker handler via an in-memory test transport in Chromium. Real-origin worker loading, persistent reservation, Wasmer MIME configuration, and circuit ABI execution require a deployment smoke test using the actual binary. See [verification notes](docs/VALIDATION.md).
 
 ## Deploy to Wasmer
 
