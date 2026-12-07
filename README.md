@@ -143,3 +143,36 @@ Copy the `web/public/` overlay into the existing static public directory, **pres
 [Detailed deployment instructions](docs/DEPLOYMENT.md) · [Interface and statistical design](docs/INTERFACE.md) · [Validation](docs/VALIDATION.md)
 
 The theme is a local Pass+-inspired implementation (light blue/white surfaces, dark navy type, blue controls, rounded cards). All visual tokens are in `web/public/lab/assets/theme.css`. Apply the canonical Pass+ font and CSS variables there if those original source assets are available. No proprietary fonts or circuit sources are included.
+
+<!-- itpok-entropy-inventory:start -->
+## Mathematical inventory and exact entropy controls
+
+The original ITPoK mathematical inventory is now available in both the [research homepage](https://itpok-observation-lab.wasmer.app/) and the [observation lab](https://itpok-observation-lab.wasmer.app/lab/). Equation (7), as specified for this update, defines the canonical uniform credential prior:
+
+$$H(K)=\log_2(50{,}050^{64})=999.1093\ \text{bits (rounded)}.$$
+
+| Space | Bits | Meaning |
+|---|---:|---|
+| AES-128 | 128.0000 | Labeled comparison reference |
+| AES-256 | 256.0000 | Labeled comparison reference |
+| Response domain | 392.2741 | $64\log_2 70$; blind single-word guess exponent in the stated legacy experiment |
+| Ideal masks, one event | 821.3239 | $134\log_2 70$; fresh event randomness |
+| Credential, padding excluded | 999.0170 | $64\log_2 50{,}000$ |
+| Credential, distinct ranks | 999.0511 | $\log_2((50{,}050)_{64})$, falling factorial |
+| **Canonical credential** | **999.1093** | $64\log_2 50{,}050$; default |
+| Private bijection | 332.4533 | $\log_2(70!)$ |
+| Static $(K,d)$ | 1,331.5625 | Canonical plus permutation capacity |
+| Static plus ideal event masks | 2,152.8865 | Static plus fresh-event capacity |
+
+The values are calculated from the stated expressions, not sums of already rounded values. Joint-space capacities assume independent uniform factors. Space capacities are not equivalent security-strength estimates; only the credential entries are credential priors. The 799,084.77-bit catalog configuration capacity is a separate explanatory item, not a selectable root entropy. It excludes tape keys. The inventory is that of the original paper model, not a redefinition of either current or legacy public recorder profile.
+
+All four credential-scale controls default to the canonical prior: homepage equivocation and unicity, laboratory unlimited observation, and the laboratory academy guessing exhibit. Select a named space, enter up to four decimal places, or use the precision range slider. The input accepts 0.0001–2,152.8865 bits. Named presets retain unrounded floating-point logarithmic calculations; a manually entered decimal is a separate custom assumption. The lab shows `999.1093 of 999.1093 bits` on initial load. The chart animates model changes without touching the public transcript.
+
+The constant-loss comparison accepts $0\le D\le H$ for the selected prior. Choosing **Full selected prior in one record** sets $D=H$ exactly; choosing $D=0$ yields symbolic infinity under the independent model. A positive $D$ gives the illustrative estimate $U=H/D$ and, where numerically representable, the first whole-record crossing $\lceil U\rceil$. The canonical prior at one bit per record gives approximately 999.1093 records and a crossing at record 1,000. An invalid comparison is reported, not silently clamped or substituted. Positive values so small that a numeric quotient overflows are displayed using logarithmic scientific notation, not as symbolic infinity.
+
+The probability of a uniform single guess is displayed using the decimal logarithm $-H\log_{10}2$, without directly computing a potentially underflowing double. The canonical model displays `1.7304 × 10^-301`; the largest combined space displays `8.2527 × 10^-649`. These are uniform-space calculations, not universal forgery probabilities or measurements of the actual enrolled root.
+
+The animated inventory chart can show capacity in bits, decimal logarithm of cardinality, cardinality in scientific notation, uniform one-guess probability on a negative-log axis, or retained model entropy. Each row explains the selected space, including its assumptions. The one-bit exhibits and small candidate-grid demonstration retain their original scales.
+
+Under the complete root-independent observation premise, the credential's conditional entropy equals its original entropy and no finite unicity point occurs. The finite public observation log and suite characterize observable statistics independently. This update does not change the public schema, nonce reservation, WASM recorder, empirical thresholds, registered sample counts, or verdict criteria. It does not establish the independence premise or active authentication soundness by statistical testing.
+<!-- itpok-entropy-inventory:end -->

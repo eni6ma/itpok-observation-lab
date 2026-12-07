@@ -44,3 +44,21 @@ Staging notes (do not invent production results here): after local PASS, confirm
 6. Confirm desktop/mobile styling and keyboard navigation with the deployed assets and canonical brand tokens if available. Test downloads, pause at batch boundaries and exact timestamp rendering.
 7. Inspect Git changes and deployment logs. Preserve the existing WASM/native binary and configuration. Keep private source out of the public directory.
 8. Motion/suite local Node and Playwright checks listed above pass against this checkout before staging review.
+
+## Entropy precision and mathematical inventory update (local)
+
+Run from the repository root after applying the entropy overlay (`itpok-entropy-update`) and preserving the lab-only **Withheld pad** card:
+
+```bash
+node --test tests/*.test.mjs
+node tests/motion-core.test.mjs
+node tests/suite.test.mjs "$PWD"
+python3 tests/browser_motion.py --repo "$PWD"
+python3 tests/browser_suite.py --repo "$PWD"
+```
+
+Local expectations:
+
+- `entropy-presets.test.mjs`: all 10 calculated inventory entries (including canonical `999.1093` bits = `64 * Math.log2(50050)` and `2,152.8865` max), real `remaining`/`unicity` across finite and infinite horizons, log-space uniform-guess formatting without double underflow (`10^-301`, `10^-401`, `10^-649`), strict `0 <= D <= H` redundancy parsing, and finite scientific-notation display for extreme positive-loss quotients.
+- `browser_motion.py`: homepage `[data-entropy-hero]` metrics, 8-paragraph `#opening-argument`, 10-bar `#entropy-inventory` with equal track widths, exhibits 01 and 05 precision controls defaulting to `999.1093` bits, invalid custom input preservation, mobile width, and checkpoint replay without page JS errors.
+- `browser_suite.py`: lab canonical `999.1093 of 999.1093 bits` initial state, `1,000` first whole-record crossing at 1 bit/record, dynamic `full`/custom loss cap rejection when switching to a smaller prior, academy guessing (`1.7304 × 10^-301` and `8.2527 × 10^-649`), preserved `Withheld pad` section, 231 legacy / 19 current suite checks, synthetic `HACKED` isolation, missing-WASM `STOPPED`, and mobile width without page JS errors.

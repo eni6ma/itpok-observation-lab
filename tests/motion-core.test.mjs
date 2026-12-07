@@ -9,3 +9,8 @@ assert.equal(sensitivity(70,10000).pearson,.08);assert.equal(sensitivity(70,Infi
 assert.deepEqual(validateCheckpoints([{N:1,H:0,lag:null}]),[{N:1,H:0,D0:null,chi:null,lag:null,pair:null,band:null}]);assert.throws(()=>validateCheckpoints([{N:2},{N:2}]),/increase/);assert.throws(()=>validateCheckpoints([{N:1,chi:-2}]),/Invalid/);
 assert.throws(()=>H2(1.1));assert.throws(()=>unicity(0,0));
 console.log('PASS: entropy, ideal-model invariance, positive redundancy, Bayesian prior invariance, binary channel, sensitivity, and checkpoint contract.');
+// Canonical paper prior and the largest named model space.
+for (const h of [999.1093, 64*Math.log2(50050), 2152.8865]) {
+ for (const n of [0,1,500,100000,5e9,1e15,Infinity]) assert.equal(remaining(h,0,n),h);
+ assert.equal(unicity(h,0),Infinity);assert.equal(unicity(h,1),h);assert.equal(unicity(h,h),1);
+}
