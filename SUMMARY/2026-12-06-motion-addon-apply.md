@@ -66,3 +66,32 @@ Installer/anchor fallout fixes: none required.
 ## Human checkpoint
 
 Review `git diff`, then approve commit and/or staging deploy separately.
+
+## Publish — 2026-12-06 (authorized)
+
+### Git
+
+- Commit `c67c56e66414135c7e0cfea4000816bf322e7dd7` on `main`: motion overlay publish set (18 files).
+- Push: `origin/main` `59a8af1..c67c56e` → `git@github.com:eni6ma/itpok-observation-lab.git`.
+
+### Wasmer
+
+```sh
+cd /Users/rosario/work/itpok-observation-lab/web
+wasmer deploy --non-interactive --publish-package
+```
+
+- First attempt failed: package version `0.1.7` already on registry.
+- Bumped `web/wasmer.toml` to `0.1.8` (existing project practice).
+- Second deploy: success. Live https://itpok-observation-lab.wasmer.app — edge `x-edge-app-version-id: dav_KGzIxtYuvqX0`.
+
+### Production verification (curl)
+
+| URL | HTTP | Markers / headers |
+|---|---|---|
+| `/` | 200 | body contains `shannon-motion` |
+| `/lab/` | 200 | `test-console`, `public-motion`, `Withheld pad` |
+| `/lab/assets/motion.css` | 200 | `content-type: text/css` (request `3eaeb8f0-60ab-42c1-9045-a71637d4c8ea`) |
+| `/lab/assets/suite.mjs` | 200 | `content-type: application/javascript` (request `b930fc10-a9bf-4ea5-b0f4-aa217d250dce`) |
+
+`observe.wasm` and `theme.css` were not redeployed or replaced in this publish.
