@@ -1,6 +1,6 @@
 [package]
 name = "soltrinox/itpok-observation-lab"
-version = "0.1.11"
+version = "0.1.12"
 description = "ITPOK-POISSON-ETP-HORNER-V1 observation of a 64x70 (50,050 UTF-8) transcript"
 
 [dependencies]

@@ -81,6 +81,48 @@
       </div>
     </section>
 
+    <section class="section grid two">
+      <article class="card">
+        <div class="eyebrow">Monograph Contents</div>
+        <h2>Eight-Chapter Structure</h2>
+        <ol class="chapter-list">
+          <li><strong>Chapter I:</strong> Beyond Computational Hardness in the Post-Quantum and Post-AI Era</li>
+          <li><strong>Chapter II:</strong> Shannon Secrecy, Equivocation, Unicity Distance (U → ∞), and Exact Entropy Inventory</li>
+          <li><strong>Chapter III:</strong> Rosario–Wang ITPoK: Sequential Privacy, Joint Verdicts, and 70⁻⁶⁴ Blind-Injection Soundness</li>
+          <li><strong>Chapter IV:</strong> Cryptographic Engineering of Poisson–ETP–Horner and the Linear-Shift Falsification Case Study</li>
+          <li><strong>Chapter V:</strong> Empirical ARM64 Performance (25.80 µs/proof), Microarchitecture, and 1-Core / 64-Core Scalability</li>
+          <li><strong>Chapter VI:</strong> Pre-Registered Statistical Validation, Dual Toolchains, and Ten Synthetic Falsification Controls</li>
+          <li><strong>Chapter VII:</strong> Cross-Benchmark Positioning vs. Ed25519, ECDSA P-256, RSA-2048, and NIST FIPS 203/204/205</li>
+          <li><strong>Chapter VIII:</strong> Production Architecture, HTTP6 Hereditary Authority, Readiness Matrix, and IEEE/NIST Roadmap</li>
+        </ol>
+      </article>
+
+      <article class="card">
+        <div class="eyebrow">Independent Audit Excerpt</div>
+        <h2>Verified GRADE PASS Record (N = 100,000)</h2>
+        <p class="sub">Exact output from independent verification of <code>proof-100000.ndjson</code> against <code>proof-100000.stats.json</code>:</p>
+        <pre class="log-box">schema_ok 1
+nonce_bound 1
+validation_ones 100000
+max_position_chi_square 101.8242000000   (threshold <= 160.0)
+mean_position_chi_square 69.0092718750   (expectation = 69.0)
+max_lag1_abs_r 0.0073640678              (threshold <= 0.0252982213)
+max_pair_abs_r 0.0091077314              (threshold <= 0.0252982213)
+extractor_whole_word_hits 0
+extractor_mean_position_match 0.0142946875 (null = 0.0142857143)
+gate_applied 1
+inside_null 1
+GRADE PASS</pre>
+      </article>
+    </section>
+
+    <section class="section card">
+      <div class="eyebrow">Verification &amp; Epistemic Scope</div>
+      <h2>How to Verify This Record Independently</h2>
+      <p>Download the packaged files alongside <a href="./SHA256SUMS.txt">SHA256SUMS.txt</a> and run <code>shasum -a 256 -c SHA256SUMS.txt</code>, or import <a href="./records/proof-200.ndjson" download>proof-200.ndjson</a> (or the full 100,000-line archive from GitHub) directly into the <a href="../lab/#observe">Interactive Observation Lab</a> to recompute every histogram, chi-square statistic, and SplitMix64 correlation pair locally in your browser.</p>
+      <p class="sub">Epistemic note: A passing pre-registered statistical gate confirms public-channel uniformity and catches implementation regressions (such as the prototype linear-shift defect documented in Chapter IV); it characterizes the empirical transcript without substituting for formal proofs of root independence or active proof-of-knowledge soundness.</p>
+    </section>
+
     <section class="section card" id="package">
       <div class="section-head">
         <div>
@@ -225,48 +267,6 @@
           </tbody>
         </table>
       </div>
-    </section>
-
-    <section class="section grid two">
-      <article class="card">
-        <div class="eyebrow">Monograph Contents</div>
-        <h2>Eight-Chapter Structure</h2>
-        <ol class="chapter-list">
-          <li><strong>Chapter I:</strong> Beyond Computational Hardness in the Post-Quantum and Post-AI Era</li>
-          <li><strong>Chapter II:</strong> Shannon Secrecy, Equivocation, Unicity Distance (U → ∞), and Exact Entropy Inventory</li>
-          <li><strong>Chapter III:</strong> Rosario–Wang ITPoK: Sequential Privacy, Joint Verdicts, and 70⁻⁶⁴ Blind-Injection Soundness</li>
-          <li><strong>Chapter IV:</strong> Cryptographic Engineering of Poisson–ETP–Horner and the Linear-Shift Falsification Case Study</li>
-          <li><strong>Chapter V:</strong> Empirical ARM64 Performance (25.80 µs/proof), Microarchitecture, and 1-Core / 64-Core Scalability</li>
-          <li><strong>Chapter VI:</strong> Pre-Registered Statistical Validation, Dual Toolchains, and Ten Synthetic Falsification Controls</li>
-          <li><strong>Chapter VII:</strong> Cross-Benchmark Positioning vs. Ed25519, ECDSA P-256, RSA-2048, and NIST FIPS 203/204/205</li>
-          <li><strong>Chapter VIII:</strong> Production Architecture, HTTP6 Hereditary Authority, Readiness Matrix, and IEEE/NIST Roadmap</li>
-        </ol>
-      </article>
-
-      <article class="card">
-        <div class="eyebrow">Independent Audit Excerpt</div>
-        <h2>Verified GRADE PASS Record (N = 100,000)</h2>
-        <p class="sub">Exact output from independent verification of <code>proof-100000.ndjson</code> against <code>proof-100000.stats.json</code>:</p>
-        <pre class="log-box">schema_ok 1
-nonce_bound 1
-validation_ones 100000
-max_position_chi_square 101.8242000000   (threshold <= 160.0)
-mean_position_chi_square 69.0092718750   (expectation = 69.0)
-max_lag1_abs_r 0.0073640678              (threshold <= 0.0252982213)
-max_pair_abs_r 0.0091077314              (threshold <= 0.0252982213)
-extractor_whole_word_hits 0
-extractor_mean_position_match 0.0142946875 (null = 0.0142857143)
-gate_applied 1
-inside_null 1
-GRADE PASS</pre>
-      </article>
-    </section>
-
-    <section class="section card">
-      <div class="eyebrow">Verification &amp; Epistemic Scope</div>
-      <h2>How to Verify This Record Independently</h2>
-      <p>Download the packaged files alongside <a href="./SHA256SUMS.txt">SHA256SUMS.txt</a> and run <code>shasum -a 256 -c SHA256SUMS.txt</code>, or import <a href="./records/proof-200.ndjson" download>proof-200.ndjson</a> (or the full 100,000-line archive from GitHub) directly into the <a href="../lab/#observe">Interactive Observation Lab</a> to recompute every histogram, chi-square statistic, and SplitMix64 correlation pair locally in your browser.</p>
-      <p class="sub">Epistemic note: A passing pre-registered statistical gate confirms public-channel uniformity and catches implementation regressions (such as the prototype linear-shift defect documented in Chapter IV); it characterizes the empirical transcript without substituting for formal proofs of root independence or active proof-of-knowledge soundness.</p>
     </section>
   </main>
 
