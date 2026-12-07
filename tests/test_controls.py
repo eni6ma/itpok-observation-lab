@@ -14,8 +14,7 @@ from analyze import (  # noqa: E402
     plugin_mi,
 )
 # These controls draw a 70-symbol alphabet. Their chi-square reference stays
-# at 160, the band for that alphabet. The profile band in constants.py is 90
-# and applies to COLUMN_MODULI (30, 30, 12).
+# at 160, matching the registered 64 x 70 (50,050 UTF-8) profile band.
 CONTROL_CHI_MAX = 160.0
 
 

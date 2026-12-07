@@ -19,7 +19,7 @@ const REQUIRED = [
   "summary_ptr",
 ];
 const OPTIONAL = new Set(["__getrandom_custom"]);
-const COLUMN_MODULI = [30, 30, 12];
+const COLUMN_MODULI = Array(64).fill(70);
 
 function fail(message) {
   process.stderr.write(message + "\n");

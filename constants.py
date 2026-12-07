@@ -1,17 +1,16 @@
-"""Pre-registered constants for ITPOK-POISSON-ETP-HORNER-V1.
+"""Pre-registered constants for ITPOK-POISSON-ETP-HORNER-V1 (64 x 70 over 50,050 UTF-8 catalog).
 
-Each witness position is reduced by COLUMN_MODULI. The correlation check
-scores the three unordered pairs among those positions. POSITION_CHI_MAX is
-the band on the maximum position chi-square at the gate counts.
+Each witness position is reduced by COLUMN_MODULI (70 fibers across 64 positions).
+The correlation check scores the 32 SplitMix64-selected pairs among those positions.
+POSITION_CHI_MAX is the band on the maximum position chi-square at the gate counts.
 """
 
 import math
 
-COLUMN_MODULI = (30, 30, 12)
-N = 3
-N_PAIRS = 3
-PROFILE_PAIRS = ((0, 1), (0, 2), (1, 2))
-POSITION_CHI_MAX = 90.0
+COLUMN_MODULI = (70,) * 64
+N = 64
+N_PAIRS = 32
+POSITION_CHI_MAX = 160.0
 PEARSON_SIGMA = 8.0
 PAIR_SEED = 0x4954504F4B
 NONCE_BIND = "challenge.nonce"
@@ -70,3 +69,6 @@ def draw_pairs(n_pos=N, n_pairs=N_PAIRS, seed=PAIR_SEED):
         used.add(key)
         pairs.append(key)
     return pairs
+
+
+PROFILE_PAIRS = tuple(draw_pairs())

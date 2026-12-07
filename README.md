@@ -59,15 +59,15 @@ Classical and quantum evaluation of a function of a tape independent of \(M\) le
 
 | Profile switch | Width and alphabets | `challenge.tau` | Registered χ² maximum | Registered Pearson pairs |
 |---|---|---|---|---|
-| `horner` | 3; 30, 30, 12 | canonical decimal string | 90 | (0,1), (0,2), (1,2) |
+| `horner` | 64; 70 at each position (50,050 UTF-8 catalog) | canonical decimal string | 160 | 32 pairs from SplitMix64 seed `0x4954504F4B` |
 | `legacy` | 64; 70 at each position | decimal JSON integer | 160 | 32 pairs from SplitMix64 seed `0x4954504F4B` |
 
 Both profiles use microseconds since Unix epoch; nonce is the same positive integer as exactly sixteen lowercase hexadecimal characters. The timestamp JSON type is part of the profile. Nanosecond formats and legacy records without `tau` are not silently accepted. Both profiles use Pearson reference band `8/sqrt(N)` and registered counts of 10,000, 100,000 and 200,000. The browser and additive independent analyzer reject undefined Pearson statistics as a passing registered gate. Expected counts below five per bin are flagged as sparse. The existing recorder may publish a private-reference extractor summary; this public observer neither uses it nor attempts to recover or compare a hidden enrolled word.
 
-One current-profile line (illustrative schema, not a measured or validated circuit execution):
+One current-profile line (illustrative 64-position schema, shortened with `...` for readability):
 
 ```json
-{"challenge":{"nonce":"00060a24181e4000","tau":"1700000000000000","offsets":[0,1,2]},"response":{"witnesses":[4,5,6]},"validation":{"bit":1,"binds":"challenge.nonce"}}
+{"challenge":{"nonce":"00060a24181e4000","tau":"1700000000000000","offsets":[60,18,17,"..."]},"response":{"witnesses":[22,60,13,"..."]},"validation":{"bit":1,"binds":"challenge.nonce"}}
 ```
 
 Exactly these keys are admitted; residues must be in the position's alphabet; `tau` is parsed losslessly; `validation.bit` must be the integer 1 and `validation.binds` the literal `challenge.nonce`. Duplicate keys, unknown fields, repeated nonces, malformed objects, non-integer residues and noncanonical number types fail. The public log contains no extra labels, seeds, coordinates, enrollment, private root, raw word or masks. A positive verdict is reported by the oracle, not independently verified by this interpreter. Rejected oracle attempts and side channels, if part of a formal threat model, require separate evidence; this success-only schema does not capture them.
@@ -140,7 +140,7 @@ The offline UI smoke tests run the production analysis and worker handler via an
 
 Copy the `web/public/` overlay into the existing static public directory, **preserving** the existing `observe.wasm`, Wasmer manifest, server configuration and unrelated assets. Archive the existing root argument before replacing `index.html`. Deploy with the repository's established Wasmer command/pipeline. Verify `/`, `/lab/`, the `.mjs` modules and `/observe.wasm` on the resulting origin before switching the public release.
 
-[Detailed deployment instructions](docs/DEPLOYMENT.md) · [Interface and statistical design](docs/INTERFACE.md) · [Validation](docs/VALIDATION.md)
+[Detailed deployment instructions](docs/DEPLOYMENT.md) · [Interface and statistical design](docs/INTERFACE.md) · [Validation](docs/VALIDATION.md) · [Visual walkthrough and output analysis guide](docs/WALKTHROUGH.md)
 
 The theme is a local Pass+-inspired implementation (light blue/white surfaces, dark navy type, blue controls, rounded cards). All visual tokens are in `web/public/lab/assets/theme.css`. Apply the canonical Pass+ font and CSS variables there if those original source assets are available. No proprietary fonts or circuit sources are included.
 

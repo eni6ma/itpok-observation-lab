@@ -61,4 +61,14 @@ Local expectations:
 
 - `entropy-presets.test.mjs`: all 10 calculated inventory entries (including canonical `999.1093` bits = `64 * Math.log2(50050)` and `2,152.8865` max), real `remaining`/`unicity` across finite and infinite horizons, log-space uniform-guess formatting without double underflow (`10^-301`, `10^-401`, `10^-649`), strict `0 <= D <= H` redundancy parsing, and finite scientific-notation display for extreme positive-loss quotients.
 - `browser_motion.py`: homepage `[data-entropy-hero]` metrics, 8-paragraph `#opening-argument`, 10-bar `#entropy-inventory` with equal track widths, exhibits 01 and 05 precision controls defaulting to `999.1093` bits, invalid custom input preservation, mobile width, and checkpoint replay without page JS errors.
-- `browser_suite.py`: lab canonical `999.1093 of 999.1093 bits` initial state, `1,000` first whole-record crossing at 1 bit/record, dynamic `full`/custom loss cap rejection when switching to a smaller prior, academy guessing (`1.7304 × 10^-301` and `8.2527 × 10^-649`), preserved `Withheld pad` section, 231 legacy / 19 current suite checks, synthetic `HACKED` isolation, missing-WASM `STOPPED`, and mobile width without page JS errors.
+- `browser_suite.py`: lab canonical `999.1093 of 999.1093 bits` initial state, `1,000` first whole-record crossing at 1 bit/record, dynamic `full`/custom loss cap rejection when switching to a smaller prior, academy guessing (`1.7304 × 10^-301` and `8.2527 × 10^-649`), preserved `Withheld pad` section, 231 legacy / 231 current (`64 × 70` over 50,050 UTF-8) suite checks, synthetic `HACKED` isolation, missing-WASM `STOPPED`, and mobile width without page JS errors.
+
+## Unified 50,050 UTF-8 (64 × 70) Poisson–ETP–Horner rebuild (local)
+
+- Rebuilt native macOS (`bin/itpok-observe`, `bin/itpok-observe-darwin-arm64`), Linux x86-64 (`bin/itpok-observe-linux-amd64`), and `wasm/observe.wasm` / `web/public/observe.wasm` (`d8444c8a...`) with:
+  - Deterministic 64-bit RNG indexing in Bridson sampling (`poisson.rs`), `d_min = 0.05` (`disk_len = 256`).
+  - Exact 256-bit modular Horner reduction (`mod_u128_horner` / `mod_u128_horner_enhanced`) and SHA-512 domain separation (`derive_horner_domain`), eliminating the prior `limb[0]` `+1/+13/+43` linear correlation.
+  - ETP artifact verification (`etp::issue_artifact` + `etp::verify_artifact`) plus 50,050-entry 4-track UTF-8 fiber projection (`TRACK_N = [1400, 8400, 39900, 350]`, `64 × 70`) and rejection-sampled masks (`b < 210`).
+- `analyze.py` and `grade.py` on `logs/proof-100000.ndjson` (`horner`): `GRADE PASS`, `inside_null 1`, `max_position_chi_square 101.8242` (`≤ 160`), `max_lag1_abs_r 0.0073640678`, `max_pair_abs_r 0.0091077314` (`≤ 0.0252982213`).
+- `python3 -m unittest discover -s tests -v`: 13/13 passed (including 10,000-line `GRADE PASS` gate and 200-line WASM self-test/preview).
+- Live local HTTP Playwright run generating `10,000` proofs from `web/public/observe.wasm`: **`BLOCKED` (`231 / 231` checks)**.

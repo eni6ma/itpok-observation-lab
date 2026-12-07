@@ -9,7 +9,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 from analyze import analyze, path_is_withheld, schema_ok  # noqa: E402
-from constants import COLUMN_MODULI, PROFILE_PAIRS, PUBLIC_TAU0  # noqa: E402
+from constants import COLUMN_MODULI, N, N_PAIRS, PROFILE_PAIRS, PUBLIC_TAU0, draw_pairs  # noqa: E402
 
 BIN = ROOT / "bin" / "itpok-observe"
 WASM = ROOT / "wasm" / "observe.wasm"
@@ -22,9 +22,10 @@ class RecorderTests(unittest.TestCase):
         self.assertEqual(proc.returncode, 0, proc.stdout + proc.stderr)
         self.assertIn("self-test ok", proc.stdout)
 
-    def test_pairs_are_the_three_column_pairs(self):
-        self.assertEqual(PROFILE_PAIRS, ((0, 1), (0, 2), (1, 2)))
-        self.assertEqual(len(set(PROFILE_PAIRS)), 3)
+    def test_pairs_are_32_splitmix64_pairs(self):
+        self.assertEqual(len(PROFILE_PAIRS), N_PAIRS)
+        self.assertEqual(len(set(PROFILE_PAIRS)), N_PAIRS)
+        self.assertEqual(list(PROFILE_PAIRS), draw_pairs())
 
     def test_refuses_withheld_path(self):
         self.assertTrue(path_is_withheld(Path("/tmp/out/grader/enrollment.json")))
@@ -64,8 +65,8 @@ class RecorderTests(unittest.TestCase):
             self.assertIsInstance(first["challenge"]["tau"], str)
             tau0 = int(first["challenge"]["tau"])
             self.assertEqual(first["challenge"]["nonce"], format(tau0, "016x"))
-            self.assertEqual(len(first["challenge"]["offsets"]), 3)
-            self.assertEqual(len(first["response"]["witnesses"]), 3)
+            self.assertEqual(len(first["challenge"]["offsets"]), N)
+            self.assertEqual(len(first["response"]["witnesses"]), N)
             for index, value in enumerate(first["challenge"]["offsets"]):
                 self.assertLess(value, COLUMN_MODULI[index])
             for index, value in enumerate(first["response"]["witnesses"]):
@@ -79,7 +80,7 @@ class RecorderTests(unittest.TestCase):
                 tau = int(item["challenge"]["tau"])
                 taus.append(tau)
                 self.assertEqual(item["challenge"]["nonce"], format(tau, "016x"))
-                self.assertEqual(len(item["challenge"]["offsets"]), 3)
+                self.assertEqual(len(item["challenge"]["offsets"]), N)
             self.assertEqual(taus, list(range(taus[0], taus[0] + 40)))
             self.assertEqual(len(set(taus)), 40)
             raw = log.read_text(encoding="utf-8")
@@ -94,9 +95,9 @@ class RecorderTests(unittest.TestCase):
                 "challenge": {
                     "nonce": nonce,
                     "tau": str(tau),
-                    "offsets": [0, 1, 2] if offsets is None else offsets,
+                    "offsets": [j % 70 for j in range(N)] if offsets is None else offsets,
                 },
-                "response": {"witnesses": [1, 2, 3] if witnesses is None else witnesses},
+                "response": {"witnesses": [(j + 1) % 70 for j in range(N)] if witnesses is None else witnesses},
                 "validation": {"bit": 1, "binds": "challenge.nonce"},
             }
             return json.dumps(payload, separators=(",", ":"))
@@ -109,7 +110,9 @@ class RecorderTests(unittest.TestCase):
         as_int = json.loads(line(PUBLIC_TAU0))
         as_int["challenge"]["tau"] = PUBLIC_TAU0
         self.assertFalse(schema_ok(as_int))
-        wide = json.loads(line(PUBLIC_TAU0, offsets=[30, 0, 0]))
+        bad_offsets = [j % 70 for j in range(N)]
+        bad_offsets[0] = 70
+        wide = json.loads(line(PUBLIC_TAU0, offsets=bad_offsets))
         self.assertFalse(schema_ok(wide))
         mismatched = json.loads(line(PUBLIC_TAU0))
         mismatched["challenge"]["nonce"] = "0000000000000001"
@@ -148,12 +151,10 @@ class RecorderTests(unittest.TestCase):
             self.assertLessEqual(result["max_lag1_abs_r"], result["pearson_threshold"])
             self.assertNotIn("differs", grade.stdout)
             self.assertNotIn("public tuple check failed", grade.stdout)
-            # Positions 0 and 1 stay correlated near -0.08, above 8/sqrt(10000).
-            self.assertGreater(result["max_pair_abs_r"], result["pearson_threshold"])
-            self.assertFalse(result["inside_null"])
-            self.assertEqual(grade.returncode, 1, grade.stdout + grade.stderr)
-            self.assertIn("recorder null band missed", grade.stdout)
-            self.assertIn("analyzer null band missed", grade.stdout)
+            self.assertLessEqual(result["max_pair_abs_r"], result["pearson_threshold"])
+            self.assertTrue(result["inside_null"])
+            self.assertEqual(grade.returncode, 0, grade.stdout + grade.stderr)
+            self.assertIn("GRADE PASS", grade.stdout)
 
     def test_wasm_transcript_preview(self):
         node = subprocess.run(["node", "--version"], check=False, capture_output=True, text=True)
