@@ -1,0 +1,45 @@
+name: Verify Security & Performance
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  verify:
+    name: Verify (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Ensure executable permissions on binaries and scripts
+        run: |
+          chmod +x ./observe ./verify.sh ./bin/itpok-observe-darwin-arm64 ./bin/itpok-observe-linux-amd64 ./bin/itpok-observe
+
+      - name: Run full security and performance verification
+        run: |
+          ./verify.sh --bench-out logs/benchmark-ci-${{ runner.os }}-${{ runner.arch }}.json
+
+      - name: Upload CI benchmark artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: benchmark-${{ runner.os }}-${{ runner.arch }}
+          path: logs/benchmark-ci-${{ runner.os }}-${{ runner.arch }}.json

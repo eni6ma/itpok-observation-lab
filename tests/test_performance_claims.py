@@ -14,8 +14,9 @@ sys.path.insert(0, str(ROOT))
 
 from analyze import analyze
 import constants
+from tools.platform_bin import find_native_binary
 
-BIN_PATH = ROOT / "bin" / "itpok-observe"
+BIN_PATH = find_native_binary(ROOT)
 BENCH_JSON = ROOT / "logs" / "benchmark-circuit-arm64.json"
 WEB_IEEE_DIR = ROOT / "web" / "public" / "ieee-nist"
 
@@ -39,6 +40,7 @@ class CircuitPerformanceValidationTests(unittest.TestCase):
         self.assertAlmostEqual(constants.pearson_threshold(100000), 8.0 / math.sqrt(100000), places=12)
         self.assertAlmostEqual(constants.MATCH_NULL, 1.0 / 70.0, places=12)
 
+    @unittest.skipIf(BIN_PATH is None, "No native itpok-observe binary for this host OS/arch")
     def test_circuit_self_tests_pass(self):
         with tempfile.TemporaryDirectory(prefix="itpok-st-") as td:
             ev = Path(td)
@@ -54,6 +56,7 @@ class CircuitPerformanceValidationTests(unittest.TestCase):
                 self.assertTrue(p.is_file(), f"Missing self-test evidence {fname}")
                 self.assertIn("PASS", p.read_text(encoding="utf-8").upper())
 
+    @unittest.skipIf(BIN_PATH is None, "No native itpok-observe binary for this host OS/arch")
     def test_deterministic_seed_reproducibility(self):
         seed = "fedcba9876543210" * 4
         with tempfile.TemporaryDirectory(prefix="itpok-det-") as td:
@@ -75,6 +78,7 @@ class CircuitPerformanceValidationTests(unittest.TestCase):
             self.assertEqual(outs[0], outs[1], "Identical seed/tau0 must emit byte-identical NDJSON")
             self.assertEqual(stats[0], stats[1], "Identical seed/tau0 must emit byte-identical stats")
 
+    @unittest.skipIf(BIN_PATH is None, "No native itpok-observe binary for this host OS/arch")
     def test_live_10k_gate_passes_independent_grader(self):
         with tempfile.TemporaryDirectory(prefix="itpok-10k-") as td:
             d = Path(td)
@@ -131,6 +135,7 @@ class CircuitPerformanceValidationTests(unittest.TestCase):
             self.assertGreater(rate, 0.0)
             self.assertAlmostEqual(base["projected_100m_single_thread_seconds"], 100_000_000.0 / rate, delta=1.0)
 
+    @unittest.skipUnless((WEB_IEEE_DIR / "SHA256SUMS.txt").is_file(), "Web IEEE/NIST manifest not present in standalone kit")
     def test_public_web_sha256_manifest_integrity(self):
         sums = WEB_IEEE_DIR / "SHA256SUMS.txt"
         self.assertTrue(sums.is_file())

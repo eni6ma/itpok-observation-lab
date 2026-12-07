@@ -10,13 +10,16 @@ sys.path.insert(0, str(ROOT))
 
 from analyze import analyze, path_is_withheld, schema_ok  # noqa: E402
 from constants import COLUMN_MODULI, N, N_PAIRS, PROFILE_PAIRS, PUBLIC_TAU0, draw_pairs  # noqa: E402
+from tools.platform_bin import find_native_binary, find_node, find_wasm_module  # noqa: E402
 
-BIN = ROOT / "bin" / "itpok-observe"
-WASM = ROOT / "wasm" / "observe.wasm"
+BIN = find_native_binary(ROOT)
+WASM = find_wasm_module(ROOT)
+NODE_BIN = find_node()
 NODE_SCRIPT = ROOT / "tests" / "wasm_sample.mjs"
 
 
 class RecorderTests(unittest.TestCase):
+    @unittest.skipIf(BIN is None, "No native itpok-observe binary for this host OS/arch; WASM tests still run")
     def test_self_test(self):
         proc = subprocess.run([str(BIN), "--self-test"], check=False, capture_output=True, text=True)
         self.assertEqual(proc.returncode, 0, proc.stdout + proc.stderr)
@@ -30,17 +33,19 @@ class RecorderTests(unittest.TestCase):
     def test_refuses_withheld_path(self):
         self.assertTrue(path_is_withheld(Path("/tmp/out/grader/enrollment.json")))
         self.assertTrue(path_is_withheld(Path("enrollment.json")))
-        proc = subprocess.run(
-            [str(BIN), "--count", "1", "--out", "/tmp/out/grader/enrollment.json"],
-            check=False,
-            capture_output=True,
-            text=True,
-        )
-        self.assertEqual(proc.returncode, 5)
-        self.assertIn("refusing", proc.stderr)
+        if BIN is not None:
+            proc = subprocess.run(
+                [str(BIN), "--count", "1", "--out", "/tmp/out/grader/enrollment.json"],
+                check=False,
+                capture_output=True,
+                text=True,
+            )
+            self.assertEqual(proc.returncode, 5)
+            self.assertIn("refusing", proc.stderr)
         with self.assertRaises(PermissionError):
             analyze(Path("/tmp/out/grader/enrollment.json"))
 
+    @unittest.skipIf(BIN is None, "No native itpok-observe binary for this host OS/arch; WASM tests still run")
     def test_public_tuple_and_hashes(self):
         with tempfile.TemporaryDirectory() as tmp:
             log = Path(tmp) / "sample.ndjson"
@@ -125,6 +130,7 @@ class RecorderTests(unittest.TestCase):
             self.assertFalse(result["nonce_bound"])
             self.assertEqual(result["lines"], 1)
 
+    @unittest.skipIf(BIN is None, "No native itpok-observe binary for this host OS/arch; WASM tests still run")
     def test_gate_10000(self):
         with tempfile.TemporaryDirectory() as tmp:
             log = Path(tmp) / "gate.ndjson"
@@ -156,11 +162,12 @@ class RecorderTests(unittest.TestCase):
             self.assertEqual(grade.returncode, 0, grade.stdout + grade.stderr)
             self.assertIn("GRADE PASS", grade.stdout)
 
+    @unittest.skipIf(NODE_BIN is None, "Node.js 18+ not found on PATH")
     def test_wasm_transcript_preview(self):
-        node = subprocess.run(["node", "--version"], check=False, capture_output=True, text=True)
+        node = subprocess.run([NODE_BIN, "--version"], check=False, capture_output=True, text=True)
         self.assertEqual(node.returncode, 0, node.stderr)
         wasm = subprocess.run(
-            ["node", str(NODE_SCRIPT), str(WASM), "200"],
+            [NODE_BIN, str(NODE_SCRIPT), str(WASM), "200"],
             check=False,
             capture_output=True,
             text=True,
@@ -169,7 +176,7 @@ class RecorderTests(unittest.TestCase):
         for marker in ("PASS line_count 200", "PASS one-line-json", "PASS nonce-binding", "PASS preview 200"):
             self.assertIn(marker, wasm.stdout)
         self_test = subprocess.run(
-            ["node", str(NODE_SCRIPT), str(WASM), "self-test"],
+            [NODE_BIN, str(NODE_SCRIPT), str(WASM), "self-test"],
             check=False,
             capture_output=True,
             text=True,

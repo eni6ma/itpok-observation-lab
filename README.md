@@ -1,10 +1,54 @@
 # ENI6MA · Rosario–Wang ITPoK Observation Laboratory
 
-[**Open the interactive laboratory**](https://itpok-observation-lab.wasmer.app/lab/) · [**IEEE & NIST White Paper & Proof Record**](https://itpok-observation-lab.wasmer.app/ieee-nist/) · [The argument](https://itpok-observation-lab.wasmer.app/) · [Pass+](https://eni6ma.com/pass-plus) · [HTTP6](https://www.http6.org/)
+[**Open the interactive laboratory**](https://proof.eni6ma.net/lab/) · [**Circuit Performance & Benchmarks**](https://proof.eni6ma.net/ieee-nist/performance.html) · [**IEEE & NIST White Paper & Proof Record**](https://proof.eni6ma.net/ieee-nist/) · [The argument](https://proof.eni6ma.net/) · [Pass+](https://eni6ma.com/pass-plus) · [HTTP6](https://www.http6.org/)
 
 **More observations. Unchanged uncertainty.**
 
 The public research laboratory investigates the distribution of released challenge–witness–validation records. Its mathematical exhibits illustrate the consequence of a complete root-independent observation law: under that premise, the observer's credential uncertainty is unchanged at every admissible observation count. A finite empirical log characterizes the public channel; it does not itself prove the premise or authenticate a private witness.
+
+## Quick Verification: Security & Performance
+
+Clone this repository and run one command to independently validate binary digests, SHA-256 manifests, circuit self-tests (Horner rotation, ETP verification, wrong-tau rejection), 10 synthetic falsification controls, deterministic seed reproducibility, live 10,000-proof statistical `BLOCKED` gates, archived 100,000-proof grading, and native/WASM/OpenSSL performance benchmarks:
+
+```bash
+git clone https://github.com/eni6ma/itpok-observation-lab.git
+cd itpok-observation-lab
+
+# Run complete security, statistical, and quick performance verification (macOS ARM64, Linux x86_64, or WASM-only):
+./verify.sh
+
+# Security, circuit self-tests, and statistical gates only (no timing benchmarks):
+./verify.sh --security-only
+
+# Full 5-trial 200,000-proof native, multi-core, WASM, and OpenSSL performance reproduction:
+./verify.sh --full --bench-out logs/benchmark-local.json
+
+# Portable zero-import WASM + OpenSSL verification on hosts without a native binary (Windows, Linux ARM64, Intel Mac):
+./verify.sh --wasm-only
+```
+
+### Shipped Binaries (Verified SHA-256)
+
+| Artifact | Platform / Runtime | Size | SHA-256 |
+|---|---|---:|---|
+| `bin/itpok-observe-darwin-arm64` | macOS Apple Silicon (ARM64 Mach-O) | 485 KB | `b3a6ac3aa779881cbf55713a42e2b134a3197b7e609c69dd4922b69e91028433` |
+| `bin/itpok-observe-linux-amd64` | Linux x86_64 (static-pie ELF) | 636 KB | `27022b7699303dbd58a11e2b62f30cea3b83e63a5090c2cc19fd7ec5a94ba31a` |
+| `wasm/observe.wasm` & `web/public/observe.wasm` | Portable WebAssembly MVP (0 host imports; Node.js 18+ or any browser) | 239 KB | `d8444c8a86e569401502b4d7b07487e91e1fde3e1f32c61e9c3afafc952fb3d1` |
+| `observe` | Cross-platform shell wrapper (`Darwin:arm64` and `Linux:x86_64`) | 507 B | Dispatches matching native binary automatically |
+
+### Verification & Benchmark Scripts
+
+| Script / Suite | What it validates |
+|---|---|
+| `./verify.sh` (`tools/verify_all.py`) | End-to-end security, integrity, statistical, and performance suite with automatic platform dispatch |
+| `tools/benchmark_circuit.py` | Multi-trial native single-thread (1K to 200K), multi-core scaling, portable WASM throughput, and same-machine OpenSSL baselines (SHA-256, SHA3-256, Ed25519, ECDSA P-256, RSA-2048) |
+| `analyze.py` & `grade.py` | Independent Python statistical analyzer (chi-square, lag-1, 32 SplitMix64 pairs, nonce binding) and grader against recorder statistics |
+| `tools/analyze_public.py` | Strict public-only schema and statistical verifier for `horner` and `legacy` profiles |
+| `cli.mjs` | Portable Node.js WASM proof generator with one-use nonce ledger |
+| `tests/test_analyze.py`, `tests/test_controls.py`, `tests/test_performance_claims.py` | Python unit suite (19 tests covering circuit self-tests, determinism, live 10K gate, 10 falsification controls, benchmark artifact consistency, and SHA-256 manifest) |
+| `tests/*.test.mjs`, `tests/wasm_sample.mjs` | Node.js observer, entropy, motion, suite, and WASM ABI tests (12 tests) |
+| `tests/browser_suite.py`, `tests/browser_reset_blocked.py` | Headless Chromium verification of `/`, `/lab/`, `/ieee-nist/`, `/ieee-nist/performance.html`, live WASM `BLOCKED` run, reset recovery, and info modals |
+| `.github/workflows/verify.yml` | GitHub Actions CI running `./verify.sh` on both `ubuntu-latest` (Linux x86_64) and `macos-latest` (macOS ARM64) |
 
 ## Interactive laboratory
 
@@ -40,7 +84,7 @@ $$H(X\mid L_N)=H(X).$$
 For a nondegenerate prior this entails no finite unicity point from that channel. The calculator's approximate comparison relationship is Shannon's random-cipher model, $U\approx H(K)/D$. The model plots do not claim to have recorded a trillion transactions, nor do they treat Pearson coefficients or observable marginal entropy deficits as leakage about X. A finite-width nonce namespace has finite implementation capacity. Passive observation and active authentication soundness are distinct experiments.
 
 - **Standalone Scientific Journal White Paper:** [Journal Monograph PDF (13 pp.)](web/public/ieee-nist/ENI6MA_Rosario_Wang_ITPoK_Journal_White_Paper.pdf) · [Journal Monograph (Markdown)](docs/ITPOK-JOURNAL-UNICITY-COMPLEXITY-SECURITY-WHITEPAPER.md) · [Zenodo 10.5281/zenodo.24950834](https://doi.org/10.5281/zenodo.24950834) · [Figshare 10.6084/m9.figshare.35243935](https://doi.org/10.6084/m9.figshare.35243935) covering $I(X;L_N\mid B)=0$ unicity bit capacities, attack-surface immunity (frequency/correlation, brute force, Shor/Grover, algebraic trapdoors), $\Theta(n)$ Horner derivation, hardware PMU cycle complexity (`91,580` cycles/proof), and peer-reviewed proof comparisons.
-- **Coupled White Paper Series (Part I + Part II):** [Coupled Compendium PDF (52 pp.)](web/public/ieee-nist/ENI6MA_Rosario_Wang_Coupled_White_Paper_Series.pdf) · [Part I: Public White Paper PDF (10 pp.)](web/public/rosario-wang-public-white-paper.pdf) · [Part II: IEEE & NIST Unicity & Performance Monograph PDF (42 pp.)](web/public/ieee-nist/ENI6MA_Rosario_Wang_IEEE_NIST_Unicity_Performance_White_Paper.pdf) · [Monograph (Markdown)](docs/ENI6MA-IEEE-NIST-ITPOK-UNICITY-PERFORMANCE-WHITEPAPER.md) · [Circuit Performance & Live WASM Benchmark](https://itpok-observation-lab.wasmer.app/ieee-nist/performance.html) · [Scientific Verification Kit (.zip)](web/public/ieee-nist/itpok-verification-kit.zip) · [5-Trial Benchmark JSON](logs/benchmark-circuit-arm64.json) · [Public Proof Package (`web/public/ieee-nist/`)](web/public/ieee-nist/) · [SHA-256 Manifest](web/public/ieee-nist/SHA256SUMS.txt).
+- **Coupled White Paper Series (Part I + Part II):** [Coupled Compendium PDF (52 pp.)](web/public/ieee-nist/ENI6MA_Rosario_Wang_Coupled_White_Paper_Series.pdf) · [Part I: Public White Paper PDF (10 pp.)](web/public/rosario-wang-public-white-paper.pdf) · [Part II: IEEE & NIST Unicity & Performance Monograph PDF (42 pp.)](web/public/ieee-nist/ENI6MA_Rosario_Wang_IEEE_NIST_Unicity_Performance_White_Paper.pdf) · [Monograph (Markdown)](docs/ENI6MA-IEEE-NIST-ITPOK-UNICITY-PERFORMANCE-WHITEPAPER.md) · [Circuit Performance & Live WASM Benchmark](https://proof.eni6ma.net/ieee-nist/performance.html) · [Scientific Verification Kit (.zip)](web/public/ieee-nist/itpok-verification-kit.zip) · [5-Trial Benchmark JSON](logs/benchmark-circuit-arm64.json) · [Public Proof Package (`web/public/ieee-nist/`)](web/public/ieee-nist/) · [SHA-256 Manifest](web/public/ieee-nist/SHA256SUMS.txt).
 - **Reproduce Circuit Benchmarks & Tests Locally:** Run `python3 -m unittest discover -s tests -p "test_*.py" -v` to validate circuit invariants, determinism, synthetic falsification controls, and manifest digests, or run `python3 tools/benchmark_circuit.py --trials 5` to reproduce native ARM64, multi-core, zero-import WASM, and same-machine OpenSSL cryptographic baselines.
 - Standalone Scientific Journal White Paper: [Zenodo 10.5281/zenodo.24950834](https://doi.org/10.5281/zenodo.24950834), [Figshare 10.6084/m9.figshare.35243935](https://doi.org/10.6084/m9.figshare.35243935).
 - Rosario–Wang observation preprint: [Zenodo 10.5281/zenodo.24900852](https://doi.org/10.5281/zenodo.24900852), [Figshare 10.6084/m9.figshare.35235277.v1](https://doi.org/10.6084/m9.figshare.35235277.v1).
@@ -151,7 +195,7 @@ The theme is a local Pass+-inspired implementation (light blue/white surfaces, d
 <!-- itpok-entropy-inventory:start -->
 ## Mathematical inventory and exact entropy controls
 
-The original ITPoK mathematical inventory is now available in both the [research homepage](https://itpok-observation-lab.wasmer.app/) and the [observation lab](https://itpok-observation-lab.wasmer.app/lab/). Equation (7), as specified for this update, defines the canonical uniform credential prior:
+The original ITPoK mathematical inventory is now available in both the [research homepage](https://proof.eni6ma.net/) and the [observation lab](https://proof.eni6ma.net/lab/). Equation (7), as specified for this update, defines the canonical uniform credential prior:
 
 $$H(K)=\log_2(50{,}050^{64})=999.1093\ \text{bits (rounded)}.$$
 

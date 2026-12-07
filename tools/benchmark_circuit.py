@@ -35,9 +35,10 @@ sys.path.insert(0, str(ROOT))
 
 from analyze import analyze
 import constants
+from tools.platform_bin import find_native_binary, find_node, find_wasm_module
 
-BIN_PATH = ROOT / "bin" / "itpok-observe"
-WASM_PATH = ROOT / "web" / "public" / "observe.wasm"
+BIN_PATH: Path | None = find_native_binary(ROOT)
+WASM_PATH: Path = find_wasm_module(ROOT)
 
 
 def sha256_file(path: Path) -> str:
@@ -90,21 +91,15 @@ def cpu_brand() -> str:
         r = subprocess.run(["sysctl", "-n", "machdep.cpu.brand_string"], capture_output=True, text=True)
         if r.returncode == 0 and r.stdout.strip():
             return r.stdout.strip()
+    elif sys.platform.startswith("linux"):
+        cpuinfo = Path("/proc/cpuinfo")
+        if cpuinfo.is_file():
+            for line in cpuinfo.read_text(encoding="utf-8", errors="ignore").splitlines():
+                if line.lower().startswith("model name"):
+                    parts = line.split(":", 1)
+                    if len(parts) == 2 and parts[1].strip():
+                        return parts[1].strip()
     return platform.processor() or platform.machine()
-
-
-def find_node() -> str | None:
-    for cand in (
-        shutil.which("node"),
-        str(Path.home() / ".asdf/shims/node"),
-        "/opt/homebrew/bin/node",
-        "/usr/local/bin/node",
-    ):
-        if cand and Path(cand).exists():
-            r = subprocess.run([cand, "--version"], capture_output=True, text=True)
-            if r.returncode == 0:
-                return cand
-    return None
 
 
 def run_native_single(count: int, seed_hex: str, tmpdir: Path, tag: str) -> tuple[float, Path, Path]:
@@ -400,11 +395,30 @@ def verify_circuit_invariants(sample_100k_out: Path, sample_100k_stats: Path, tm
 
 
 def main() -> int:
+    global BIN_PATH, WASM_PATH
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--out", type=Path, default=ROOT / "logs" / "benchmark-circuit-arm64.json")
     parser.add_argument("--trials", type=int, default=5)
     parser.add_argument("--quick", action="store_true", help="Run a shorter 3-trial benchmark up to 100k")
+    parser.add_argument("--bin", type=Path, default=None, help="Explicit path to native itpok-observe binary")
+    parser.add_argument("--wasm", type=Path, default=None, help="Explicit path to observe.wasm module")
+    parser.add_argument(
+        "--wasm-only",
+        action="store_true",
+        help="Benchmark portable WASM and OpenSSL baselines without requiring a native host binary",
+    )
     args = parser.parse_args()
+
+    if args.wasm is not None:
+        WASM_PATH = find_wasm_module(ROOT, args.wasm)
+    if args.wasm_only:
+        BIN_PATH = None
+    elif args.bin is not None:
+        BIN_PATH = find_native_binary(ROOT, args.bin)
+        if BIN_PATH is None:
+            raise RuntimeError(f"Requested native binary is missing or not executable: {args.bin}")
+    else:
+        BIN_PATH = find_native_binary(ROOT)
 
     trials = 3 if args.quick else args.trials
     native_scales = [1000, 10000, 50000, 100000] if args.quick else [1000, 10000, 50000, 100000, 200000]
@@ -415,21 +429,45 @@ def main() -> int:
     if not node_bin:
         raise RuntimeError("Node.js binary not found; required for WASM and OpenSSL crypto baselines.")
 
+    native = None
+    invariants = None
+    multicore = None
     with tempfile.TemporaryDirectory(prefix="itpok-bench-") as td:
         tmpdir = Path(td)
-        native = benchmark_native_scaling(native_scales, trials, tmpdir)
-        invariants = verify_circuit_invariants(
-            Path(native.pop("sample_100k_out")),
-            Path(native.pop("sample_100k_stats")),
-            tmpdir,
-        )
-        multicore = benchmark_native_multicore(mc_per_worker, trials, tmpdir)
+        if BIN_PATH is not None:
+            native = benchmark_native_scaling(native_scales, trials, tmpdir)
+            invariants = verify_circuit_invariants(
+                Path(native.pop("sample_100k_out")),
+                Path(native.pop("sample_100k_stats")),
+                tmpdir,
+            )
+            multicore = benchmark_native_multicore(mc_per_worker, trials, tmpdir)
+        else:
+            archived_stats_path = ROOT / "logs" / "proof-100000.stats.json"
+            archived_stats = json.loads(archived_stats_path.read_text(encoding="utf-8")) if archived_stats_path.is_file() else {}
+            invariants = {
+                "mode": "wasm-only",
+                "note": "No native binary matched host OS/arch or --wasm-only was requested.",
+                "archived_100k_stats_sha256": sha256_file(archived_stats_path) if archived_stats_path.is_file() else None,
+                "archived_100k_inside_null": archived_stats.get("inside_null"),
+            }
         wasm_crypto = benchmark_wasm_and_crypto(node_bin, wasm_scales, trials)
 
     # Canonical mathematical domain constants (exact formulas, no approximations conflating domain with security bits)
     prior_bits = 64 * math.log2(50050)
     response_domain_bits = 64 * math.log2(70)
     blind_forgery_prob = 70.0 ** (-64)
+
+    native_rel = None
+    if BIN_PATH is not None:
+        try:
+            native_rel = str(BIN_PATH.resolve().relative_to(ROOT.resolve()))
+        except ValueError:
+            native_rel = str(BIN_PATH)
+    try:
+        wasm_rel = str(WASM_PATH.resolve().relative_to(ROOT.resolve()))
+    except ValueError:
+        wasm_rel = str(WASM_PATH)
 
     payload = {
         "schema_version": "itpok-circuit-benchmark-v1",
@@ -443,10 +481,10 @@ def main() -> int:
             "python_version": platform.python_version(),
             "node_version": wasm_crypto["node_version"],
             "openssl_version": wasm_crypto["openssl_version"],
-            "native_binary": "bin/itpok-observe",
-            "native_binary_bytes": BIN_PATH.stat().st_size,
-            "native_binary_sha256": sha256_file(BIN_PATH),
-            "wasm_module": "web/public/observe.wasm",
+            "native_binary": native_rel,
+            "native_binary_bytes": BIN_PATH.stat().st_size if BIN_PATH is not None else None,
+            "native_binary_sha256": sha256_file(BIN_PATH) if BIN_PATH is not None else None,
+            "wasm_module": wasm_rel,
             "wasm_module_bytes": WASM_PATH.stat().st_size,
             "wasm_module_sha256": sha256_file(WASM_PATH),
             "wasm_host_imports": wasm_crypto["wasm_host_imports"],
@@ -474,25 +512,28 @@ def main() -> int:
     args.out.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
     print(f"Wrote {args.out} ({args.out.stat().st_size} bytes)")
     # Print compact summary
-    n100 = next(r for r in native["scales"] if r["count"] == 100000)
+    if native is not None and multicore is not None:
+        n100 = next(r for r in native["scales"] if r["count"] == 100000)
+        mc_top = multicore[-1]
+        print(
+            f"Native ({native_rel}) 100k (1-thread): {n100['elapsed_seconds']['mean']:.3f}s "
+            f"({n100['us_per_proof']['mean']:.2f} us/proof, {n100['proofs_per_second']['mean']:,.0f} proofs/s, R2={native['linear_fit']['r_squared']})"
+        )
+        print(
+            f"Native {mc_top['workers']}-worker parallel: {mc_top['aggregate_proofs_per_second']['mean']:,.0f} proofs/s "
+            f"({mc_top['speedup_vs_1_worker']}x speedup, 100M projected={mc_top['projected_100m_seconds']:.1f}s)"
+        )
+        print(
+            f"Invariants: self_test={invariants['self_test_exit']==0} "
+            f"deterministic={invariants['deterministic_seed_reproducible']} "
+            f"fresh_100k_grade_pass={invariants['fresh_100k_grade_pass']}"
+        )
+    else:
+        print("Native benchmarks skipped (WASM-only mode or unsupported native host OS/arch).")
     w_top = wasm_crypto["wasm_scaling"]["scales"][-1]
-    mc_top = multicore[-1]
-    print(
-        f"Native 100k (1-thread): {n100['elapsed_seconds']['mean']:.3f}s "
-        f"({n100['us_per_proof']['mean']:.2f} us/proof, {n100['proofs_per_second']['mean']:,.0f} proofs/s, R2={native['linear_fit']['r_squared']})"
-    )
-    print(
-        f"Native {mc_top['workers']}-worker parallel: {mc_top['aggregate_proofs_per_second']['mean']:,.0f} proofs/s "
-        f"({mc_top['speedup_vs_1_worker']}x speedup, 100M projected={mc_top['projected_100m_seconds']:.1f}s)"
-    )
     print(
         f"WASM {w_top['count']}: {w_top['us_per_proof']['mean']:.2f} us/proof "
         f"({w_top['proofs_per_second']['mean']:,.0f} proofs/s)"
-    )
-    print(
-        f"Invariants: self_test={invariants['self_test_exit']==0} "
-        f"deterministic={invariants['deterministic_seed_reproducible']} "
-        f"fresh_100k_grade_pass={invariants['fresh_100k_grade_pass']}"
     )
     return 0
 
