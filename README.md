@@ -1,6 +1,6 @@
 # ENI6MA · Rosario–Wang ITPoK Observation Laboratory
 
-[**Open the interactive laboratory**](https://itpok-observation-lab.wasmer.app/lab/) · [The argument](https://itpok-observation-lab.wasmer.app/) · [Pass+](https://eni6ma.com/pass-plus) · [HTTP6](https://www.http6.org/)
+[**Open the interactive laboratory**](https://itpok-observation-lab.wasmer.app/lab/) · [**IEEE & NIST White Paper & Proof Record**](https://itpok-observation-lab.wasmer.app/ieee-nist/) · [The argument](https://itpok-observation-lab.wasmer.app/) · [Pass+](https://eni6ma.com/pass-plus) · [HTTP6](https://www.http6.org/)
 
 **More observations. Unchanged uncertainty.**
 
@@ -39,6 +39,8 @@ $$H(X\mid L_N)=H(X).$$
 
 For a nondegenerate prior this entails no finite unicity point from that channel. The calculator's approximate comparison relationship is Shannon's random-cipher model, $U\approx H(K)/D$. The model plots do not claim to have recorded a trillion transactions, nor do they treat Pearson coefficients or observable marginal entropy deficits as leakage about X. A finite-width nonce namespace has finite implementation capacity. Passive observation and active authentication soundness are distinct experiments.
 
+- **IEEE & NIST White Paper & Packaged Proof Record:** [Monograph (Markdown)](docs/ENI6MA-IEEE-NIST-ITPOK-UNICITY-PERFORMANCE-WHITEPAPER.md) · [Circuit Performance & Live WASM Benchmark](https://itpok-observation-lab.wasmer.app/ieee-nist/performance.html) · [Scientific Verification Kit (.zip)](web/public/ieee-nist/itpok-verification-kit.zip) · [5-Trial Benchmark JSON](logs/benchmark-circuit-arm64.json) · [Public Proof Package (`web/public/ieee-nist/`)](web/public/ieee-nist/) · [SHA-256 Manifest](web/public/ieee-nist/SHA256SUMS.txt).
+- **Reproduce Circuit Benchmarks & Tests Locally:** Run `python3 -m unittest discover -s tests -p "test_*.py" -v` to validate circuit invariants, determinism, synthetic falsification controls, and manifest digests, or run `python3 tools/benchmark_circuit.py --trials 5` to reproduce native ARM64, multi-core, zero-import WASM, and same-machine OpenSSL cryptographic baselines.
 - Rosario–Wang observation preprint: [Zenodo 10.5281/zenodo.24900852](https://doi.org/10.5281/zenodo.24900852), [Figshare 10.6084/m9.figshare.35235277.v1](https://doi.org/10.6084/m9.figshare.35235277.v1).
 - Public white paper: [Zenodo 10.5281/zenodo.24906268](https://doi.org/10.5281/zenodo.24906268), [Figshare 10.6084/m9.figshare.35235634.v1](https://doi.org/10.6084/m9.figshare.35235634.v1).
 - Claude E. Shannon, *Communication Theory of Secrecy Systems*, Bell System Technical Journal, 1949: [doi:10.1002/j.1538-7305.1949.tb00928.x](https://doi.org/10.1002/j.1538-7305.1949.tb00928.x).

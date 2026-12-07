@@ -1,0 +1,2 @@
+disk_len 256
+[PASS] horner-rotation same disk point at tau and tau+1 produced different offsets

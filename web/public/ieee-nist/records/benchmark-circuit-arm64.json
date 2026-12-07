@@ -1,0 +1,1042 @@
+{
+  "schema_version": "itpok-circuit-benchmark-v1",
+  "generated_utc": "2026-12-07T07:57:47Z",
+  "profile": "ITPOK-POISSON-ETP-HORNER-V1",
+  "environment": {
+    "cpu": "Apple M4 Max",
+    "logical_cpus": 14,
+    "architecture": "arm64",
+    "os": "Darwin 27.2.0",
+    "python_version": "3.13.7",
+    "node_version": "v22.18.0",
+    "openssl_version": "3.0.16",
+    "native_binary": "bin/itpok-observe",
+    "native_binary_bytes": 485392,
+    "native_binary_sha256": "b3a6ac3aa779881cbf55713a42e2b134a3197b7e609c69dd4922b69e91028433",
+    "wasm_module": "web/public/observe.wasm",
+    "wasm_module_bytes": 239120,
+    "wasm_module_sha256": "d8444c8a86e569401502b4d7b07487e91e1fde3e1f32c61e9c3afafc952fb3d1",
+    "wasm_host_imports": 0
+  },
+  "mathematical_domain": {
+    "columns_n": 64,
+    "column_modulus_q": 70,
+    "catalog_size_per_column": 50050,
+    "canonical_credential_prior_bits": 999.1093,
+    "witness_response_domain_bits": 392.2741,
+    "blind_forgery_probability": "8.20e-119",
+    "chi_square_df": 69,
+    "chi_square_threshold": 160.0,
+    "pearson_sigma": 8.0,
+    "pearson_threshold_100k": 0.02529822
+  },
+  "native_single_thread": {
+    "scales": [
+      {
+        "count": 1000,
+        "elapsed_seconds": {
+          "trials": 5,
+          "mean": 0.026375,
+          "median": 0.026423,
+          "stdev": 0.000112,
+          "min": 0.026236,
+          "max": 0.026481,
+          "ci95_halfwidth": 0.000139,
+          "samples": [
+            0.02646,
+            0.026481,
+            0.026274,
+            0.026423,
+            0.026236
+          ]
+        },
+        "us_per_proof": {
+          "trials": 5,
+          "mean": 26.374775,
+          "median": 26.422667,
+          "stdev": 0.112161,
+          "min": 26.236125,
+          "max": 26.480833,
+          "ci95_halfwidth": 0.139264,
+          "samples": [
+            26.4605,
+            26.480833,
+            26.27375,
+            26.422667,
+            26.236125
+          ]
+        },
+        "proofs_per_second": {
+          "trials": 5,
+          "mean": 37915.564691,
+          "median": 37846.293155,
+          "stdev": 161.454754,
+          "min": 37763.162496,
+          "max": 38115.384832,
+          "ci95_halfwidth": 200.469299,
+          "samples": [
+            37792.180843,
+            37763.162496,
+            38060.802129,
+            37846.293155,
+            38115.384832
+          ]
+        }
+      },
+      {
+        "count": 10000,
+        "elapsed_seconds": {
+          "trials": 5,
+          "mean": 0.231333,
+          "median": 0.231508,
+          "stdev": 0.000382,
+          "min": 0.230772,
+          "max": 0.231645,
+          "ci95_halfwidth": 0.000475,
+          "samples": [
+            0.230772,
+            0.231105,
+            0.231508,
+            0.231635,
+            0.231645
+          ]
+        },
+        "us_per_proof": {
+          "trials": 5,
+          "mean": 23.133313,
+          "median": 23.150829,
+          "stdev": 0.038241,
+          "min": 23.07725,
+          "max": 23.164479,
+          "ci95_halfwidth": 0.047482,
+          "samples": [
+            23.07725,
+            23.110533,
+            23.150829,
+            23.163471,
+            23.164479
+          ]
+        },
+        "proofs_per_second": {
+          "trials": 5,
+          "mean": 43227.799192,
+          "median": 43194.997099,
+          "stdev": 71.525445,
+          "min": 43169.543822,
+          "max": 43332.719456,
+          "ci95_halfwidth": 88.809127,
+          "samples": [
+            43332.719456,
+            43270.312411,
+            43194.997099,
+            43171.423169,
+            43169.543822
+          ]
+        }
+      },
+      {
+        "count": 50000,
+        "elapsed_seconds": {
+          "trials": 5,
+          "mean": 1.143438,
+          "median": 1.138919,
+          "stdev": 0.008438,
+          "min": 1.137895,
+          "max": 1.157726,
+          "ci95_halfwidth": 0.010477,
+          "samples": [
+            1.137895,
+            1.138919,
+            1.138119,
+            1.157726,
+            1.144532
+          ]
+        },
+        "us_per_proof": {
+          "trials": 5,
+          "mean": 22.868763,
+          "median": 22.778383,
+          "stdev": 0.168753,
+          "min": 22.757895,
+          "max": 23.154515,
+          "ci95_halfwidth": 0.209531,
+          "samples": [
+            22.757895,
+            22.778383,
+            22.76238,
+            23.154515,
+            22.890641
+          ]
+        },
+        "proofs_per_second": {
+          "trials": 5,
+          "mean": 43729.660375,
+          "median": 43901.271881,
+          "stdev": 320.233572,
+          "min": 43188.121194,
+          "max": 43940.795052,
+          "ci95_halfwidth": 397.616038,
+          "samples": [
+            43940.795052,
+            43901.271881,
+            43932.137151,
+            43188.121194,
+            43685.976597
+          ]
+        }
+      },
+      {
+        "count": 100000,
+        "elapsed_seconds": {
+          "trials": 5,
+          "mean": 2.272733,
+          "median": 2.270174,
+          "stdev": 0.006181,
+          "min": 2.266559,
+          "max": 2.281491,
+          "ci95_halfwidth": 0.007675,
+          "samples": [
+            2.270174,
+            2.268755,
+            2.266559,
+            2.281491,
+            2.276686
+          ]
+        },
+        "us_per_proof": {
+          "trials": 5,
+          "mean": 22.72733,
+          "median": 22.701741,
+          "stdev": 0.061811,
+          "min": 22.665589,
+          "max": 22.814911,
+          "ci95_halfwidth": 0.076747,
+          "samples": [
+            22.701741,
+            22.68755,
+            22.665589,
+            22.814911,
+            22.76686
+          ]
+        },
+        "proofs_per_second": {
+          "trials": 5,
+          "mean": 44000.149009,
+          "median": 44049.485345,
+          "stdev": 119.522107,
+          "min": 43830.984371,
+          "max": 44119.74518,
+          "ci95_halfwidth": 148.403887,
+          "samples": [
+            44049.485345,
+            44077.037846,
+            44119.74518,
+            43830.984371,
+            43923.492304
+          ]
+        }
+      },
+      {
+        "count": 200000,
+        "elapsed_seconds": {
+          "trials": 5,
+          "mean": 4.514068,
+          "median": 4.519102,
+          "stdev": 0.011265,
+          "min": 4.501476,
+          "max": 4.526274,
+          "ci95_halfwidth": 0.013987,
+          "samples": [
+            4.526274,
+            4.501476,
+            4.519102,
+            4.520797,
+            4.502691
+          ]
+        },
+        "us_per_proof": {
+          "trials": 5,
+          "mean": 22.570339,
+          "median": 22.595509,
+          "stdev": 0.056324,
+          "min": 22.507378,
+          "max": 22.631368,
+          "ci95_halfwidth": 0.069935,
+          "samples": [
+            22.631368,
+            22.507378,
+            22.595509,
+            22.603983,
+            22.513457
+          ]
+        },
+        "proofs_per_second": {
+          "trials": 5,
+          "mean": 44306.156898,
+          "median": 44256.581805,
+          "stdev": 110.624935,
+          "min": 44186.457716,
+          "max": 44429.874743,
+          "ci95_halfwidth": 137.356767,
+          "samples": [
+            44186.457716,
+            44429.874743,
+            44256.581805,
+            44239.990968,
+            44417.879256
+          ]
+        }
+      }
+    ],
+    "linear_fit": {
+      "slope_sec_per_proof": 2.2550900319556235e-05,
+      "slope_us_per_proof": 22.5509,
+      "intercept_ms": 9.4144,
+      "r_squared": 0.999986
+    }
+  },
+  "native_multicore": [
+    {
+      "workers": 1,
+      "proofs_per_worker": 50000,
+      "total_proofs": 50000,
+      "wall_seconds": {
+        "trials": 5,
+        "mean": 1.137897,
+        "median": 1.134564,
+        "stdev": 0.007617,
+        "min": 1.132629,
+        "max": 1.151199,
+        "ci95_halfwidth": 0.009458,
+        "samples": [
+          1.132629,
+          1.137161,
+          1.134564,
+          1.151199,
+          1.13393
+        ]
+      },
+      "aggregate_proofs_per_second": {
+        "trials": 5,
+        "mean": 43942.287018,
+        "median": 44069.798897,
+        "stdev": 291.823596,
+        "min": 43432.980401,
+        "max": 44145.065715,
+        "ci95_halfwidth": 362.340966,
+        "samples": [
+          44145.065715,
+          43969.149351,
+          44069.798897,
+          43432.980401,
+          44094.440724
+        ]
+      },
+      "effective_us_per_proof": 22.7571,
+      "speedup_vs_1_worker": 1.0,
+      "projected_100m_seconds": 2275.71
+    },
+    {
+      "workers": 2,
+      "proofs_per_worker": 50000,
+      "total_proofs": 100000,
+      "wall_seconds": {
+        "trials": 5,
+        "mean": 1.154962,
+        "median": 1.153791,
+        "stdev": 0.003323,
+        "min": 1.15252,
+        "max": 1.160743,
+        "ci95_halfwidth": 0.004126,
+        "samples": [
+          1.160743,
+          1.154604,
+          1.15252,
+          1.153152,
+          1.153791
+        ]
+      },
+      "aggregate_proofs_per_second": {
+        "trials": 5,
+        "mean": 86583.500986,
+        "median": 86670.806452,
+        "stdev": 248.264798,
+        "min": 86151.684017,
+        "max": 86766.365105,
+        "ci95_halfwidth": 308.256453,
+        "samples": [
+          86151.684017,
+          86609.784438,
+          86766.365105,
+          86718.864919,
+          86670.806452
+        ]
+      },
+      "effective_us_per_proof": 11.5495,
+      "speedup_vs_1_worker": 1.97,
+      "projected_100m_seconds": 1154.95
+    },
+    {
+      "workers": 4,
+      "proofs_per_worker": 50000,
+      "total_proofs": 200000,
+      "wall_seconds": {
+        "trials": 5,
+        "mean": 1.169983,
+        "median": 1.169033,
+        "stdev": 0.00278,
+        "min": 1.167104,
+        "max": 1.174507,
+        "ci95_halfwidth": 0.003452,
+        "samples": [
+          1.170351,
+          1.167104,
+          1.168922,
+          1.169033,
+          1.174507
+        ]
+      },
+      "aggregate_proofs_per_second": {
+        "trials": 5,
+        "mean": 170943.369411,
+        "median": 171081.556832,
+        "stdev": 405.448839,
+        "min": 170284.255059,
+        "max": 171364.32826,
+        "ci95_halfwidth": 503.423048,
+        "samples": [
+          170888.891999,
+          171364.32826,
+          171097.814904,
+          171081.556832,
+          170284.255059
+        ]
+      },
+      "effective_us_per_proof": 5.8499,
+      "speedup_vs_1_worker": 3.89,
+      "projected_100m_seconds": 584.99
+    },
+    {
+      "workers": 8,
+      "proofs_per_worker": 50000,
+      "total_proofs": 400000,
+      "wall_seconds": {
+        "trials": 5,
+        "mean": 1.206882,
+        "median": 1.204884,
+        "stdev": 0.009521,
+        "min": 1.199197,
+        "max": 1.223378,
+        "ci95_halfwidth": 0.011821,
+        "samples": [
+          1.199197,
+          1.204921,
+          1.204884,
+          1.223378,
+          1.202027
+        ]
+      },
+      "aggregate_proofs_per_second": {
+        "trials": 5,
+        "mean": 331449.032933,
+        "median": 331982.142774,
+        "stdev": 2591.645805,
+        "min": 326963.527438,
+        "max": 333556.445622,
+        "ci95_halfwidth": 3217.901014,
+        "samples": [
+          333556.445622,
+          331971.914018,
+          331982.142774,
+          326963.527438,
+          332771.134815
+        ]
+      },
+      "effective_us_per_proof": 3.0171,
+      "speedup_vs_1_worker": 7.543,
+      "projected_100m_seconds": 301.71
+    },
+    {
+      "workers": 14,
+      "proofs_per_worker": 50000,
+      "total_proofs": 700000,
+      "wall_seconds": {
+        "trials": 5,
+        "mean": 1.530627,
+        "median": 1.515934,
+        "stdev": 0.042693,
+        "min": 1.497727,
+        "max": 1.603844,
+        "ci95_halfwidth": 0.05301,
+        "samples": [
+          1.603844,
+          1.505494,
+          1.497727,
+          1.530134,
+          1.515934
+        ]
+      },
+      "aggregate_proofs_per_second": {
+        "trials": 5,
+        "mean": 457605.532317,
+        "median": 461761.553454,
+        "stdev": 12393.185121,
+        "min": 436451.470904,
+        "max": 467374.895413,
+        "ci95_halfwidth": 15387.921796,
+        "samples": [
+          436451.470904,
+          464963.530986,
+          467374.895413,
+          457476.210826,
+          461761.553454
+        ]
+      },
+      "effective_us_per_proof": 2.1853,
+      "speedup_vs_1_worker": 10.414,
+      "projected_100m_seconds": 218.53
+    }
+  ],
+  "wasm_single_thread": {
+    "scales": [
+      {
+        "count": 1000,
+        "ndjson_bytes": 521912,
+        "elapsed_seconds": {
+          "trials": 5,
+          "mean": 0.030815,
+          "median": 0.030701,
+          "stdev": 0.000257,
+          "min": 0.030633,
+          "max": 0.031257,
+          "ci95_halfwidth": 0.000319,
+          "samples": [
+            0.031257,
+            0.030701,
+            0.030633,
+            0.03082,
+            0.030666
+          ]
+        },
+        "us_per_proof": {
+          "trials": 5,
+          "mean": 30.815258,
+          "median": 30.700541,
+          "stdev": 0.25682,
+          "min": 30.632833,
+          "max": 31.256958,
+          "ci95_halfwidth": 0.318878,
+          "samples": [
+            31.256958,
+            30.700541,
+            30.632833,
+            30.819916,
+            30.666041
+          ]
+        },
+        "proofs_per_second": {
+          "trials": 5,
+          "mean": 32453.243372,
+          "median": 32572.715901,
+          "stdev": 267.996656,
+          "min": 31992.876594,
+          "max": 32644.71164,
+          "ci95_halfwidth": 332.756393,
+          "samples": [
+            31992.876594,
+            32572.715901,
+            32644.71164,
+            32446.551769,
+            32609.360954
+          ]
+        }
+      },
+      {
+        "count": 10000,
+        "ndjson_bytes": 5217284,
+        "elapsed_seconds": {
+          "trials": 5,
+          "mean": 0.307024,
+          "median": 0.307269,
+          "stdev": 0.000681,
+          "min": 0.306164,
+          "max": 0.307865,
+          "ci95_halfwidth": 0.000846,
+          "samples": [
+            0.307269,
+            0.307865,
+            0.306164,
+            0.307316,
+            0.306508
+          ]
+        },
+        "us_per_proof": {
+          "trials": 5,
+          "mean": 30.702439,
+          "median": 30.726883,
+          "stdev": 0.068132,
+          "min": 30.616417,
+          "max": 30.786454,
+          "ci95_halfwidth": 0.084596,
+          "samples": [
+            30.726883,
+            30.786454,
+            30.616417,
+            30.731596,
+            30.650846
+          ]
+        },
+        "proofs_per_second": {
+          "trials": 5,
+          "mean": 32570.830416,
+          "median": 32544.791054,
+          "stdev": 72.296361,
+          "min": 32481.818034,
+          "max": 32662.215497,
+          "ci95_halfwidth": 89.76633,
+          "samples": [
+            32544.791054,
+            32481.818034,
+            32662.215497,
+            32539.800512,
+            32625.526984
+          ]
+        }
+      },
+      {
+        "count": 50000,
+        "ndjson_bytes": 26085357,
+        "elapsed_seconds": {
+          "trials": 5,
+          "mean": 1.532297,
+          "median": 1.530585,
+          "stdev": 0.003541,
+          "min": 1.52964,
+          "max": 1.53836,
+          "ci95_halfwidth": 0.004397,
+          "samples": [
+            1.53836,
+            1.532446,
+            1.530585,
+            1.52964,
+            1.530454
+          ]
+        },
+        "us_per_proof": {
+          "trials": 5,
+          "mean": 30.64594,
+          "median": 30.6117,
+          "stdev": 0.070826,
+          "min": 30.5928,
+          "max": 30.767192,
+          "ci95_halfwidth": 0.087941,
+          "samples": [
+            30.767192,
+            30.648922,
+            30.6117,
+            30.5928,
+            30.609086
+          ]
+        },
+        "proofs_per_second": {
+          "trials": 5,
+          "mean": 32630.888869,
+          "median": 32667.248144,
+          "stdev": 75.224982,
+          "min": 32502.153952,
+          "max": 32687.429722,
+          "ci95_halfwidth": 93.402635,
+          "samples": [
+            32502.153952,
+            32627.574428,
+            32667.248144,
+            32687.429722,
+            32670.038102
+          ]
+        }
+      },
+      {
+        "count": 100000,
+        "ndjson_bytes": 52170508,
+        "elapsed_seconds": {
+          "trials": 5,
+          "mean": 3.067854,
+          "median": 3.06517,
+          "stdev": 0.006342,
+          "min": 3.064242,
+          "max": 3.079162,
+          "ci95_halfwidth": 0.007875,
+          "samples": [
+            3.079162,
+            3.065655,
+            3.064242,
+            3.06517,
+            3.065039
+          ]
+        },
+        "us_per_proof": {
+          "trials": 5,
+          "mean": 30.678536,
+          "median": 30.651697,
+          "stdev": 0.06342,
+          "min": 30.642423,
+          "max": 30.791622,
+          "ci95_halfwidth": 0.078745,
+          "samples": [
+            30.791622,
+            30.656548,
+            30.642423,
+            30.651697,
+            30.650391
+          ]
+        },
+        "proofs_per_second": {
+          "trials": 5,
+          "mean": 32596.190426,
+          "median": 32624.620992,
+          "stdev": 67.20126,
+          "min": 32476.366377,
+          "max": 32634.495527,
+          "ci95_halfwidth": 83.44003,
+          "samples": [
+            32476.366377,
+            32619.458304,
+            32634.495527,
+            32624.620992,
+            32626.010932
+          ]
+        }
+      }
+    ],
+    "linear_fit": {
+      "slope_sec_per_proof": 3.067388922926112e-05,
+      "slope_us_per_proof": 30.6739,
+      "intercept_ms": -0.1265,
+      "r_squared": 1.0
+    }
+  },
+  "crypto_baselines_single_thread": [
+    {
+      "primitive": "SHA-256 (64B input)",
+      "iterations_per_trial": 100000,
+      "us_per_op": {
+        "trials": 5,
+        "mean": 0.422813,
+        "median": 0.417246,
+        "stdev": 0.014909,
+        "min": 0.411762,
+        "max": 0.448871,
+        "ci95_halfwidth": 0.018512,
+        "samples": [
+          0.448871,
+          0.411762,
+          0.420582,
+          0.415603,
+          0.417246
+        ]
+      },
+      "ops_per_second": {
+        "trials": 5,
+        "mean": 2367374.095718,
+        "median": 2396668.64975,
+        "stdev": 80143.169053,
+        "min": 2227812.397611,
+        "max": 2428589.393194,
+        "ci95_halfwidth": 99509.271095,
+        "samples": [
+          2227812.397611,
+          2428589.393194,
+          2377657.174552,
+          2406142.863481,
+          2396668.64975
+        ]
+      },
+      "projected_100m_single_thread_seconds": 42.24
+    },
+    {
+      "primitive": "SHA3-256 (64B input)",
+      "iterations_per_trial": 100000,
+      "us_per_op": {
+        "trials": 5,
+        "mean": 0.535829,
+        "median": 0.532954,
+        "stdev": 0.008992,
+        "min": 0.526481,
+        "max": 0.545828,
+        "ci95_halfwidth": 0.011165,
+        "samples": [
+          0.545828,
+          0.544857,
+          0.529025,
+          0.526481,
+          0.532954
+        ]
+      },
+      "ops_per_second": {
+        "trials": 5,
+        "mean": 1866685.633486,
+        "median": 1876333.944436,
+        "stdev": 31223.949981,
+        "min": 1832077.862283,
+        "max": 1899402.875221,
+        "ci95_halfwidth": 38769.024735,
+        "samples": [
+          1832077.862283,
+          1835343.64947,
+          1890269.836019,
+          1899402.875221,
+          1876333.944436
+        ]
+      },
+      "projected_100m_single_thread_seconds": 53.57
+    },
+    {
+      "primitive": "Ed25519 sign (64B)",
+      "iterations_per_trial": 10000,
+      "us_per_op": {
+        "trials": 5,
+        "mean": 15.773383,
+        "median": 15.770842,
+        "stdev": 0.137166,
+        "min": 15.583167,
+        "max": 15.970996,
+        "ci95_halfwidth": 0.170312,
+        "samples": [
+          15.770842,
+          15.772842,
+          15.583167,
+          15.970996,
+          15.769071
+        ]
+      },
+      "ops_per_second": {
+        "trials": 5,
+        "mean": 63401.772611,
+        "median": 63408.156586,
+        "stdev": 551.033243,
+        "min": 62613.503411,
+        "max": 64171.809187,
+        "ci95_halfwidth": 684.187024,
+        "samples": [
+          63408.156586,
+          63400.116417,
+          64171.809187,
+          62613.503411,
+          63415.277456
+        ]
+      },
+      "projected_100m_single_thread_seconds": 1577.24
+    },
+    {
+      "primitive": "Ed25519 verify (64B)",
+      "iterations_per_trial": 10000,
+      "us_per_op": {
+        "trials": 5,
+        "mean": 37.420423,
+        "median": 37.433821,
+        "stdev": 0.260034,
+        "min": 37.097196,
+        "max": 37.795838,
+        "ci95_halfwidth": 0.32287,
+        "samples": [
+          37.433821,
+          37.097196,
+          37.494237,
+          37.795838,
+          37.281025
+        ]
+      },
+      "ops_per_second": {
+        "trials": 5,
+        "mean": 26724.40558,
+        "median": 26713.81063,
+        "stdev": 185.410853,
+        "min": 26457.939978,
+        "max": 26956.215381,
+        "ci95_halfwidth": 230.214242,
+        "samples": [
+          26713.81063,
+          26956.215381,
+          26670.765074,
+          26457.939978,
+          26823.296838
+        ]
+      },
+      "projected_100m_single_thread_seconds": 3741.9
+    },
+    {
+      "primitive": "ECDSA P-256 sign (64B)",
+      "iterations_per_trial": 10000,
+      "us_per_op": {
+        "trials": 5,
+        "mean": 13.626498,
+        "median": 13.604429,
+        "stdev": 0.062572,
+        "min": 13.570012,
+        "max": 13.71135,
+        "ci95_halfwidth": 0.077692,
+        "samples": [
+          13.672154,
+          13.570012,
+          13.604429,
+          13.71135,
+          13.574546
+        ]
+      },
+      "ops_per_second": {
+        "trials": 5,
+        "mean": 73387.660796,
+        "median": 73505.472762,
+        "stdev": 336.403128,
+        "min": 72932.278733,
+        "max": 73691.899694,
+        "ci95_halfwidth": 417.692867,
+        "samples": [
+          73141.363488,
+          73691.899694,
+          73505.472762,
+          72932.278733,
+          73667.289305
+        ]
+      },
+      "projected_100m_single_thread_seconds": 1362.63
+    },
+    {
+      "primitive": "ECDSA P-256 verify (64B)",
+      "iterations_per_trial": 10000,
+      "us_per_op": {
+        "trials": 5,
+        "mean": 35.607312,
+        "median": 35.480537,
+        "stdev": 0.411031,
+        "min": 35.330363,
+        "max": 36.333129,
+        "ci95_halfwidth": 0.510354,
+        "samples": [
+          35.480537,
+          35.330363,
+          35.492796,
+          36.333129,
+          35.399733
+        ]
+      },
+      "ops_per_second": {
+        "trials": 5,
+        "mean": 28087.071016,
+        "median": 28184.46592,
+        "stdev": 319.599206,
+        "min": 27523.090414,
+        "max": 28304.266621,
+        "ci95_halfwidth": 396.828381,
+        "samples": [
+          28184.46592,
+          28304.266621,
+          28174.73173,
+          27523.090414,
+          28248.800394
+        ]
+      },
+      "projected_100m_single_thread_seconds": 3560.36
+    },
+    {
+      "primitive": "RSA-2048 sign (64B)",
+      "iterations_per_trial": 500,
+      "us_per_op": {
+        "trials": 5,
+        "mean": 321.645283,
+        "median": 321.65925,
+        "stdev": 0.518912,
+        "min": 320.977416,
+        "max": 322.407584,
+        "ci95_halfwidth": 0.644303,
+        "samples": [
+          322.407584,
+          321.65925,
+          320.977416,
+          321.739166,
+          321.443
+        ]
+      },
+      "ops_per_second": {
+        "trials": 5,
+        "mean": 3109.021439,
+        "median": 3108.879972,
+        "stdev": 5.013823,
+        "min": 3101.66401,
+        "max": 3115.483988,
+        "ci95_halfwidth": 6.225383,
+        "samples": [
+          3101.66401,
+          3108.879972,
+          3115.483988,
+          3108.107765,
+          3110.971463
+        ]
+      },
+      "projected_100m_single_thread_seconds": 32164.46
+    },
+    {
+      "primitive": "RSA-2048 verify (64B)",
+      "iterations_per_trial": 5000,
+      "us_per_op": {
+        "trials": 5,
+        "mean": 10.996055,
+        "median": 11.006483,
+        "stdev": 0.040585,
+        "min": 10.937675,
+        "max": 11.037167,
+        "ci95_halfwidth": 0.050392,
+        "samples": [
+          11.006483,
+          11.037167,
+          10.937675,
+          11.025533,
+          10.973417
+        ]
+      },
+      "ops_per_second": {
+        "trials": 5,
+        "mean": 90942.698917,
+        "median": 90855.542304,
+        "stdev": 336.192369,
+        "min": 90602.961622,
+        "max": 91427.108595,
+        "ci95_halfwidth": 417.43118,
+        "samples": [
+          90855.542304,
+          90602.961622,
+          91427.108595,
+          90698.561408,
+          91129.320653
+        ]
+      },
+      "projected_100m_single_thread_seconds": 1099.59
+    }
+  ],
+  "verification": {
+    "self_test_exit": 0,
+    "self_test_logs": {
+      "etp-verify.log.txt": "[PASS] etp-verify issued artifact verifies\n[PASS] etp-verify wrong pool hash rejected",
+      "horner-rotation.log.txt": "disk_len 256\n[PASS] horner-rotation same disk point at tau and tau+1 produced different offsets",
+      "wrong-tau.log.txt": "[PASS] wrong-tau offsets from tau+1 do not validate at tau"
+    },
+    "deterministic_seed_reproducible": true,
+    "fresh_100k_grade_pass": true,
+    "fresh_100k_stats": {
+      "lines": 100000,
+      "schema_ok": true,
+      "nonce_bound": true,
+      "validation_ones": 100000,
+      "max_position_chi_square": 99.4596,
+      "mean_position_chi_square": 69.866728,
+      "position_chi_square_threshold": 160.0,
+      "max_lag1_abs_r": 0.01029488,
+      "max_pair_abs_r": 0.0074963,
+      "pearson_threshold": 0.02529822,
+      "inside_null": true,
+      "extractor_whole_word_hits": 0
+    },
+    "archived_100k_stats_sha256": "340deae479a6edefb88d7f813e3cbc263a35d0d9285f73567d35e015bce44e13",
+    "archived_100k_inside_null": true
+  }
+}

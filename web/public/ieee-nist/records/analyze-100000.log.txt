@@ -1,0 +1,26 @@
+command: python3 analyze.py logs/proof-100000.ndjson
+lines 100000
+n 64
+column_moduli 70,70,70,70,70,70,70,70,70,70,70,70,70,70,70,70,70,70,70,70,70,70,70,70,70,70,70,70,70,70,70,70,70,70,70,70,70,70,70,70,70,70,70,70,70,70,70,70,70,70,70,70,70,70,70,70,70,70,70,70,70,70,70,70
+schema_ok 1
+nonce_bound 1
+validation_ones 100000
+max_position_chi_square 101.8242000000
+mean_position_chi_square 69.0092718750
+position_chi_square_threshold 160.0000000000
+max_lag1_abs_r 0.0073640678
+max_pair_abs_r 0.0091077314
+pearson_threshold 0.0252982213
+gate_applied 1
+inside_null 1
+analyze_exit 0
+command: python3 grade.py logs/proof-100000.ndjson logs/proof-100000.stats.json
+GRADE PASS
+lines 100000
+max_position_chi_square 101.8242000000
+max_lag1_abs_r 0.0073640678
+max_pair_abs_r 0.0091077314
+extractor_whole_word_hits 0
+extractor_mean_position_match 0.0142946875
+null_match_rate 0.0142857143
+grade_exit 0

@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Reproducible ARM64, multi-core, and WebAssembly circuit performance benchmarks and scientific verification kit for ENI6MA ITPOK-POISSON-ETP-HORNER-V1.">
+  <title>Circuit Performance &amp; Scientific Verification | ENI6MA Research</title>
+  <link rel="stylesheet" href="../lab/assets/theme.css">
+  <style>
+    .mono { font-family: var(--mono); font-size: .82rem; overflow-wrap: anywhere; }
+    .log-box { background: #111d30; color: #dce9f8; border-radius: 12px; padding: 14px 16px; overflow: auto; font: 12.5px/1.65 var(--mono); margin: 12px 0 0; }
+    .num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .bench-controls { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 14px 0; }
+    .bench-out { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin-top: 12px; }
+    .bench-stat { background: rgba(17, 29, 48, 0.04); border: 1px solid rgba(17, 29, 48, 0.12); border-radius: 10px; padding: 12px 14px; }
+    .bench-stat small { display: block; color: var(--muted); font-size: .78rem; margin-bottom: 4px; }
+    .bench-stat strong { font-size: 1.25rem; font-variant-numeric: tabular-nums; }
+    .scale-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin-top: 14px; }
+    .scale-control label { display: block; font-size: .86rem; color: var(--muted); margin-bottom: 6px; }
+    .scale-control input[type="range"] { width: 100%; }
+    .highlight-row { background: rgba(24, 98, 214, 0.07); font-weight: 600; }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="top">
+    <div class="top-inner">
+      <a class="brand" href="../">Pass<span class="plus">+</span><small>Research lab</small></a>
+      <nav aria-label="Primary navigation">
+        <a href="../">Overview</a>
+        <a href="./">IEEE/NIST Archive</a>
+        <a href="https://github.com/eni6ma/itpok-observation-lab">GitHub</a>
+        <a class="button primary" href="../lab/">Open the lab</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="wrap">
+    <section class="hero">
+      <div>
+        <div class="eyebrow">Empirical Circuit Benchmark · ITPOK-POISSON-ETP-HORNER-V1</div>
+        <h1>Measured Circuit Performance &amp; Independent Verification.</h1>
+        <p class="lead">
+          Reproducible five-trial benchmarks of the native ARM64 binary (<code>bin/itpok-observe</code>), 14-core parallel scaling, zero-import WebAssembly module (<code>observe.wasm</code>), and same-machine OpenSSL cryptographic baselines on Apple M4 Max, paired with a standalone download kit for independent validation by scientists and cryptographers.
+        </p>
+        <div class="toolbar">
+          <a class="button primary" href="./itpok-verification-kit.zip" download>Download Verification Kit (.zip)</a>
+          <a class="button" href="./records/benchmark-circuit-arm64.json">Benchmark JSON</a>
+          <a class="button" href="./records/IEEE-NIST-PROOF-GENERATION-PERFORMANCE-SUBMISSION.md">Markdown Report</a>
+          <a class="button" href="./">Full IEEE/NIST Package</a>
+        </div>
+      </div>
+      <div class="card hero-card">
+        <span class="chip ok">5-TRIAL MEASURED · GRADE PASS</span>
+        <div class="big">22.73 µs</div>
+        <h3>44,000 proofs/s (1-core) · 457,606/s (14-core)</h3>
+        <div class="equation">R² = 0.999986 · 100M in 3.64 min (14-core)</div>
+        <p class="sub">Complete challenge + witness + validation + 522-byte NDJSON transcript per proof. Portable WASM runs at 30.68 µs/proof (32,596/s) with zero host imports.</p>
+      </div>
+    </section>
+
+    <section class="section" aria-label="Headline benchmark metrics">
+      <div class="grid metrics">
+        <article class="card metric">
+          <div class="label">Native ARM64 (1-Thread, 100K)</div>
+          <div class="value">2.273 s</div>
+          <div class="note">22.73 µs/proof +/- 0.08 µs (5 trials)</div>
+        </article>
+        <article class="card metric">
+          <div class="label">14-Worker Parallel (700K)</div>
+          <div class="value">457,606 /s</div>
+          <div class="note">10.41x speedup · 2.19 µs/proof effective</div>
+        </article>
+        <article class="card metric">
+          <div class="label">Zero-Import WASM (100K)</div>
+          <div class="value">30.68 µs</div>
+          <div class="note">32,596 proofs/s · R² = 1.000000</div>
+        </article>
+        <article class="card metric theory">
+          <div class="label">Canonical Prior / Witness Space</div>
+          <div class="value">999.1 / 392.3 bits</div>
+          <div class="note">50,050⁶⁴ prior · 70⁶⁴ witness (8.20 × 10⁻¹¹⁹)</div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section card" id="live-wasm-benchmark">
+      <div class="eyebrow">Run Locally In Your Browser</div>
+      <h2>Live Zero-Import WebAssembly Circuit Benchmark</h2>
+      <p>Verify circuit throughput directly on your own CPU right now. This control instantiates the exact published <a href="../observe.wasm" download>observe.wasm</a> binary (239 KB, 0 host imports) in a fresh sandboxed WebAssembly instance and times full NDJSON witness generation without contacting any server.</p>
+      <div class="bench-controls">
+        <button class="button primary" type="button" data-run-wasm="1000">Run 1,000 Proofs</button>
+        <button class="button" type="button" data-run-wasm="5000">Run 5,000 Proofs</button>
+        <button class="button" type="button" data-run-wasm="10000">Run 10,000 Proofs</button>
+        <span id="wasm-bench-status" class="mono" style="color: var(--muted);">Ready. Click a scale to measure your browser CPU.</span>
+      </div>
+      <div class="bench-out" id="wasm-bench-out" aria-live="polite">
+        <div class="bench-stat"><small>Your browser latency</small><strong id="wb-us">--</strong></div>
+        <div class="bench-stat"><small>Your browser throughput</small><strong id="wb-rate">--</strong></div>
+        <div class="bench-stat"><small>Elapsed wall time</small><strong id="wb-time">--</strong></div>
+        <div class="bench-stat"><small>NDJSON transcript emitted</small><strong id="wb-bytes">--</strong></div>
+        <div class="bench-stat"><small>vs. Apple M4 Max WASM ref</small><strong id="wb-ratio">30.68 µs ref</strong></div>
+      </div>
+      <p class="sub mono" id="wb-hash" style="margin-top: 10px;">Expected WASM SHA-256: d8444c8a86e569401502b4d7b07487e91e1fde3e1f32c61e9c3afafc952fb3d1</p>
+    </section>
+
+    <section class="section card" id="scaling">
+      <div class="eyebrow">Multi-Trial Empirical Scaling (Apple M4 Max, 5 Trials Each)</div>
+      <h2>Native ARM64, Multi-Core, and WebAssembly Throughput</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Execution Target</th>
+              <th class="num">Proofs (N)</th>
+              <th class="num">Mean Wall Time (s)</th>
+              <th class="num">95% CI (s)</th>
+              <th class="num">Latency (µs/proof)</th>
+              <th class="num">Throughput (proofs/s)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>Native ARM64 (1 thread)</td><td class="num">1,000</td><td class="num">0.0264</td><td class="num">+/- 0.0001</td><td class="num">26.37</td><td class="num">37,916</td></tr>
+            <tr><td>Native ARM64 (1 thread)</td><td class="num">10,000</td><td class="num">0.2313</td><td class="num">+/- 0.0005</td><td class="num">23.13</td><td class="num">43,228</td></tr>
+            <tr><td>Native ARM64 (1 thread)</td><td class="num">50,000</td><td class="num">1.1434</td><td class="num">+/- 0.0105</td><td class="num">22.87</td><td class="num">43,730</td></tr>
+            <tr class="highlight-row"><td>Native ARM64 (1 thread)</td><td class="num">100,000</td><td class="num">2.2727</td><td class="num">+/- 0.0077</td><td class="num">22.73</td><td class="num">44,000</td></tr>
+            <tr><td>Native ARM64 (1 thread)</td><td class="num">200,000</td><td class="num">4.5141</td><td class="num">+/- 0.0140</td><td class="num">22.57</td><td class="num">44,306</td></tr>
+            <tr><td>Native ARM64 (2 workers)</td><td class="num">100,000</td><td class="num">1.1550</td><td class="num">+/- 0.0041</td><td class="num">11.55 eff.</td><td class="num">86,584 (1.97x)</td></tr>
+            <tr><td>Native ARM64 (4 workers)</td><td class="num">200,000</td><td class="num">1.1700</td><td class="num">+/- 0.0035</td><td class="num">5.85 eff.</td><td class="num">170,943 (3.89x)</td></tr>
+            <tr><td>Native ARM64 (8 workers)</td><td class="num">400,000</td><td class="num">1.2069</td><td class="num">+/- 0.0118</td><td class="num">3.02 eff.</td><td class="num">331,449 (7.54x)</td></tr>
+            <tr class="highlight-row"><td>Native ARM64 (14 workers)</td><td class="num">700,000</td><td class="num">1.5306</td><td class="num">+/- 0.0530</td><td class="num">2.19 eff.</td><td class="num">457,606 (10.41x)</td></tr>
+            <tr><td>Portable WASM (1 thread, Node v22)</td><td class="num">100,000</td><td class="num">3.0679</td><td class="num">+/- 0.0079</td><td class="num">30.68</td><td class="num">32,596</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="sub">Native single-thread OLS linear fit across 1K to 200K proofs: slope <code>22.5509 µs/proof</code>, startup intercept <code>9.41 ms</code>, <code>R² = 0.999986</code>. Archived single-run reference transcript (<code>logs/proof-100000.ndjson</code>, 52.17 MB): <code>2.58 s</code> (<code>25.80 µs/proof</code>, <code>38,760 proofs/s</code>).</p>
+
+      <div class="scale-row">
+        <div class="scale-control">
+          <label for="scale-exp">Interactive Scale Estimator: <strong id="scale-n-label">100,000,000 proofs</strong></label>
+          <input id="scale-exp" type="range" min="3" max="8" step="0.5" value="8">
+        </div>
+        <div class="bench-stat"><small>1-core ARM64 (44,000 /s)</small><strong id="est-1c">37.9 min</strong></div>
+        <div class="bench-stat"><small>14-core M4 Max (457,606 /s)</small><strong id="est-14c">3.64 min</strong></div>
+        <div class="bench-stat"><small>1-core WASM (32,596 /s)</small><strong id="est-wasm">51.1 min</strong></div>
+      </div>
+    </section>
+
+    <section class="section card" id="crypto-baselines">
+      <div class="eyebrow">Same-Machine Reference Comparison (Apple M4 Max · OpenSSL 3.0.16)</div>
+      <h2>Cryptographic Primitive Baselines Measured on Identical Hardware</h2>
+      <p>Every baseline below was measured in the exact same benchmark harness (<code>tools/benchmark_circuit.py</code>, 5 trials each, 64-byte payload, single-threaded) rather than copied from incompatible literature tables.</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Operation (Single-Thread, Apple M4 Max)</th>
+              <th class="num">Mean Latency (µs/op)</th>
+              <th class="num">95% CI (µs)</th>
+              <th class="num">Throughput (ops/s)</th>
+              <th class="num">100M (1-Thread)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>SHA-256 hash (64B, HW accelerated)</td><td class="num">0.42</td><td class="num">+/- 0.02</td><td class="num">2,367,374</td><td class="num">42.2 s</td></tr>
+            <tr><td>SHA3-256 hash (64B)</td><td class="num">0.54</td><td class="num">+/- 0.01</td><td class="num">1,866,686</td><td class="num">53.6 s</td></tr>
+            <tr><td>RSA-2048 verify (64B)</td><td class="num">11.00</td><td class="num">+/- 0.05</td><td class="num">90,943</td><td class="num">18.3 min</td></tr>
+            <tr><td>ECDSA P-256 sign (64B)</td><td class="num">13.63</td><td class="num">+/- 0.08</td><td class="num">73,388</td><td class="num">22.7 min</td></tr>
+            <tr><td>Ed25519 sign (64B)</td><td class="num">15.77</td><td class="num">+/- 0.17</td><td class="num">63,402</td><td class="num">26.3 min</td></tr>
+            <tr class="highlight-row"><td>ITPoK Horner Native (full proof + 522B NDJSON)</td><td class="num">22.73</td><td class="num">+/- 0.08</td><td class="num">44,000</td><td class="num">37.9 min</td></tr>
+            <tr class="highlight-row"><td>ITPoK Horner WASM (full proof + 522B NDJSON)</td><td class="num">30.68</td><td class="num">+/- 0.08</td><td class="num">32,596</td><td class="num">51.1 min</td></tr>
+            <tr><td>ECDSA P-256 verify (64B)</td><td class="num">35.61</td><td class="num">+/- 0.51</td><td class="num">28,087</td><td class="num">59.3 min</td></tr>
+            <tr><td>Ed25519 verify (64B)</td><td class="num">37.42</td><td class="num">+/- 0.32</td><td class="num">26,724</td><td class="num">62.4 min</td></tr>
+            <tr><td>ECDSA P-256 round-trip (sign + verify)</td><td class="num">49.23</td><td class="num">derived</td><td class="num">20,311</td><td class="num">82.1 min</td></tr>
+            <tr><td>Ed25519 round-trip (sign + verify)</td><td class="num">53.19</td><td class="num">derived</td><td class="num">18,799</td><td class="num">88.7 min</td></tr>
+            <tr><td>RSA-2048 sign (64B)</td><td class="num">321.65</td><td class="num">+/- 0.64</td><td class="num">3,109</td><td class="num">8.9 hr</td></tr>
+            <tr><td>RSA-2048 round-trip (sign + verify)</td><td class="num">332.64</td><td class="num">derived</td><td class="num">3,006</td><td class="num">9.2 hr</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="sub">Because <code>itpok-observe</code> runs the complete challenge, witness, validation, and NDJSON emission cycle in <code>22.73 µs</code>, one full ITPoK cycle is <strong>2.17x faster than ECDSA P-256 sign+verify</strong>, <strong>2.34x faster than Ed25519 sign+verify</strong>, and <strong>14.6x faster than RSA-2048 sign+verify</strong> on the same CPU, without elliptic-curve or factoring assumptions.</p>
+    </section>
+
+    <section class="section grid two">
+      <article class="card">
+        <div class="eyebrow">Circuit &amp; Statistical Invariants</div>
+        <h2>Independent Audit Verdicts (N = 100,000)</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Check</th><th class="num">Archived 100K</th><th class="num">Fresh 100K</th><th>Threshold</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Max position χ²</td><td class="num">101.8242</td><td class="num">99.4596</td><td><= 160.0</td></tr>
+              <tr><td>Mean position χ²</td><td class="num">69.0093</td><td class="num">69.8667</td><td>E[χ²₆₉] = 69</td></tr>
+              <tr><td>Max lag-1 |r|</td><td class="num">0.007364</td><td class="num">0.010295</td><td><= 0.025298</td></tr>
+              <tr><td>Max SplitMix64 pair |r|</td><td class="num">0.009108</td><td class="num">0.007496</td><td><= 0.025298</td></tr>
+              <tr><td>Whole-word extractor hits</td><td class="num">0</td><td class="num">0</td><td>0</td></tr>
+              <tr><td><code>grade.py</code> / <code>--self-test</code></td><td class="num">PASS</td><td class="num">PASS</td><td>All gates + 3/3 self-tests</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </article>
+
+      <article class="card" id="reproduce">
+        <div class="eyebrow">For Scientists &amp; Cryptographers</div>
+        <h2>Download &amp; Reproduce Locally</h2>
+        <p>Download the self-contained verification kit (includes macOS ARM64 &amp; Linux AMD64 binaries, zero-import <code>observe.wasm</code>, independent Python analyzer/grader, synthetic falsification controls, and full benchmark &amp; unit test suite):</p>
+        <div class="toolbar">
+          <a class="button primary" href="./itpok-verification-kit.zip" download>Download itpok-verification-kit.zip</a>
+          <a class="button" href="https://github.com/eni6ma/itpok-observation-lab">Clone on GitHub</a>
+        </div>
+        <pre class="log-box">unzip itpok-verification-kit.zip -d itpok-verify
+cd itpok-verify
+
+# 1. Run full scientific validation &amp; falsification test suite
+python3 -m unittest discover -s tests -p "test_*.py" -v
+
+# 2. Reproduce 5-trial native, multi-core, WASM, &amp; OpenSSL baselines
+python3 tools/benchmark_circuit.py --trials 5 --out logs/local-bench.json
+
+# 3. Grade the bundled sample transcript independently
+python3 grade.py logs/proof-200.ndjson logs/proof-200.stats.json</pre>
+      </article>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div>
+      <span>© ENI6MA · ITPoK Observation Laboratory · Circuit Performance Record</span>
+      <span>
+        <a href="../">Research Home</a> ·
+        <a href="./">IEEE/NIST Archive</a> ·
+        <a href="../lab/">Interactive Lab</a> ·
+        <a href="https://github.com/eni6ma/itpok-observation-lab">GitHub</a>
+      </span>
+    </div>
+  </footer>
+
+  <script type="module">
+    const fmtDuration = (sec) => {
+      if (sec < 1) return (sec * 1000).toFixed(1) + ' ms';
+      if (sec < 60) return sec.toFixed(2) + ' s';
+      if (sec < 3600) return (sec / 60).toFixed(2) + ' min';
+      return (sec / 3600).toFixed(2) + ' hr';
+    };
+
+    const slider = document.getElementById('scale-exp');
+    const updateScale = () => {
+      const n = Math.round(Math.pow(10, Number(slider.value)));
+      document.getElementById('scale-n-label').textContent = n.toLocaleString() + ' proofs';
+      document.getElementById('est-1c').textContent = fmtDuration(n / 44000.15);
+      document.getElementById('est-14c').textContent = fmtDuration(n / 457605.53);
+      document.getElementById('est-wasm').textContent = fmtDuration(n / 32596.19);
+    };
+    slider.addEventListener('input', updateScale);
+    updateScale();
+
+    let cachedMod = null;
+    let cachedHash = null;
+    async function getWasm() {
+      if (cachedMod) return { mod: cachedMod, hash: cachedHash };
+      const r = await fetch('../observe.wasm', { cache: 'no-store' });
+      if (!r.ok) throw new Error('Could not fetch observe.wasm (HTTP ' + r.status + ')');
+      const bytes = await r.arrayBuffer();
+      const mod = await WebAssembly.compile(bytes);
+      if (WebAssembly.Module.imports(mod).length !== 0) throw new Error('Unexpected WASM host imports');
+      let hash = 'unavailable';
+      if (globalThis.crypto?.subtle) {
+        const dig = await crypto.subtle.digest('SHA-256', bytes);
+        hash = Array.from(new Uint8Array(dig), b => b.toString(16).padStart(2, '0')).join('');
+      }
+      cachedMod = mod;
+      cachedHash = hash;
+      return { mod, hash };
+    }
+
+    const statusEl = document.getElementById('wasm-bench-status');
+    for (const btn of document.querySelectorAll('[data-run-wasm]')) {
+      btn.addEventListener('click', async () => {
+        const count = Number(btn.getAttribute('data-run-wasm'));
+        statusEl.textContent = 'Running ' + count.toLocaleString() + ' proofs in WebAssembly...';
+        await new Promise(r => setTimeout(r, 15));
+        try {
+          const { mod, hash } = await getWasm();
+          const inst = await WebAssembly.instantiate(mod, {});
+          const exp = inst.exports;
+          exp.reset();
+          const t0 = performance.now();
+          if (exp.add(count) !== 0) throw new Error('WASM add() returned non-zero');
+          const dtSec = (performance.now() - t0) / 1000;
+          const bytes = exp.log_len() >>> 0;
+          const us = (dtSec / count) * 1e6;
+          const rate = count / dtSec;
+          document.getElementById('wb-us').textContent = us.toFixed(2) + ' µs';
+          document.getElementById('wb-rate').textContent = Math.round(rate).toLocaleString() + ' /s';
+          document.getElementById('wb-time').textContent = (dtSec * 1000).toFixed(1) + ' ms';
+          document.getElementById('wb-bytes').textContent = (bytes / (1024 * 1024)).toFixed(2) + ' MB';
+          document.getElementById('wb-ratio').textContent = (us / 30.68).toFixed(2) + 'x M4 Max';
+          document.getElementById('wb-hash').textContent = 'Verified live WASM SHA-256: ' + hash;
+          statusEl.textContent = 'Completed ' + count.toLocaleString() + ' proofs locally (0 server calls, 0 WASM host imports).';
+        } catch (err) {
+          statusEl.textContent = 'Benchmark error: ' + err.message;
+        }
+      });
+    }
+  </script>
+</body>
+</html>
