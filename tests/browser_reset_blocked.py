@@ -48,10 +48,20 @@ def main():
             page.on("pageerror", lambda e: errors.append(str(e)))
 
             page.goto(f"http://127.0.0.1:{port}/lab/", wait_until="domcontentloaded")
-            page.wait_for_function("!document.querySelector('#its-auto-run').disabled", timeout=20000)
+            page.wait_for_function("!document.querySelector('#its-run-10k').disabled", timeout=20000)
 
-            # 1. Automated 10K run with real observe.wasm -> predominant BLOCKED verdict
-            page.locator("#its-auto-run").click()
+            # Verify single-button interface (no upfront dropdowns) & RIGHT-side verdict layout
+            for btn_id in ["#its-run-10k", "#its-run-100k", "#its-run-200k", "#its-run-loaded", "#its-hard-reset"]:
+                assert page.locator(btn_id).is_visible(), f"Missing visible button {btn_id}"
+            assert page.locator("#its-advanced").get_attribute("open") is None
+            controls_box = page.locator("#its-controls-card").bounding_box()
+            verdict_box = page.locator("#its-verdict").bounding_box()
+            assert verdict_box["x"] > controls_box["x"] + controls_box["width"] * 0.5, (
+                f"Expected verdict card on RIGHT of controls: controls={controls_box}, verdict={verdict_box}"
+            )
+
+            # 1. Single-button click on ⚡ Run 10K Proof Test -> predominant BLOCKED verdict on RIGHT
+            page.locator("#its-run-10k").click()
             page.wait_for_function(
                 "document.querySelector('#its-verdict-word').textContent === 'BLOCKED'",
                 timeout=45000,
@@ -89,8 +99,8 @@ def main():
             assert page.locator("#its-verdict").get_attribute("data-state") == "idle"
             assert page.locator("#its-evidence-jump").is_hidden()
 
-            # 4. Recovery test: trigger a SECOND full automated 10K WASM run after reset
-            page.locator("#its-auto-run").click()
+            # 4. Recovery test: trigger a SECOND full automated 10K WASM run via single button after reset
+            page.locator("#its-run-10k").click()
             page.wait_for_function(
                 "document.querySelector('#its-verdict-word').textContent === 'BLOCKED'",
                 timeout=45000,

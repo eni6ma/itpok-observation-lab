@@ -19,109 +19,135 @@ export function mountSuite(root){
  <div class="its-head">
    <div>
      <h2>Run the entire test</h2>
-     <p class="itm-small">Launch a one-click automated proof run from zero-import WebAssembly, wipe all local data and demo nonce reservations with Full Reset, then step directly through the report evidence and Unicity Distance.</p>
+     <p class="itm-small">Press any single test button on the left to reset local demo state, run live zero-import WebAssembly proofs, and inspect the BLOCKED verdict and Unicity Distance on the right.</p>
    </div>
-   <div class="its-top-toolbar" role="toolbar" aria-label="Automated proof test and full reset controls">
-     <button type="button" class="primary its-btn-autorun" id="its-auto-run" disabled>⚡ Reset &amp; Run Full 10K Proof</button>
-     <button type="button" class="its-btn-reset" id="its-hard-reset" disabled>↺ Full Reset &amp; Blow Out Data</button>
+   <div class="its-top-toolbar" role="toolbar" aria-label="Quick reset and data controls">
+     <button type="button" class="its-btn-reset" id="its-hard-reset">↺ Full Reset &amp; Blow Out Data</button>
      <a class="button" href="#observe">Manage data ↗</a>
    </div>
  </div>
  <p class="itm-small its-reset-status" id="its-reset-status" role="status" aria-live="polite"></p>
 
- <div class="its-verdict-hero" id="its-verdict" data-state="idle">
-   <div class="its-verdict-top">
-     <span class="itm-eyebrow" id="its-verdict-eyebrow">Registered statistical challenge · 64 × 70 (50,050 UTF-8)</span>
-     <span class="its-verdict-badge" id="its-verdict-badge">STANDBY</span>
-     <span class="its-light" aria-hidden="true"></span>
-   </div>
-   <div class="its-verdict-main">
-     <strong id="its-verdict-word">READY</strong>
-     <p id="its-verdict-detail" role="status">Click "Reset &amp; Run Full 10K Proof" above to generate 10,000 live WASM proofs, verify all 231 registered checks, and inspect the BLOCKED verdict and Unicity Distance.</p>
-   </div>
-   <div class="its-evidence-pills" id="its-evidence-pills" aria-label="Actual run evidence metrics">
-     <div class="its-pill"><span>Actual proofs (N)</span><strong id="its-ev-n">0</strong></div>
-     <div class="its-pill"><span>Max χ² / band (≤ 160)</span><strong id="its-ev-chi">--</strong></div>
-     <div class="its-pill"><span>Max |r| / band (8/√N)</span><strong id="its-ev-r">--</strong></div>
-     <div class="its-pill"><span>Shannon Unicity (D = 0)</span><strong id="its-ev-unicity">∞ · 999.1093 bits</strong></div>
-   </div>
-   <div class="its-evidence-jump" id="its-evidence-jump" hidden>
-     <span class="its-jump-label">Step through this run's actual evidence:</span>
-     <button type="button" class="primary" id="its-go-unicity">1. View Unicity Distance at Actual N →</button>
-     <a class="button" href="#observe">2. Inspect Transcript</a>
-     <a class="button" href="#frequency">3. Frequency &amp; χ²</a>
-     <a class="button" href="#correlation">4. Correlation</a>
-     <a class="button" href="#falsification">5. Falsification</a>
-     <button type="button" id="its-dl-report">Download JSON Report</button>
-   </div>
-   <div class="its-scope">Scope: public statistical uniformity and correlation suite (231 registered checks). Attack / root recovery: not evaluated by the public statistical suite.</div>
- </div>
+ <div class="its-layout its-main-grid">
+   <div class="itm-card its-controls" id="its-controls-card">
+     <div class="itm-eyebrow">One-click automated tests (auto-resets &amp; runs)</div>
+     <div class="its-btn-stack" role="group" aria-label="Single-button automated proof tests">
+       <button type="button" class="primary its-btn-big" id="its-run-10k" data-auto-target="10000" disabled>
+         <span>⚡ Run 10K Proof Test</span>
+         <small>Reset + generate 10,000 WASM proofs + 231 checks (~0.4s)</small>
+       </button>
+       <button type="button" class="its-btn-big" id="its-run-100k" data-auto-target="100000" disabled>
+         <span>▶ Run 100K Full Benchmark</span>
+         <small>Reset + generate 100,000 WASM proofs + 231 checks (~3.1s)</small>
+       </button>
+       <button type="button" class="its-btn-big" id="its-run-200k" data-auto-target="200000" disabled>
+         <span>▶ Run 200K Max Stress Test</span>
+         <small>Reset + generate 200,000 WASM proofs + 231 checks (~6.2s)</small>
+       </button>
+       <button type="button" class="its-btn-big its-btn-secondary" id="its-run-loaded" disabled>
+         <span>▶ Analyze Currently Loaded / Imported Archive</span>
+         <small>Run all 231 checks on the active transcript without regenerating</small>
+       </button>
+     </div>
 
- <div class="its-layout">
-   <div class="itm-card its-controls">
-     <div class="itm-eyebrow">Custom test configuration</div>
-     <label for="its-source">Input for the complete suite</label>
-     <select id="its-source">
-       <option value="loaded">Analyze currently loaded records</option>
-       <option value="generate">Generate / extend recorder, then analyze</option>
-     </select>
-     <label for="its-profile">Recorder profile (generation only)</label>
-     <select id="its-profile" disabled>
-       <option value="horner">Current · 64 × 70 (50,050 UTF-8)</option>
-       <option value="legacy">Legacy · 64 × 70 (int τ)</option>
-     </select>
-     <label for="its-target">Recorder target (auto-run &amp; generation)</label>
-     <select id="its-target" disabled>
-       <option value="10000">10,000 proofs (Registered Checkpoint)</option>
-       <option value="100000">100,000 proofs (Full Benchmark)</option>
-       <option value="200000">200,000 proofs (Max Cap)</option>
-     </select>
+     <div class="its-ctrl-row">
+       <button type="button" class="its-btn-reset" id="its-form-reset">↺ Full Reset &amp; Wipe</button>
+       <button type="button" id="its-stop" disabled>■ Stop current run</button>
+     </div>
+
      <p class="itm-small" id="its-available">Waiting for the public worker…</p>
-     <div class="itm-actions">
-       <button type="button" class="primary" id="its-run" disabled>▶ Run entire test</button>
-       <button type="button" id="its-stop" disabled>Stop after current batch</button>
-     </div>
-     <p class="itm-note">Runs execute locally in your browser using the zero-import WASM recorder (<code>observe.wasm</code>). Full Reset clears loaded records, charts, and local browser demo nonce reservations so you can re-run cleanly at any time.</p>
-   </div>
 
-   <div class="itm-card its-progress">
-     <div class="its-head">
-       <div>
-         <div class="itm-eyebrow">Execution activity</div>
-         <h3 id="its-phase">Waiting for a test</h3>
+     <details class="its-advanced" id="its-advanced">
+       <summary>Advanced profile &amp; custom mode options</summary>
+       <div class="its-advanced-body">
+         <label for="its-source">Input mode</label>
+         <select id="its-source">
+           <option value="generate" selected>Generate fresh WASM proofs, then analyze</option>
+           <option value="loaded">Analyze currently loaded / imported records</option>
+         </select>
+         <label for="its-profile">Recorder profile</label>
+         <select id="its-profile">
+           <option value="horner" selected>Current · 64 × 70 (50,050 UTF-8)</option>
+           <option value="legacy">Legacy · 64 × 70 (int τ)</option>
+         </select>
+         <label for="its-target">Recorder target</label>
+         <select id="its-target">
+           <option value="10000" selected>10,000 proofs</option>
+           <option value="100000">100,000 proofs</option>
+           <option value="200000">200,000 proofs</option>
+         </select>
+         <button type="button" class="primary" id="its-run" disabled>▶ Run custom configuration</button>
        </div>
-       <span id="its-live" class="its-live">IDLE</span>
-     </div>
-     <div class="itm-metrics">
-       <div class="itm-metric"><span>Public records scanned / target</span><strong id="its-rows">0 / --</strong></div>
-       <div class="itm-metric"><span>Checks completed / total</span><strong id="its-check-count">0 / --</strong></div>
-       <div class="itm-metric"><span>Current operation</span><strong class="its-operation" id="its-operation">--</strong></div>
-     </div>
-     <label class="itm-label" for="its-progress-rows">Public records</label>
-     <progress id="its-progress-rows" value="0" max="1"></progress>
-     <label class="itm-label" for="its-progress-checks">Public checks</label>
-     <progress id="its-progress-checks" value="0" max="1"></progress>
-     <p class="itm-small" id="its-progress-detail" role="status" aria-live="polite">Actual worker messages advance these counters.</p>
-     <div class="its-chart-wrap">
-       <h3>Completed checks during this run</h3>
-       <div class="itm-chart" id="its-run-chart"></div>
-     </div>
-     <details class="its-checklist" open>
-       <summary>Check-by-check results</summary>
-       <div id="its-checks"><p class="itm-small">Results appear here after the independent suite finishes.</p></div>
      </details>
    </div>
+
+   <div class="itm-card its-verdict-hero" id="its-verdict" data-state="idle">
+     <div class="its-verdict-top">
+       <span class="itm-eyebrow" id="its-verdict-eyebrow">Registered statistical challenge · 64 × 70</span>
+       <span class="its-verdict-badge" id="its-verdict-badge">STANDBY</span>
+       <span class="its-light" aria-hidden="true"></span>
+     </div>
+     <div class="its-verdict-main">
+       <strong id="its-verdict-word">READY</strong>
+       <p id="its-verdict-detail" role="status">Press "⚡ Run 10K Proof Test" on the left to reset, mint 10,000 live WASM proofs, run all 231 registered checks, and display the BLOCKED verdict here.</p>
+     </div>
+     <div class="its-evidence-pills" id="its-evidence-pills" aria-label="Actual run evidence metrics">
+       <div class="its-pill"><span>Actual proofs (N)</span><strong id="its-ev-n">0</strong></div>
+       <div class="its-pill"><span>Max χ² / band (≤ 160)</span><strong id="its-ev-chi">--</strong></div>
+       <div class="its-pill"><span>Max |r| / band (8/√N)</span><strong id="its-ev-r">--</strong></div>
+       <div class="its-pill"><span>Shannon Unicity (D = 0)</span><strong id="its-ev-unicity">∞ · 999.1093 bits</strong></div>
+     </div>
+     <div class="its-evidence-jump" id="its-evidence-jump" hidden>
+       <span class="its-jump-label">Step through this run's actual evidence:</span>
+       <button type="button" class="primary" id="its-go-unicity">1. View Unicity Distance at Actual N →</button>
+       <a class="button" href="#observe">2. Transcript</a>
+       <a class="button" href="#frequency">3. Frequency</a>
+       <a class="button" href="#correlation">4. Correlation</a>
+       <a class="button" href="#falsification">5. Falsification</a>
+       <button type="button" id="its-dl-report">Download JSON</button>
+     </div>
+     <div class="its-scope">Scope: public statistical uniformity and correlation suite (231 registered checks). Attack / root recovery: not evaluated by the public statistical suite.</div>
+   </div>
+ </div>
+
+ <div class="itm-card its-progress">
+   <div class="its-head">
+     <div>
+       <div class="itm-eyebrow">Execution activity</div>
+       <h3 id="its-phase">Waiting for a test</h3>
+     </div>
+     <span id="its-live" class="its-live">IDLE</span>
+   </div>
+   <div class="itm-metrics">
+     <div class="itm-metric"><span>Public records scanned / target</span><strong id="its-rows">0 / --</strong></div>
+     <div class="itm-metric"><span>Checks completed / total</span><strong id="its-check-count">0 / --</strong></div>
+     <div class="itm-metric"><span>Current operation</span><strong class="its-operation" id="its-operation">--</strong></div>
+   </div>
+   <label class="itm-label" for="its-progress-rows">Public records</label>
+   <progress id="its-progress-rows" value="0" max="1"></progress>
+   <label class="itm-label" for="its-progress-checks">Public checks</label>
+   <progress id="its-progress-checks" value="0" max="1"></progress>
+   <p class="itm-small" id="its-progress-detail" role="status" aria-live="polite">Actual worker messages advance these counters.</p>
+   <div class="its-chart-wrap">
+     <h3>Completed checks during this run</h3>
+     <div class="itm-chart" id="its-run-chart"></div>
+   </div>
+   <details class="its-checklist" open>
+     <summary>Check-by-check results</summary>
+     <div id="its-checks"><p class="itm-small">Results appear here after the independent suite finishes.</p></div>
+   </details>
  </div>`;
 
  const $=s=>by(root,s);
- const source=$('#its-source'),target=$('#its-target'),profile=$('#its-profile'),run=$('#its-run'),stop=$('#its-stop'),autoRun=$('#its-auto-run'),hardReset=$('#its-hard-reset'),goUnicity=$('#its-go-unicity'),dlReport=$('#its-dl-report'),plot=new MotionPlot($('#its-run-chart'));
+ const source=$('#its-source'),target=$('#its-target'),profile=$('#its-profile'),run=$('#its-run'),stop=$('#its-stop'),runLoaded=$('#its-run-loaded'),hardReset=$('#its-hard-reset'),formReset=$('#its-form-reset'),goUnicity=$('#its-go-unicity'),dlReport=$('#its-dl-report'),plot=new MotionPlot($('#its-run-chart'));
+ const autoButtons=[...root.querySelectorAll('[data-auto-target]')];
  let availability={busy:true,N:0,failed:false},job=false,points=[],result=null,lastEvidence=null,chartFrame=0;
  const set=(id,value)=>{const el=$(id);if(el)el.textContent=String(value)};
  const verdict=(state,word,detail,badge)=>{
   $('#its-verdict').dataset.state=state;
   set('#its-verdict-word',word);
   set('#its-verdict-detail',detail);
-  set('#its-verdict-badge',badge||(state==='blocked'?'ALL 231 CHECKS PASSED':state==='running'?'TESTING LIVE':state==='departure'?'BAND EXCEEDED':state==='error'?'RECOVERY AVAILABLE':state==='inconclusive'?'BELOW 10K GATE':'STANDBY'));
+  set('#its-verdict-badge',badge||(state==='blocked'?'BLOCKED · ALL 231 CHECKS PASSED':state==='running'?'TESTING LIVE':state==='departure'?'BAND EXCEEDED':state==='error'?'RECOVERY AVAILABLE':state==='inconclusive'?'BELOW 10K GATE':'STANDBY'));
  };
 
  function updateEvidencePills(r){
@@ -143,11 +169,13 @@ export function mountSuite(root){
  }
 
  function controls(){
-  target.disabled=profile.disabled=job||availability.busy||source.value!=='generate';
-  source.disabled=job||availability.busy;
-  run.disabled=job||availability.busy||(source.value==='loaded'&&(!availability.N||availability.failed));
-  autoRun.disabled=job||availability.busy;
-  hardReset.disabled=false;
+  const locked=job||availability.busy;
+  for(const b of autoButtons)b.disabled=locked;
+  runLoaded.disabled=locked||!availability.N||availability.failed;
+  target.disabled=profile.disabled=locked||source.value!=='generate';
+  source.disabled=locked;
+  run.disabled=locked||(source.value==='loaded'&&(!availability.N||availability.failed));
+  hardReset.disabled=formReset.disabled=false;
   stop.disabled=!job||!availability.canStop;
   set('#its-available',`${num(availability.N||0,0)} accepted records · ${availability.source||'No source'}${availability.failed?' · source stopped (click Full Reset to recover)':''}`);
   if(!result)set('#its-ev-n',num(availability.N||0,0));
@@ -204,7 +232,7 @@ export function mountSuite(root){
   if(v==='blocked')verdict('blocked','BLOCKED','Registered statistical challenge: all declared public bands passed across '+num(r.N,0)+' proofs. Actual output is synced to the Unicity Distance calculator below. This is not a verified attack rejection or proof of secrecy.','BLOCKED · ALL 231 CHECKS PASSED');
   else if(v==='departure')verdict('departure','OUT OF BAND','A registered statistical check departed from its band. Root recovery / successful hacking has not been demonstrated.');
   else if(v==='error')verdict('error','ERROR','Public interpreter or independent analysis integrity check failed. Click Full Reset & Blow Out Data to recover.');
-  else verdict('inconclusive','INCONCLUSIVE','No registered decision at N = '+num(r.N,0)+': click "Reset & Run Full 10K Proof" above to run a registered 10,000-proof checkpoint.');
+  else verdict('inconclusive','INCONCLUSIVE','No registered decision at N = '+num(r.N,0)+': press "⚡ Run 10K Proof Test" on the left to execute a registered 10,000-proof checkpoint.');
   updateEvidencePills(r);
   const box=$('#its-checks');box.replaceChildren();
   const table=document.createElement('table');
@@ -223,40 +251,55 @@ export function mountSuite(root){
   controls();
  }
 
- run.addEventListener('click',()=>{
-  job=true;
-  prepareRun('Executing selected public test in browser worker.');
-  controls();
-  emit('suite-request',{mode:source.value,target:Number(target.value),profile:profile.value});
- });
-
- autoRun.addEventListener('click',()=>{
+ function launchAutoTarget(count){
   job=true;
   source.value='generate';
   profile.value='horner';
-  const reqTarget=Number(target.value)||10000;
-  prepareRun('Resetting local demo ledger and minting '+num(reqTarget,0)+' live WASM proofs...');
+  target.value=String(count);
+  prepareRun('Resetting local demo ledger and minting '+num(count,0)+' live WASM proofs...');
   controls();
-  emit('suite-request',{mode:'generate',target:reqTarget,profile:'horner',autoReset:true});
+  emit('suite-request',{mode:'generate',target:count,profile:'horner',autoReset:true});
+ }
+
+ for(const b of autoButtons){
+  b.addEventListener('click',()=>launchAutoTarget(Number(b.dataset.autoTarget)||10000));
+ }
+
+ runLoaded.addEventListener('click',()=>{
+  job=true;
+  source.value='loaded';
+  prepareRun('Running all 231 checks on the currently loaded transcript...');
+  controls();
+  emit('suite-request',{mode:'loaded',target:Number(target.value),profile:profile.value,autoReset:false});
  });
 
- hardReset.addEventListener('click',()=>{
+ run.addEventListener('click',()=>{
+  job=true;
+  const isGen=source.value==='generate';
+  prepareRun(isGen?'Resetting local demo ledger and minting '+num(Number(target.value)||10000,0)+' live WASM proofs...':'Executing public suite on currently loaded records.');
+  controls();
+  emit('suite-request',{mode:source.value,target:Number(target.value),profile:profile.value,autoReset:isGen});
+ });
+
+ function triggerHardReset(){
   job=false;
   cancelAnimationFrame(chartFrame);
   points=[];result=null;lastEvidence=null;
   root.classList.remove('its-running');
   $('#its-checks').replaceChildren();
-  const msg=document.createElement('p');msg.className='itm-small';msg.textContent='Workspace wiped cleanly. Click "Reset & Run Full 10K Proof" to start a fresh automated test.';
+  const msg=document.createElement('p');msg.className='itm-small';msg.textContent='Workspace wiped cleanly. Press "⚡ Run 10K Proof Test" to run a fresh automated test.';
   $('#its-checks').append(msg);
   progress({stage:'Resetting workspace',operation:'Blowing out records & reservations',detail:'Clearing loaded data, charts, and local demo nonce reservations',scanned:0,records:0,completed:0,total:0});
   draw();
-  verdict('idle','READY','Full reset complete: all prior records, charts, and local demo nonce reservations were cleared. Ready for a fresh automated proof run.','CLEAN · READY');
+  verdict('idle','READY','Full reset complete: all prior records, charts, and local demo nonce reservations were cleared. Press any test button on the left to run again.','CLEAN · READY');
   set('#its-live','IDLE');
   set('#its-reset-status','Full reset complete: data and local demo nonce reservations cleared.');
   updateEvidencePills(null);
   emit('suite-hard-reset',{profile:'horner'});
   controls();
- });
+ }
+ hardReset.addEventListener('click',triggerHardReset);
+ formReset.addEventListener('click',triggerHardReset);
 
  goUnicity.addEventListener('click',()=>{
   emit('apply-actual-n',{N:result?.N||availability.N||0});
@@ -274,7 +317,7 @@ export function mountSuite(root){
   job=false;root.classList.remove('its-running');
   set('#its-live','STOPPED');set('#its-phase','Stopped');
   set('#its-progress-detail',e.detail.message);
-  verdict('error','STOPPED',e.detail.message+' Click "Full Reset & Blow Out Data" above to clear reservations and recover.');
+  verdict('error','STOPPED',e.detail.message+' Press "↺ Full Reset & Blow Out Data" to clear reservations and recover.');
   controls();
  });
  window.addEventListener('itpok:suite-reset-complete',()=>{
@@ -288,7 +331,7 @@ export function mountSuite(root){
   if(!job&&result&&identity!==lastEvidence){
    result=null;
    updateEvidencePills(null);
-   verdict('idle','READY','The observation population changed. Run the complete test again.');
+   verdict('idle','READY','The observation population changed. Press a test button on the left to run again.');
    $('#its-checks').replaceChildren();
    set('#its-live','IDLE');set('#its-phase','Results are stale');
   }
@@ -311,7 +354,6 @@ export function mountViews(){
  bar.innerHTML='<div><strong>Evidence Navigator</strong><small>Step through your live run evidence or view everything on one page without losing data.</small></div><div class="its-toggle" role="group" aria-label="Laboratory layout"><button type="button" data-view="tabs" aria-pressed="true">Tabs</button><button type="button" data-view="all" aria-pressed="false">Unified page</button></div>';
  nav.before(bar);
 
- // Inject Prev / Next / Back-to-Test steppers at the bottom of every section
  sections.forEach((sec,idx)=>{
   if(sec.querySelector('.its-stepper'))return;
   const prev=sections[idx-1],next=sections[idx+1];
