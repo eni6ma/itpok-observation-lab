@@ -4,7 +4,7 @@
 
 **More observations. Unchanged uncertainty.**
 
-The public research laboratory investigates the distribution of released challenge–witness–validation records. Its mathematical exhibits illustrate the consequence of a complete root-independent observation law: under that premise, the observer's credential uncertainty is unchanged at every admissible observation count. A finite empirical log characterizes the public channel; it does not itself prove the premise or authenticate a private witness.
+The public research laboratory investigates the distribution of released challenge–witness–validation records. Its mathematical exhibits illustrate the consequence of a complete root-independent observation law: under that premise, the observer's credential uncertainty is unchanged at every admissible observation count. A finite empirical log characterizes the public channel.
 
 ## Quick Verification: Security & Performance
 
